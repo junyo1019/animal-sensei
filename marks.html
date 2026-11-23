@@ -1,0 +1,20 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>マチャのトレードマーク案</title>
+<style>body{font-family:system-ui,sans-serif;background:#F6F3EA;color:#1F2A33;margin:0;padding:12px}h1{font-size:20px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}figure{margin:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd}figcaption{padding:6px 8px;font-weight:700;text-align:center;font-size:14px}</style>
+<h1>マチャのトレードマーク案（番号で選んでください）</h1><div class="g" id="o"></div>
+<script>
+const V="https://animal-sensei-voice.junyo1019.workers.dev/img?p=";
+const S="Japanese anime style illustration, clean line art, bright cel shading, vivid colors, cheerful, character design, full body, a cute little panda child standing and waving, ",E=", simple sunny park background. no humans, no text, no letters";
+const M=[["1 緑の丸メガネ","wearing big round glasses with thick bright matcha green frames"],
+["2 頭の葉っぱ","with one small bright green tea leaf sitting on top of its head"],
+["3 片耳だけ抹茶色","with one black ear and one bright matcha green ear"],
+["4 ほっぺの緑のうずまき","with a bright green spiral swirl mark on each cheek"],
+["5 抹茶色の蝶ネクタイ","wearing a bright matcha green bow tie"],
+["6 黄色い帽子に緑のリボン","wearing a yellow Japanese school hat with a green ribbon"],
+["7 おなかの葉っぱマーク","with a bright green leaf shaped mark on its white belly"],
+["8 メガネ＋葉っぱ（おすすめ）","wearing big round glasses with thick bright matcha green frames, with one small bright green tea leaf sitting on top of its head"],
+["9 メガネ＋片耳が抹茶色","wearing big round glasses with thick bright matcha green frames, with one black ear and one bright matcha green ear"]];
+(async()=>{const o=document.getElementById("o");for(const m of M){const f=document.createElement("figure");f.innerHTML=`<img alt=""><figcaption>${m[0]}</figcaption>`;o.appendChild(f);
+await new Promise(r=>{const i=f.firstChild;i.onload=i.onerror=r;i.src=V+encodeURIComponent(S+m[1]+E);});}document.title="done";})();
+</script></html>
