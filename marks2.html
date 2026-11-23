@@ -1,0 +1,14 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>マチャ案（新しいAI）</title>
+<style>body{font-family:system-ui,sans-serif;background:#F6F3EA;color:#1F2A33;margin:0;padding:12px}h1{font-size:20px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}figure{margin:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd}figcaption{padding:6px 8px;font-weight:700;text-align:center;font-size:14px}</style>
+<h1>マチャ案（新しい画像AI）</h1><div class="g" id="o"></div>
+<script>
+const V="https://animal-sensei-voice.junyo1019.workers.dev/img2?p=";
+const S="High quality Japanese anime illustration, clean confident line art, soft cel shading, rich detailed background, warm afternoon light. Character design of Macha, a cute chubby little panda child, full body, standing and waving happily, ",E=". Background: a Japanese neighborhood park with trees and a small slide. No humans, no text, no letters.";
+const M=[["A 蝶ネクタイ","wearing a neat matcha green bow tie at the neck"],
+["B 小さな丸メガネ","wearing very tiny round glasses with matcha green frames, the lenses much smaller than its eyes, perched low on the tip of its nose like a little professor"],
+["C 蝶ネクタイ＋小さな丸メガネ","wearing a neat matcha green bow tie at the neck and very tiny round glasses with matcha green frames, the lenses much smaller than its eyes, perched low on the tip of its nose like a little professor"]];
+(async()=>{const o=document.getElementById("o");for(const s of [1,2])for(const m of M){const f=document.createElement("figure");f.innerHTML=`<img alt=""><figcaption>${m[0]}（${s}枚目）</figcaption>`;o.appendChild(f);
+await new Promise(r=>{const i=f.firstChild;i.onload=i.onerror=r;i.src=V+encodeURIComponent(S+m[1]+E)+"&s="+s;});}document.title="done";})();
+</script></html>
