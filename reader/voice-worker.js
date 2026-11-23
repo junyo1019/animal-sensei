@@ -35,6 +35,20 @@ export default {
         }
         return new Response(a, { headers: { ...H, "content-type": "image/jpeg", "cache-control": "public, max-age=31536000, immutable" } });
       }
+      if (u.pathname === "/img2") {   // FLUX.2 klein 4B (Apache 2.0): better pictures, and r = key of an earlier picture to use as the model sheet
+        const P = u.searchParams, p = (P.get("p") || "").slice(0, 1500), w = P.get("w") || "1024", h = P.get("h") || "1024", s = P.get("s") || "1", rf = P.get("r") || "";
+        if (!p) return Response.json({ ok: 1 }, { headers: H });
+        const k = "i2:" + (await key([p, w, h, s, rf].join("|")));
+        let a = await e.AUDIO.get(k, { type: "arrayBuffer" });
+        if (!a) {
+          const f = new FormData(); f.append("prompt", p); f.append("width", w); f.append("height", h); f.append("seed", s);
+          if (rf.startsWith("i2:")) { const b = await e.AUDIO.get(rf, { type: "arrayBuffer" }); if (b) f.append("input_image_0", new Blob([b], { type: "image/jpeg" })); }
+          const z = new Response(f);
+          const r = await e.AI.run("@cf/black-forest-labs/flux-2-klein-4b", { multipart: { body: z.body, contentType: z.headers.get("content-type") } });
+          a = Uint8Array.fromBase64(r.image).buffer; await e.AUDIO.put(k, a);
+        }
+        return new Response(a, { headers: { ...H, "content-type": "image/jpeg", "x-key": k, "access-control-expose-headers": "x-key", "cache-control": "public, max-age=31536000, immutable" } });
+      }
       const t = (u.searchParams.get("t") || "").slice(0, 400);
       if (!t) return Response.json({ ok: 1, native: !!Uint8Array.fromBase64 }, { headers: H });
       const a = await clip(e, t);
