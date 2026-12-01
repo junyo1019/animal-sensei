@@ -904,7 +904,7 @@ $("check").onclick=()=>{
   const strokesWord = m => m===1 ? "1 stroke" : m+" strokes";
   const bad=[], notes=[];
   rs.forEach((r,i)=>{
-    if (r.empty){ bad.push(i); notes.push(`${chars[i]}: not written yet`); return; }
+    if (r.empty){ bad.push(i); notes.push(`${step===2&&!guideOn?"Box "+(i+1):chars[i]}: not written yet`); return; }
     const ok = r.pass || (step===1 && r.near);
     if (!ok) bad.push(i);
     let why = r.pass ? "" : r.miss ? "a line is missing" : (r.cov<0.6 ? "a big part of the shape is missing" : r.cov<0.8 ? "part of the shape is missing" : "the shape is a little off");
@@ -913,7 +913,7 @@ $("check").onclick=()=>{
     if (r.sizeRatio<0.3) why += (why?", ":"")+"write it bigger";
     if (r.order && r.order.wrong.length){ const i=r.order.wrong[0]; why += (why?", ":"")+`stroke order: your stroke ${i+1} is stroke ${r.order.match[i]+1} in the model (tap ▶ Watch)`; }
     if (r.order && r.order.reversed.length) why += (why?", ":"")+`stroke ${r.order.reversed[0]+1} goes the other way`;
-    notes.push(`${chars[i]}: ${r.shape}%${r.pen?" −"+r.pen:""} / ${r.need}%${why?" · "+why:""}`);
+    notes.push(`${step===2&&!guideOn?"Box "+(i+1):chars[i]}: ${r.shape}%${r.pen?" −"+r.pen:""} / ${r.need}%${why?" · "+why:""}`);
   });
   markCells(bad);
   const detail = `<span class="hint">${notes.map(esc).join("<br>")}</span>`;
@@ -1030,7 +1030,8 @@ $("prev").onclick=()=>show(cur-1); $("next").onclick=()=>show(cur+1);
 function renderGrid(){
   const g=$("cells"); g.innerHTML=""; const done=pdata().done; g.classList.toggle("words", wmode==="story");
   if (wmode==="story"){
-    LIST.forEach((k,idx)=>{ const b=document.createElement("button"); b.type="button"; b.lang="ja"; b.textContent=k[0]; if (k[6]==="kata"){ b.classList.add("kata"); b.title="Daily Katakana"; } const key=isQ(k)?"q:"+(rp?rp.id:"x"):k[0]; if (done[key]) b.classList.add("done"); b.setAttribute("aria-current", idx===cur); b.onclick=()=>show(idx); g.appendChild(b); });
+    LIST.forEach((k,idx)=>{ const b=document.createElement("button"); b.type="button"; b.lang="ja"; b.textContent=(!isQ(k) && k[3]) ? k[3] : k[0];   /* the word list shows only the reading, so the kanji cannot be copied from it */
+      if (k[6]==="kata"){ b.classList.add("kata"); b.title="Daily Katakana"; } const key=isQ(k)?"q:"+(rp?rp.id:"x"):k[0]; if (done[key]) b.classList.add("done"); b.setAttribute("aria-current", idx===cur); b.onclick=()=>show(idx); g.appendChild(b); });
     return;
   }
   for (let r=0;r<5;r++) for (let c=ROWS.length-1;c>=0;c--){
