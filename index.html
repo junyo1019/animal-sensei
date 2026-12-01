@@ -183,6 +183,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .storyart{display:block;width:min(100%,520px);aspect-ratio:3/2;object-fit:cover;border-radius:20px;margin:6px auto 14px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .storyart[hidden]{display:none}
 .scard .th{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--line);display:block}
+.passage .w.h.miss{cursor:pointer}
 /* ---------- Japan Trip (one prefecture a day) */
 .tripcard{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#DCEBFF,#E4F3E8);border:3px solid #6FA8E8;border-radius:20px;padding:12px 16px;margin:0 0 12px;color:#1F2A33}
 .tripcard .ic{font-size:34px}
@@ -1595,11 +1596,17 @@ function loadPassage(id){ try{ showArt(id); }catch(e){}
     // katakana words become tappable too (reading shown in hiragana)
     for (const seg of t.split(/([ァ-ヶー]{2,}|[ァ-ヶ])/)) if (seg) parts.push(/^[ァ-ヶー]+$/.test(seg) ? [seg, kataToHira(seg), "", "kata"] : seg);
   }
-  for (const t of parts){
-    const o = typeof t==="string" ? {i:i++, s:t, kanji:false} : {i:i++, s:t[0], r:t[1], en:t[2], kanji:true, kata:t[3]==="kata"};
-    const el=document.createElement("span"); el.className="w"+(o.kanji?" k":""); el.dataset.i=o.i;
+  const parts2=[]; let gi=0;
+  for (const t of parts){ gi++;
+    if (typeof t!=="string"){ parts2.push({t, g:gi, gs:t[0]}); continue; }
+    for (const seg of t.split(/([ぁ-ゖ][ぁ-ゖー]+)/)) if (seg) parts2.push({t:seg, g:gi, gs:t, kana:/^[ぁ-ゖ][ぁ-ゖー]+$/.test(seg)});
+  }
+  for (const pt of parts2){ const t=pt.t;
+    const o = typeof t==="string" ? {i:i++, s:t, r:t, en:"", kanji:false, kana:!!pt.kana} : {i:i++, s:t[0], r:t[1], en:t[2], kanji:true, kata:t[3]==="kata"};
+    o.g=pt.g; o.gs=pt.gs;
+    const el=document.createElement("span"); el.className="w"+(o.kanji?" k":"")+(o.kana?" h":""); el.dataset.i=o.i;
     if (o.kanji){ el.innerHTML=`<ruby>${esc(o.s)}<rt>${esc(o.r)}</rt></ruby>`; el.onclick=()=>tapWord(o); }
-    else el.textContent=o.s;
+    else { el.textContent=o.s; if (o.kana) el.onclick=()=>tapWord(o); }
     o.el=el; rTok.push(o);
     // keep closing punctuation glued to the word before it so 。 never starts a line
     if (!o.kanji && /^[、。」！？]/.test(o.s) && prevEl){ const wrap=document.createElement("span"); wrap.className="s"; wrap.style.whiteSpace="nowrap"; prevEl.replaceWith(wrap); wrap.appendChild(prevEl); wrap.appendChild(el); }
@@ -1630,6 +1637,7 @@ function tapWord(o){
     return;
   }
   if (!reading && o.st==="miss"){ fixWord(o); return; }   // red word: Macha reads it, then the child says it
+  if (o.kana) return;   /* hiragana words have no hint cards */
   if (reading){ stumbles.add(o.i); setSt(o,"miss"); }      // needing help while reading = red
   const taps = rstore.get("taps", {}); const n=(taps[wordKey(o)]||0)+1; taps[wordKey(o)]=n; rstore.set("taps",taps);
   tapsThisRead++; addCard(o);
@@ -1757,7 +1765,7 @@ function renderSpeed(){ const x=SPEEDS.find(v=>v[0]===cv.speed)||SPEEDS[0]; $("r
 $("readSpeed").onclick=()=>{ const i=SPEEDS.findIndex(v=>v[0]===cv.speed); cv.speed=SPEEDS[(i+1)%SPEEDS.length][0]; store.set("pq.readSpeed",cv.speed); renderSpeed(); if (shadowOn && !shadowPaused){ const k=shadowK; cv.stop(); speakFrom(k); } else rb("Macha's reading speed: "+$("readSpeed").textContent+". Tap 🐼 to hear it."); };
 renderSpeed();
 function shadowSplit(){ const sents=[]; let cur=[];
-  for (let i=0;i<rTok.length;i++){ const o=rTok[i]; cur.push(o); const nx=rTok[i+1]; if (/[。！？]$/.test(o.s.trim()) && !(nx && /^」/.test(nx.s))){ sents.push(cur); cur=[]; } } if (cur.length) sents.push(cur); return sents; }
+  for (let i=0;i<rTok.length;i++){ const o=rTok[i]; cur.push(o); const nx=rTok[i+1]; if (nx && nx.g===o.g) continue; if (/[。！？]$/.test(o.gs.trim()) && !(nx && /^」/.test(nx.gs))){ sents.push(cur); cur=[]; } } if (cur.length) sents.push(cur); return sents; }
 function shadowClear(){ document.querySelectorAll(".passage .w.now").forEach(e=>e.classList.remove("now")); }
 function shadowLight(j){ const sents=shadowSents; shadowClear(); if (!sents[j]) return; shadowK=j; sents[j].forEach(o=>o.el.classList.add("now")); keepVisible(sents[j][0].el); }
 function shadowFinish(){ shadowClear(); shadowOn=false; $("pauseRead").hidden=true; rb("Your turn! Tap 🎤 Start reading and read it all by yourself."); }
@@ -1865,18 +1873,18 @@ $("doneRead").onclick=()=>{
   if (rec){ try{ rec.onend=null; rec.stop(); }catch(e){} }
   $("startRead").hidden=false; $("doneRead").hidden=true;
   document.querySelectorAll(".passage .w").forEach(e=>e.classList.remove("cursor")); $("rbar").style.width="100%";
-  const finalRun=runFinal, kt=rTok.filter(o=>o.kanji);
+  const finalRun=runFinal, kt=rTok.filter(o=>o.kanji||o.kana);
   let acc=null;
   if (transcript.trim()){
     const r=judge(transcript);
-    for (const o of rTok){ if (o.kanji) setSt(o, (o.i<=r.last && r.st[o.i]==="ok" && !stumbles.has(o.i)) ? "ok" : "miss"); else setSt(o, o.i<=r.last ? "ok" : ""); }
+    for (const o of rTok){ if (o.kanji||o.kana) setSt(o, (o.i<=r.last && r.st[o.i]==="ok" && !stumbles.has(o.i)) ? "ok" : "miss"); else setSt(o, o.i<=r.last ? "ok" : ""); }
     acc = kt.length ? Math.round(100*kt.filter(o=>o.st==="ok").length/kt.length) : 100;
   } else {   // no mic, Parent Check on: the grown-up marked the stumbles
-    for (const o of rTok) setSt(o, o.kanji ? (stumbles.has(o.i)?"miss":"ok") : "ok");
+    for (const o of rTok) setSt(o, (o.kanji||o.kana) ? (stumbles.has(o.i)?"miss":"ok") : "ok");
   }
   rec=null; $("dictBox").hidden=true;
   const reds=kt.filter(o=>o.st==="miss");
-  for (const o of reds) addCard(o);
+  for (const o of reds) if (o.kanji) addCard(o);
   if (!reds.length) rTok.forEach(o=>{ if (!o.kanji) setSt(o,"ok"); });
   const sessions=rstore.get("sess."+rp.id,[]);
   const prev=[...sessions].reverse().find(x=>x.date!==today());
@@ -1925,7 +1933,7 @@ function fixWord(o){
   stopWordListen(); helpWord=o; showTip(o, "Listen, then say it");
   document.querySelectorAll(".passage .w.now").forEach(e=>e.classList.remove("now")); o.el.classList.add("now","show");
   const h=$("helper"); h.hidden=false;
-  h.innerHTML=`<span class="big">${esc(o.s)} → ${esc(o.r)}</span>Listen, then say it yourself!<br><span class="hint">${esc(o.en)}</span><div class="opts"><button type="button" id="fxHear">🔊 Hear again</button><button type="button" id="fxSay">🎤 My turn</button><button type="button" id="fxOk">✅ Parent: OK</button></div>`;
+  h.innerHTML=`<span class="big">${o.kana?esc(o.s):esc(o.s)+" → "+esc(o.r)}</span>Listen, then say it yourself!<br><span class="hint">${esc(o.en)}</span><div class="opts"><button type="button" id="fxHear">🔊 Hear again</button><button type="button" id="fxSay">🎤 My turn</button><button type="button" id="fxOk">✅ Parent: OK</button></div>`;
   rb(`This one is ${o.r}. Listen, then say it!`);
   const go=()=>speakJaThen(o.r, ()=>{ if (helpWord===o) listenWord(o); });
   $("fxHear").onclick=go; $("fxSay").onclick=()=>listenWord(o); $("fxOk").onclick=()=>wordOK(o);
@@ -1936,21 +1944,22 @@ function listenWord(o){
   if (!SR){ $("micStatus").textContent="No mic here. Say it out loud, then ask a parent to tap ✅ Parent: OK."; return; }
   try{
     const r=new SR(); wrec=r; r.lang="ja-JP"; r.continuous=false; r.interimResults=true; r.maxAlternatives=3;
-    let got=false;
-    r.onresult=(e)=>{ let heard="";
-      for (let i=e.resultIndex;i<e.results.length;i++) for (let j=0;j<e.results[i].length;j++){ const t=canon(normHeard(e.results[i][j].transcript)).replace(/[\s、。「」！？]/g,""); heard+=t; if (t.includes(canon(o.s))||t.includes(o.r)||(o.kata&&t.includes(kataToHira(o.s)))||altForms(o).some(a=>t.includes(canon(a)))) got=true; }
+    let got=false, heardAny=false;
+    r.onresult=(e)=>{ let heard=""; heardAny=true;
+      for (let i=e.resultIndex;i<e.results.length;i++) for (let j=0;j<e.results[i].length;j++){ const t=canon(normHeard(e.results[i][j].transcript)).replace(/[\s、。「」！？]/g,""); heard+=t; if ((o.kana && kanaHit(o.s,t).at>=0)||t.includes(canon(o.s))||t.includes(o.r)||(o.kata&&t.includes(kataToHira(o.s)))||altForms(o).some(a=>t.includes(canon(a)))) got=true; }
       if (got){ stopWordListen(); wordOK(o); } else $("micStatus").textContent="🎤 I heard: "+heard.slice(-20); };
     r.onerror=(e)=>{ wrec=null; $("micStatus").textContent = (e.error==="not-allowed"||e.error==="service-not-allowed") ? "Microphone blocked. Allow it in Safari's Website Settings." : "Mic error ("+e.error+"). Tap 🎤 My turn to try again."; };
-    r.onend=()=>{ if (!got && wrec===r){ wrec=null; $("micStatus").textContent="Not yet. Tap 🔊 to hear me again, then 🎤 My turn."; } };
+    r.onend=()=>{ if (!got && wrec===r && o.kana && heardAny && (o.tries=(o.tries||0)+1)>=3){ wrec=null; wordOK(o); return; }   /* a hiragana word the mic keeps writing another way: let it go after three real tries */
+      if (!got && wrec===r){ wrec=null; $("micStatus").textContent="Not yet. Tap 🔊 to hear me again, then 🎤 My turn."; } };
     r.start(); $("micStatus").textContent="🎤 Your turn! Say 「"+o.r+"」";
   }catch(e){ wrec=null; $("micStatus").textContent="Couldn't start the mic. Tap 🎤 My turn to try again."; }
 }
 function wordOK(o){
   stopWordListen(); stumbles.delete(o.i); setSt(o,"ok"); o.el.classList.remove("show","now","stumble");
-  const reds=rTok.filter(x=>x.kanji && x.st==="miss");
+  const reds=rTok.filter(x=>(x.kanji||x.kana) && x.st==="miss");
   const h=$("helper"); h.hidden=false; $("micStatus").textContent="";
   if (reds.length){ h.innerHTML=`<span class="big">${esc(o.s)} ✔</span>Green! ${reds.length} red left.`; rb(`Yes! ${o.r}! ${reds.length} red left.`); cheer("Yes! Nice."); }
-  else { rTok.forEach(x=>{ if (!x.kanji) setSt(x,"ok"); }); phase="final"; setStartLabel();
+  else { rTok.forEach(x=>{ if (!x.kanji && !x.kana) setSt(x,"ok"); }); phase="final"; setStartLabel();
     h.innerHTML=`<span class="big">${esc(o.s)} ✔</span><b>All green! 🟢</b> Tap <b>💙 Final run</b> and read it with no stops.`; rb("All green! Tap 💙 Final run!"); cheer("All green! Now read it once more without stopping, for blue."); }
 }
 // live progress: green for what was read, red for kanji words that were skipped or misread
@@ -1962,10 +1971,23 @@ const canon = t => t.replace(/[一-鿿]/g,c=>HOMO[c]||c);
 // words the story writes with kana that the recognizer returns in full kanji
 const ALT={"友だち":"友達","子ども":"子供","日よう日":"日曜日","きゅう食":"給食","ごはん":"ご飯","気もち":"気持ち","長ぐつ":"長靴","かさ":"傘","見つけました":"見付けました","拾いました":"ひろいました","持ち物":"持ちもの","お姉さん":"おねえさん","お兄さん":"おにいさん","日直":"にっちょく","当番":"とうばん","上手":"じょうず","元気":"げんき","苦手":"にがて","黄色":"きいろ","一つ":"ひとつ","二人":"ふたり","一行":"いちぎょう","十":"じゅう","三":"さん","一":"いち","三つ":"みっつ","二つ":"ふたつ","持った":"待った","持って":"待って","開いて":"あいて","重い":"おもい","笑って":"わらって","自動":"じどう"};
 function altForms(o){ return ALT[o.s] ? ALT[o.s].split("|") : []; }
+// hiragana words the recognizer usually writes with kanji or katakana: beginning of the word -> other spellings
+const KSTEM={"あした":"明日","あぶな":"危な","ありがとう":"有難う|有り難う","いきま":"行きま","いた":"居た","いただきます":"頂きます|戴きます","いっしょ":"一緒","いっぱい":"一杯","いつ":"何時","いま":"居ま","いる":"居る","うかんで":"浮かんで","うそ":"嘘|ウソ","うち":"家|内","うなず":"頷","えだ":"枝","えらび":"選び","おうえん":"応援","おくれて":"遅れて","おじいちゃん":"お爺ちゃん|お祖父ちゃん|おじいちゃん","おはよう":"お早う","おばあちゃん":"お婆ちゃん|お祖母ちゃん","かいちゅう":"懐中","かえりま":"帰りま","かかりま":"掛かりま|係りま|掛りま","かかり":"係り|係|掛かり","かこみ":"囲み","かさ":"傘","かし":"貸し|貸","かじる":"齧る|噛じる","きま":"来ま|着ま","きゅうり":"胡瓜|キュウリ","きゅう":"急|給|九","きょうりゅう":"恐竜","きょう":"今日","きれい":"綺麗|奇麗|キレイ","ください":"下さい","くばり":"配り","くるたび":"来るたび|来る度|くる度","ぐつ":"靴","こうえん":"公園","ことば":"言葉","こと":"事","ごちそうさま":"ご馳走様|ご馳走さま|御馳走様|ごちそう様","ごはん":"ご飯|御飯","ごみ":"ゴミ","ごらん":"ご覧|御覧","さいて":"咲いて","さくら":"桜","さつ":"冊","しずか":"静か","しまう":"仕舞う","しょうかい":"紹介","すぐ":"直ぐ","ずつ":"づつ","ぜんぶ":"全部","そば":"側|傍","たくさん":"沢山","たくやくん":"拓也くん|卓也くん|拓哉くん|琢也くん|拓也君|卓也君|拓哉君|たくや君|タクヤくん|タクヤ君|達也くん","たたいて":"叩いて","たたきま":"叩きま","たつと":"経つと|立つと|建つと|絶つと","たな":"棚","たのんで":"頼んで","たまり":"溜まり|溜り","ため":"為","だるま":"達磨|ダルマ","ちょうちょ":"蝶々|蝶蝶|チョウチョ","ついて":"付いて|着いて|就いて","つけて":"付けて|点けて|着けて","つぶって":"瞑って","つもって":"積もって|積って","できた":"出来た","できま":"出来ま","ときは":"時は","とき":"時","とどきま":"届きま","となり":"隣","とまりま":"泊まりま|止まりま|泊りま","ともし":"灯し|点し","とんで":"飛んで|跳んで","どこ":"何処","どんぐり":"団栗|ドングリ","ないた":"泣いた|鳴いた","ないて":"泣いて|鳴いて","なす":"茄子|ナス","ならんで":"並んで","なりま":"成りま|鳴りま","なれた":"慣れた|成れた","にぎりま":"握りま","にゅう":"乳","にんじん":"人参|ニンジン","ねむって":"眠って","のって":"乗って|載って","のんで":"飲んで|呑んで","はいて":"履いて|穿いて|吐いて|掃いて","はじめま":"始めま|初めま","はずかし":"恥ずかし","はりま":"貼りま|張りま","はんばいき":"販売機","ばち":"鉢","ひくくて":"低くて","ひらがな":"平仮名|ひら仮名","ふあん":"不安","ふうとう":"封筒","ふくと":"吹くと","ふくろ":"袋","ふくを":"服を","ふたり":"二人","ふって":"降って|振って","ふりま":"振りま|降りま","ふるえま":"震えま","ぷん":"分","ぼく":"僕","まいて":"巻いて|撒いて|蒔いて","まい":"枚","まっ":"真っ","まど":"窓","みます":"見ます","みんな":"皆んな|皆","むずかし":"難し","めん":"面","もどす":"戻す","もの":"物|者","やみま":"止みま","やりま":"遣りま","ゆきさん":"雪さん|由紀さん|有紀さん|幸さん|由貴さん|優希さん|有希さん|ユキさん|友紀さん|由希さん","よう":"様","よかった":"良かった","よけ":"避け","よばれて":"呼ばれて","ろうそく":"蝋燭|ロウソク|ローソク","わすれ":"忘れ","わたし":"私","わらいま":"笑いま","ごうごう":"轟々|轟轟","ずらり":"ズラリ"};
+const KSTEM_KEYS=Object.keys(KSTEM).sort((a,b)=>b.length-a.length);
+// where a hiragana word c was heard in win (or -1): as written, in katakana, in a usual kanji spelling, or as kanji + the same ending (うかんで = 浮かんで)
+function kanaHit(c, win){
+  const w=kataToHira(win); let at=w.indexOf(c); if (at>=0) return {at, len:c.length};
+  for (const k of KSTEM_KEYS) if (c.startsWith(k)) for (const alt of KSTEM[k].split("|")){ const f=kataToHira(canon(alt))+c.slice(k.length); at=w.indexOf(f); if (at>=0) return {at, len:f.length}; }
+  if (c.length>=3) for (let k=1;k<=Math.min(2,c.length-2);k++){ const tail=c.slice(k); let j=w.indexOf(tail); while (j>=0){ if (j>=1 && /[一-鿿々]/.test(w[j-1])) return {at:j-1, len:tail.length+1}; j=w.indexOf(tail, j+1); } }
+  return {at:-1, len:0};
+}
 function judge(heard){
   const h=canon(normHeard(heard)).replace(/[\s、。「」！？!?,.]/g,""); let hpos=0, last=-1, debt=0; const hit={};
   for (const o of rTok){
     const surf=canon(o.s).replace(/[\s、。「」！？]/g,""); if (!surf) continue;
+    if (!o.kanji && !o.kana){ debt+=surf.length; continue; }   /* single kana and symbols are not checked and never move the place */
+    if (o.kana){ const kw=h.slice(hpos, hpos+surf.length+(surf.length<=2?3:8)+debt), kh=kanaHit(surf, kw);
+      if (kh.at>=0){ hpos+=kh.at+kh.len; hit[o.i]=1; last=o.i; debt=0; } else debt+=surf.length; continue; }
     const win=h.slice(hpos, hpos+surf.length+12+debt);   // debt: text skipped since the last match (e.g. くばります heard as 配ります) widens the search so one miss never blocks the rest
     let at=win.indexOf(surf), len=surf.length;
     if (at<0 && o.kanji){ at=win.indexOf(o.r); len=o.r.length; }                 // heard as kana
@@ -1976,14 +1998,14 @@ function judge(heard){
     if (at<0 && !o.kanji && surf.length>=3){ const part=surf.slice(0,2); at=win.indexOf(part); len=part.length; }   // kana words: loose
     if (at>=0){ hpos+=at+len; hit[o.i]=1; last=o.i; debt=0; } else debt+=(o.kanji?o.r.length:surf.length);
   }
-  return {last, st:rTok.map(o=> o.i>last ? "" : (o.kanji ? (hit[o.i]?"ok":"miss") : "ok"))};
+  return {last, st:rTok.map(o=> o.i>last ? "" : ((o.kanji||o.kana) ? (hit[o.i]?"ok":"miss") : "ok"))};
 }
 // scroll only when the word is hidden (behind the sticky clock, or below the screen)
 function keepVisible(el){ const r=el.getBoundingClientRect(); const top=$("clock").getBoundingClientRect().bottom+8; if (r.top>=top && r.bottom<=window.innerHeight-20) return; try{ el.scrollIntoView({block:"center", behavior:"smooth"}); }catch(e){ el.scrollIntoView(); } }
 function paintProgress(heard){
   if (!heard.replace(/[\s、。「」！？!?,.]/g,"")) return;
   const r=judge(heard);
-  rTok.forEach(o=>{ o.el.classList.remove("cursor"); setSt(o, (o.kanji && stumbles.has(o.i)) ? "miss" : r.st[o.i]); });
+  rTok.forEach(o=>{ o.el.classList.remove("cursor"); setSt(o, ((o.kanji||o.kana) && stumbles.has(o.i)) ? "miss" : r.st[o.i]); });
   const nextTok = rTok.find(o=>o.i>r.last && o.s.trim());
   if (nextTok){ nextTok.el.classList.add("cursor"); keepVisible(nextTok.el); }
   $("rbar").style.width = Math.round(100*(r.last+1)/rTok.length)+"%";
