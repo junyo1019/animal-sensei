@@ -1834,7 +1834,8 @@ $("startRead").onclick=()=>{
         if (STANDALONE && (e.error==="not-allowed"||e.error==="service-not-allowed")){ $("micStatus").textContent="Microphone blocked. In Safari: tap the \"AA\" or site icon in the address bar → Website Settings → Microphone → Allow, then tap Start again."; rb("I need the microphone. Allow it in Safari, then tap Start again."); reading=false; $("startRead").hidden=false; $("doneRead").hidden=true; return; }
         useDictation(e.error==="not-allowed"||e.error==="service-not-allowed" ? "The mic can't be used directly here, so use the keyboard mic instead." : "Mic error ("+e.error+"). Use the keyboard mic instead."); };
       rec.onstart=()=>{ srOK=true; };
-      rec.onend=()=>{ if (reading && rec){ try{ rec.start(); }catch(e){} } };
+      rec.onend=()=>{ if (reading && rec){ finals=transcript;   /* the mic took a break: keep everything heard so far, even words it had not confirmed yet */
+        try{ rec.start(); }catch(e){} } };
       rec.start(); $("micStatus").textContent="🎤 Listening… read the story out loud.";
     }catch(e){ rec=null; useDictation("No mic here. Use the keyboard mic instead."); }
     // if recognition never actually started within 2.5 s, fall back to keyboard dictation
@@ -1861,15 +1862,25 @@ $("dictIn").addEventListener("input", ()=>{
   if (latin>6 && latin>jp*2){ $("micStatus").textContent="⚠️ The keyboard is listening in English. Hold the 🌐 globe key and choose 日本語, then tap the mic again."; rb("Oops, that came out in English. Switch the keyboard to Japanese (hold the 🌐 key), then try again."); }
   else if (jp>0) $("micStatus").textContent="🎤 Listening in Japanese… keep going!";
 });
+// Done: the mic is always a moment behind, so first let it finish the last line, then score
+let doneWait=false, doneAt=0;
 $("doneRead").onclick=()=>{
-  if (Date.now()-rStart<1500) return;   // the Done button appears where Start was: ignore a double tap
+  if (Date.now()-rStart<1500 || doneWait) return;   // the Done button appears where Start was: ignore a double tap
+  doneAt=Date.now();
+  if (!rec){ finishRead(); return; }
+  doneWait=true; $("micStatus").textContent="⏳ Checking the last line…";
+  const r=rec; let fired=false; const go=()=>{ if (fired) return; fired=true; doneWait=false; finishRead(); };
+  r.onend=go; try{ r.stop(); }catch(e){ go(); return; }
+  setTimeout(go, 2000);
+};
+function finishRead(){
   if (!transcript.trim() && !parentOn){   // nothing was heard: not a reading, so nothing turns green or blue
     reading=false; if (rec){ try{ rec.onend=null; rec.stop(); }catch(e){} } rec=null; $("dictBox").hidden=true;
     $("startRead").hidden=false; $("doneRead").hidden=true; $("rbar").style.width="0";
     document.querySelectorAll(".passage .w").forEach(e=>e.classList.remove("cursor")); rTok.forEach(o=>setSt(o,""));
     $("micStatus").textContent=""; rb("I didn't hear any reading yet. Tap 🎤 Start reading and read the story out loud, then tap ✅ Done."); return;
   }
-  reading=false; const sec=Math.max(1,Math.round((Date.now()-rStart)/1000));
+  reading=false; const sec=Math.max(1,Math.round(((doneAt||Date.now())-rStart)/1000));
   if (rec){ try{ rec.onend=null; rec.stop(); }catch(e){} }
   $("startRead").hidden=false; $("doneRead").hidden=true;
   document.querySelectorAll(".passage .w").forEach(e=>e.classList.remove("cursor")); $("rbar").style.width="100%";
