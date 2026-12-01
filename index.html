@@ -872,7 +872,8 @@ function scoreCell(ch, list){
   // stroke order and direction, from the stroke data (only when the count is about right)
   const ord=orderCheck(ch, norm); let opn=0; if (ord && !kana){ opn=Math.min(16, (ord.wrong.length + ord.reversed.length)*8); pen+=opn; }
   const total=Math.max(0,Math.round(sh-pen));
-  return {ch, score:total, shape:Math.round(sh), cov:cov/nRef, prec:prec/nDr, strokeDiff:sd, n, used:list.length, pen, opn, order:ord, sizeRatio, need, pass:total>=need, near:total>=need-20};
+  const miss = !kana && !!n && (n>=10 ? list.length<n-2 : list.length<n);   /* too few strokes: a part is missing, so it is a different character (木 is not 本) */
+  return {ch, score:total, shape:Math.round(sh), cov:cov/nRef, prec:prec/nDr, strokeDiff:sd, n, used:list.length, pen, opn, order:ord, sizeRatio, need, pass:total>=need && !miss, near:total>=need-20 && !miss, miss};
 }
 function score(){ return cellChars().map((ch,i)=>scoreCell(ch, cellStrokes(i))); }
 function resample(st, m){ const out=[]; if (st.length===1) return Array(m).fill(st[0]); let L=0; const seg=[0]; for (let i=1;i<st.length;i++){ L+=Math.hypot(st[i].x-st[i-1].x, st[i].y-st[i-1].y); seg.push(L); }
@@ -906,7 +907,7 @@ $("check").onclick=()=>{
     if (r.empty){ bad.push(i); notes.push(`${chars[i]}: not written yet`); return; }
     const ok = r.pass || (step===1 && r.near);
     if (!ok) bad.push(i);
-    let why = r.pass ? "" : (r.cov<0.6 ? "a big part of the shape is missing" : r.cov<0.8 ? "part of the shape is missing" : "the shape is a little off");
+    let why = r.pass ? "" : r.miss ? "a line is missing" : (r.cov<0.6 ? "a big part of the shape is missing" : r.cov<0.8 ? "part of the shape is missing" : "the shape is a little off");
     if (r.strokeDiff>0) why += (why?", ":"")+`${strokesWord(r.n)} needed, you used ${strokesWord(r.used)}`;
     else if (r.strokeDiff<0) why += (why?", ":"")+`needs ${strokesWord(r.n)}`;
     if (r.sizeRatio<0.3) why += (why?", ":"")+"write it bigger";
@@ -1546,7 +1547,7 @@ function renderCards(){
     b.innerHTML=`${artURL(p.id)?`<img class="th" loading="lazy" alt="" src="${artURL(p.id)}" onerror="this.remove()">`:""}<span class="t">${esc(p.title.replace(/\s*\(Grade \d\)\s*$/,""))}${s.blue?" 💙":""}</span><span class="st"><span class="${s.read?"y":""}">📖</span><span class="${s.qs?"y":""}">❓</span><span class="${s.wrote?"y":""}">✏️</span></span><span class="bd">${badge}</span>`;
     b.onclick=()=>{ autoArmed=true; loadPassage(p.id); };
     box.appendChild(b); }
-  const cur=box.querySelector('[aria-current="true"]'); if (cur && cur.scrollIntoView) try{ cur.scrollIntoView({block:"nearest",inline:"nearest"}); }catch(e){}
+  const cur=box.querySelector('[aria-current="true"]'); if (cur) try{ const l=cur.offsetLeft-box.offsetLeft; if (l<box.scrollLeft || l+cur.offsetWidth>box.scrollLeft+box.clientWidth) box.scrollLeft=Math.max(0,l-12); }catch(e){}
   const pr=$("storyProg"); if (pr) pr.innerHTML=`<span>${done} of ${list.length} stories DONE</span><span class="bar"><i style="width:${list.length?Math.round(done/list.length*100):0}%"></i></span>`;
   const nx=$("nextStory"); if (nx) nx.hidden=!list.some(p=>storyStatus(p).st!=="done");
 }
