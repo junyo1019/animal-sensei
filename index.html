@@ -344,8 +344,53 @@ textarea{width:100%;font:inherit;font-family:var(--model);font-size:18px;padding
 .pop.on span{animation:pop .9s ease-out forwards}
 @keyframes pop{0%{transform:scale(.2);opacity:0}40%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pop.on span{animation:none;opacity:1}}
+/* ---- entry gate: welcome, free lesson, 1-day trial, passes ---- */
+#gate{position:fixed;inset:0;z-index:90;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 28px;box-sizing:border-box}
+#gate .gcard{max-width:760px;margin:0 auto;background:var(--paper);border-radius:26px;padding:26px 26px 22px;box-shadow:0 10px 30px rgba(31,42,51,.10)}
+#gate .ghead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+#gate .ghead svg{width:64px;height:72px;flex:none}
+#gate .ghead h1{font-family:var(--display);font-size:30px;margin:0;line-height:1.1}
+#gate .ghead small{font-family:var(--display);font-weight:600;color:var(--muted);letter-spacing:.08em;font-size:12px}
+#gate h2{font-size:25px;line-height:1.4;margin:14px 0 4px;font-weight:800}
+#gate p{font-size:16px;line-height:1.7;margin:8px 0;font-weight:600}
+#gate .en{color:var(--muted);font-size:14px;font-weight:600}
+#gate .kz{background:var(--bubble);border-radius:18px;padding:14px 18px;margin:16px 0}
+#gate .kz b{display:block;font-size:24px;letter-spacing:.06em;margin-bottom:2px}
+#gate .kz p{margin:4px 0}
+#gate .glv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+#gate .glv button{background:var(--sun);color:var(--sun-ink);border-radius:20px;padding:16px 12px;text-align:center;font-family:var(--display);font-size:24px;font-weight:700;line-height:1.25;min-height:96px}
+#gate .glv button span{display:block;font-family:var(--body);font-size:14px;font-weight:800;margin-top:4px}
+#gate .gbtn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;background:#06C755;color:#fff;border-radius:999px;padding:15px 18px;font-size:18px;font-weight:800;margin:12px 0 4px}
+#gate .gbtn.off{background:var(--line);color:var(--muted)}
+#gate .gbtn.plain{background:var(--bg);color:var(--ink)}
+#gate .gcode{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+#gate .gcode input{flex:1 1 200px;min-width:0;font:inherit;font-family:ui-monospace,Menlo,monospace;font-size:18px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);text-transform:uppercase}
+#gate .gcode button{background:var(--sea);color:#fff;border-radius:14px;padding:12px 20px;font-size:16px;font-weight:800}
+#gate .gerr{color:#B3261E;font-size:14px;min-height:1.2em;margin:4px 0}
+#gate .gsmall{font-size:13px;color:var(--muted);line-height:1.6}
+#gate .glinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+#gate .glinks button{color:var(--sea);text-decoration:underline;font-size:14px;font-weight:800;padding:8px 0}
+#gate .gnext{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:18px;padding:12px;margin:12px 0}
+#gate .gnext img{width:132px;height:92px;object-fit:cover;border-radius:12px;flex:none}
+#gate .gnext .jp{font-size:20px;font-weight:800;display:block}
+#gate .gpass{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 4px}
+#gate .gpass>div{border:2px solid var(--line);border-radius:20px;padding:14px 12px;text-align:center;position:relative}
+#gate .gpass>div.best{border-color:var(--sun);background:var(--bubble)}
+#gate .gpass .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#B3261E;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;white-space:nowrap}
+#gate .gpass .nm{font-size:16px;font-weight:800}
+#gate .gpass .pr{font-family:var(--display);font-size:38px;font-weight:700;line-height:1.15}
+#gate .gpass .was{font-size:13px;color:var(--muted)}
+#gate .gpass s{color:var(--muted)}
+#gate ul.gl{margin:8px 0;padding-left:1.2em;font-size:15px;line-height:1.8;font-weight:600}
+@media (max-width:520px){ #gate .gcard{padding:20px 16px} #gate h2{font-size:21px} #gate .glv,#gate .gpass{grid-template-columns:1fr} #gate .gnext img{width:96px;height:70px} }
+#gbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--sun);color:var(--sun-ink);padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;font-size:15px;font-weight:800}
+#gbar .sp{flex:1 1 auto}
+#gbar button{background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:800}
+body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree #syncChip,body.gfree #openSafari,body.gfree #syncBox,body.gfree #clock,body.gfree .tabs,body.gfree .rtop,body.gfree #tripCard,body.gfree #kqCard,body.gfree #storyProg,body.gfree #storyCards,body.gfree #quiz,body.gfree #calBox,body.gfree #writeQ,body.gfree #addBox{display:none!important}
 </style>
 
+<div id="gbar" hidden></div>
+<div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
     <svg width="44" height="50" aria-hidden="true" viewBox="0 0 64 72"><circle cx="15" cy="14" r="8" fill="#7BA23F"/><circle cx="49" cy="14" r="8" fill="#7BA23F"/><ellipse cx="32" cy="58" rx="19" ry="13" fill="#fff" stroke="#5B7F2E" stroke-width="1.5"/><ellipse cx="17" cy="60" rx="6" ry="8" fill="#7BA23F" transform="rotate(20 17 60)"/><ellipse cx="47" cy="60" rx="6" ry="8" fill="#7BA23F" transform="rotate(-20 47 60)"/><circle cx="32" cy="30" r="24" fill="#fff" stroke="#5B7F2E" stroke-width="1.5"/><path d="M30 7c-1-4 1-6 4-7-1 3 0 5 2 6" fill="#A6CB6A" stroke="#5B7F2E" stroke-width="1"/><ellipse cx="20" cy="34" rx="7.5" ry="8.5" fill="#7BA23F" transform="rotate(38 20 34)"/><ellipse cx="44" cy="34" rx="7.5" ry="8.5" fill="#7BA23F" transform="rotate(-38 44 34)"/><ellipse cx="21.5" cy="36" rx="3.6" ry="3.2" fill="#fff"/><ellipse cx="42.5" cy="36" rx="3.6" ry="3.2" fill="#fff"/><path d="M17.6 35.2q3.9-3.4 7.8 0z" fill="#7BA23F"/><path d="M38.6 35.2q3.9-3.4 7.8 0z" fill="#7BA23F"/><circle cx="21.8" cy="37" r="1.7" fill="#2B3A2B"/><circle cx="42.2" cy="37" r="1.7" fill="#2B3A2B"/><circle cx="22.4" cy="36.4" r=".6" fill="#fff"/><circle cx="42.8" cy="36.4" r=".6" fill="#fff"/><ellipse cx="32" cy="43.5" rx="3.3" ry="2.2" fill="#5B7F2E"/><path d="M27.5 47q4.5 4 9 0" stroke="#5B7F2E" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="13.5" cy="43" r="3.2" fill="#FFB3A7" opacity=".85"/><circle cx="50.5" cy="43" r="3.2" fill="#FFB3A7" opacity=".85"/></svg>
@@ -620,6 +665,10 @@ const sync={ code:lsGet("pqsync.code",null), meta:lsGet("pqsync.meta",{}), dirty
     setInterval(()=>{ if (document.visibilityState==="visible") this.pull(false); }, 5*60*1000); }
 };
 { const rawSet=store.set; store.set=(k,v)=>{ rawSet(k,v); if (isSynced(k)) sync.touch(k); }; }
+// ---- entry gate, part 1 (must run before anything is saved): a device that already holds records the first time this build loads
+// belongs to the founding family and stays fully open, on this device and on any device that joins their family code.
+{ if (!lsGet("as.seen",null)){ let had=false; try{ for (let i=0;i<localStorage.length;i++){ if (/^pq\./.test(localStorage.key(i)||"")){ had=true; break; } } }catch(e){}
+    lsSet("as.seen", had?"old":"new"); if (had && !lsGet("pq.access",null)) store.set("pq.access",{k:"family",t:Date.now()}); } }
 function renderSync(){
   const chip=document.getElementById("syncChip"); if (!chip) return;
   const tm=sync.last?new Date(sync.last).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"";
@@ -2202,6 +2251,166 @@ $("addGo").onclick=async ()=>{
 try{ setWMode("story"); }catch(e){}
 try{ showTab(store.get("pq.tab","read")); }catch(e){ console.error("read init", e); try{ renderPassageList(); loadPassage(allPassages()[0].id); }catch(e2){} }
 try{ renderSync(); sync.start(); }catch(e){ console.error("sync init", e); }
+
+// =====================================================================
+// ENTRY GATE — for families who are new to Animal Sensei:
+//   free 5-minute lesson (no sign-up) → code from LINE opens the full 25-minute lesson for one day → pass code
+// The founding family (a device that already held records, or one that joins their family code) never sees any of this.
+// GATE.on=false keeps it switched off for everyone. To try it: open the page in a private tab with ?preview=1 at the end of the address.
+// Codes are never stored here, only their fingerprints. Pass lengths are in days.
+// =====================================================================
+const GATE={ on:false, line:"", promoEnd:"2027-01-31", free:{2:"g2e",4:"g4h"},
+  price:{ promo:{m1:18,m3:32}, regular:{m1:36,m3:64} },
+  trial:/*GATE_TRIAL*/["cf75e69f907511985582044a8814e63a4624c8933a7730e15f615681031018a8"], pass:/*GATE_PASS*/{"c0eead51003fabdc36e55856481423b0a300a2b22e907e2bb4a579241f95734b":31,"536641dea7fdce9fe8f39a50b18028c6ca56c95ae39cea97a25275efb39cc27c":31,"d306b5983505fb7e576ec7e4a1d5a81548fd5ebe869d6b4f5479748a36b649c0":31,"48f3d70724491e8e20b1307fa17b952d459f74b681026a3986a692a644bb6fa2":31,"90322ab53b0cce0ff504392323eb989d4c281205b380fd9c4c2ec95dfa5026f5":31,"37f8d525cfddc0416056f71b02a345c1eada4e51f1e301ee007b82763562646f":31,"cb27cf3ec42fd13a367862f4f87d07d897a17e7a2d58e124eaebb73fd135f0ad":31,"636830c8e2e90b5d002f53892bb5af41041d04e5d37a7a369a4d458432f81677":31,"59917dda43c711d50ec189cf84f75d8be4ce8843f0634b2e7d4aca4c44726d8a":31,"5aa76bc36c6cd1c6b0965eef047d2b0c4f6d4fde5a01c075b4ea7976e4d26738":31,"6cef06b21b3fddac2434fb02d1be550d1329edbb6cd306e737b5c76a8c4b1d50":92,"80407d581f98c366f443b21fc16d13a6697441c5c9380a8f79d6a2081bb99a6a":92,"2c6857587dd71fe2317bcd2b901f8e90d334a2ee17cc60b2d2d19e3863aed424":92,"3b08f4c9c3d7ea26ce73d33dc6bc86146034c76a9b25c1547f64a03f03f22959":92,"f1156d1994fc4dac26ca236a03cc5526286cc8aa6ac88ba4ac575eef1387b565":92,"4448ca4b64a5292c31c66127cc80d7f20f23e304f1e59990224bd50a20914272":92,"7d55558b75605606c57ae71f1de010d4d47b703105846eff80803f4e5f1f3e7e":92,"7676ab69954dd995e6834753e62fb2faba9bb667ecb1ed16949b8f1567dfb12c":92,"fcb5d35607de28936ab928e80c6b988a342ccb5670a8624bfda3122e8ade44fa":92,"417cd5b1652a4209798e9f21ff70128687a54dc83cbb2a51eb75460a820d53f4":92,"6f2a712060772ac4daab2def7ade678cb1fb1d1dce6f649704738ace29295064":183,"026420d1764d204c288ea3ee2de05253a9cb2055d805a154bc7f9d6e8256b45a":183,"553d061873ec694842ed005f55828690db3e621cff0e30e2f1f3052f232ed4bf":183,"90f041859babb5ccca2f3af553bc1c10dcf9c72aaa1e2066fe078d3abbb54f63":183,"73020b38d6db64680cf51fd9765b91f4fc71b0304e197caeaf470bc5613c5a84":183} };
+const gq=new URLSearchParams(location.search);
+if (gq.get("preview")==="1") lsSet("as.preview",1);
+if (gq.get("preview")==="0"){ try{ localStorage.removeItem("as.preview"); }catch(e){} }
+const gateActive = STANDALONE && (GATE.on || !!lsGet("as.preview",0));
+const gate={ free:null };
+const MACHA_SVG=(()=>{ try{ return document.querySelector("#writeTab .coach svg").outerHTML; }catch(e){ return ""; } })();
+function gAccess(){ return lsGet("pq.access",null); }
+// none | full (founding family) | trial | pass | trial-ended | pass-ended
+function gState(){ const a=gAccess(); if (!a) return "none"; if (a.k==="family") return "full"; return Date.now()<(a.until||0) ? a.k : a.k+"-ended"; }
+function gEndOfDay(plus){ const e=new Date(); e.setDate(e.getDate()+(plus||0)); e.setHours(23,59,59,999); return e.getTime(); }
+async function gHash(code){ const b=await crypto.subtle.digest("SHA-256", new TextEncoder().encode("animal-sensei|"+code)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+async function gRedeem(raw){
+  const code=String(raw||"").trim().toUpperCase().replace(/\s+/g,""); if (!code) return "empty";
+  let h; try{ h=await gHash(code); }catch(e){ return "error"; }
+  if (GATE.trial.includes(h)){
+    const s=gState(); if (s==="full"||s==="pass") return "have";
+    if (lsGet("pq.trialUsed",0)) return "trial-used";
+    store.set("pq.trialUsed",Date.now()); store.set("pq.access",{k:"trial",until:gEndOfDay(1),t:Date.now()}); return "trial";   // today or tomorrow; it closes at the end of the day the child first reads
+  }
+  const days=GATE.pass[h];
+  if (days){
+    const used=lsGet("pq.codes",[]), id=h.slice(0,12); if (used.includes(id)) return "code-used";
+    const a=gAccess(), base=(a && a.k==="pass" && a.until>Date.now()) ? a.until : Date.now();
+    used.push(id); store.set("pq.codes",used); store.set("pq.access",{k:"pass",until:base+days*86400000,t:Date.now(),days}); return "pass";
+  }
+  return "bad";
+}
+const G_MSG={ empty:"コードを入力してください。 Type your code.", bad:"コードが違うようです。もう一度ご確認ください。 That code didn't match.", error:"このブラウザではコードを確認できませんでした。Safari で開いてください。", "trial-used":"1日体験はすでにお使いいただいています。 The 1-day trial was already used.", "code-used":"このコードはすでに使われています。 This code was already used.", have:"すでにフルレッスンをお使いいただけます。 You already have full access." };
+
+function gHide(){ gate.screen=null; const g=$("gate"); g.hidden=true; g.innerHTML=""; document.body.style.overflow=""; }
+function gShow(html){ const keep=gate.screen; const g=$("gate"); g.innerHTML=`<div class="gcard">${html}</div>`; g.hidden=false; g.scrollTop=0; document.body.style.overflow="hidden"; try{ stopShadow(); }catch(e){} gate.screen=keep; return g; }
+function gHead(){ return `<div class="ghead">${MACHA_SVG}<div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div></div>`; }
+function gLineBtn(label){ return GATE.line ? `<a class="gbtn" href="${GATE.line}" target="_blank" rel="noopener">${label}</a>` : `<span class="gbtn off">LINE公式アカウントは準備中です</span>`; }
+function gCodeBox(ph){ return `<div class="gcode"><input id="gCodeIn" placeholder="${ph}" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="コード Code"><button type="button" id="gCodeGo">ひらく ▶</button></div><div class="gerr" id="gCodeErr"></div>`; }
+function gWireCode(){
+  const go=async ()=>{ const b=$("gCodeGo"), err=$("gCodeErr"); if (!b) return; b.disabled=true; err.textContent="";
+    const v=$("gCodeIn").value.trim().toUpperCase().replace(/\s+/g,"");
+    if (CODE_RE.test(v)){   // a family code: join that family's records
+      const res=await sync.join(v); b.disabled=false;
+      if (res==="ok"){ renderSync(); afterPull(true); if (/ended|none/.test(gState())){ gRoute(); const e2=$("gCodeErr"); if (e2) e2.textContent="家庭コードは確認できましたが、有効なパスがありません。"; } else gRoute(); }
+      else err.textContent = res==="missing" ? "その家庭コードは見つかりませんでした。 No family was found with that code." : "インターネットに接続できませんでした。もう一度お試しください。";
+      return;
+    }
+    const r=await gRedeem(v); b.disabled=false;
+    if (r==="trial"||r==="pass"){ gRoute(); gWelcomeIn(r); } else err.textContent=G_MSG[r]||G_MSG.bad; };
+  const b=$("gCodeGo"); if (b) b.onclick=go; const i=$("gCodeIn"); if (i) i.onkeydown=e=>{ if (e.key==="Enter") go(); };
+}
+function gWelcomeIn(kind){ try{ rb(kind==="trial" ? "Welcome! Today you get my full 25-minute lesson. Tap ▶ Start 25 min!" : "Welcome to Animal Sensei! Let's read a little every day. 継続は力なり!"); }catch(e){} }
+
+// 1) first visit
+function gWelcome(){
+  gate.screen="welcome"; gShow(`${gHead()}
+  <h2>海外で育つ子どものための、<br>日本語の先生。</h2>
+  <p class="en">Japanese reading and writing for kids growing up outside Japan. Your child can do it alone, any time.</p>
+  <div class="kz"><b lang="ja">継続は力なり。</b><p>1日25分。それだけを毎日続ければ、1年後、2年後の日本語は大きく変わります。</p><p class="en">A little every day. 25 minutes a day adds up, year after year.</p></div>
+  <p>まずは<b>5分の無料レッスン</b>から。登録はいりません。お子さまのレベルを選んでください。</p>
+  <div class="glv"><button type="button" data-lv="2">Level 2<span>小学2年生レベル<br>「おばあちゃんの 手紙」</span></button><button type="button" data-lv="4">Level 4<span>小学4年生レベル<br>「二つの ことば」</span></button></div>
+  <p class="gsmall">迷ったら Level 2 から。学年ではなく、今の日本語のレベルで選べます。<br>iPad かパソコンの Safari / Chrome がおすすめです。声に出して読むので、マイクを「許可」してください。</p>
+  <div class="glinks"><button type="button" id="gHave">コードをお持ちの方 ▸</button></div>
+  <div id="gHaveBox" hidden><p class="gsmall">LINEで届いたコード、パスのコード、または家庭コード（MACHA-…）を入力してください。</p>${gCodeBox("コード / CODE")}</div>`);
+  $("gate").querySelectorAll(".glv button").forEach(b=>b.onclick=()=>gEnterFree(+b.dataset.lv));
+  $("gHave").onclick=()=>{ $("gHaveBox").hidden=false; try{ $("gCodeIn").focus(); }catch(e){} }; gWireCode();
+}
+// 2) the free lesson: one story, Macha reads → the child reads aloud → 3 questions
+function gEnterFree(level, quiet){
+  const g=lsGet("as.gate",null)||{}; g.free=level; g.t=g.t||Date.now(); lsSet("as.gate",g); gate.free=level;
+  who=0; store.set("pq.who",0); if (!profiles[0]) profiles[0]={name:"Player 1"}; profiles[0].grade=level; store.set("pq.profiles",profiles);
+  document.body.classList.add("gfree"); gHide();
+  rstore.set("lastP", GATE.free[level]); renderWho(); syncGrade(); renderStars(); if (!quiet) autoArmed=true; showTab("read"); gBar(); window.scrollTo(0,0);
+  if (!quiet) try{ rb("Hi! I'm Macha. I'll read the story first. Listen, then it's your turn!"); }catch(e){}
+}
+function gFreeDone(){ const g=lsGet("as.gate",null)||{}; if (!g.done){ g.done=Date.now(); lsSet("as.gate",g); } try{ giveStar(); cheer("You did it! Great reading!"); }catch(e){} setTimeout(gCTA, 1800); }
+// 3) after the free lesson: LINE → code → the full lesson for one day
+function gCTA(){
+  const done=!!(lsGet("as.gate",null)||{}).done;
+  gate.screen="cta"; gShow(`${gHead()}
+  <h2>${done?"できた！🎉 はじめてのレッスン完了":"続きは、25分のフルレッスンで"}</h2>
+  <p class="en">${done?"Lesson complete! That was day one.":"The full 25-minute lesson is next."}</p>
+  <div class="kz"><b lang="ja">継続は力なり。</b><p>今日の5分が最初の一歩です。毎日25分を1年、2年と続けた先に、「読める」「書ける」日本語があります。</p></div>
+  <p><b>LINEで友だち追加</b>すると、25分のフルレッスンを<b>1日無料</b>で体験できるコードが届きます。</p>
+  <ul class="gl"><li>読む、書く、カタカナ、漢字チェック。毎日25分で終わります。</li><li>先生の予約も送り迎えもいりません。好きな時間に子ども一人でできます。</li><li>読むたびに日本の旅マップが進みます。</li></ul>
+  ${gLineBtn("LINEで友だち追加して、1日体験コードを受け取る")}
+  <p class="gsmall">コードが届いたら、ここに入力してください。</p>${gCodeBox("PANDA-XXXX")}
+  <div class="glinks"><button type="button" id="gPlansBtn">料金を見る ▸</button><button type="button" id="gBack">${done?"もう一度読む":"レッスンにもどる"} ▸</button></div>`);
+  gWireCode(); $("gBack").onclick=()=>{ gHide(); }; $("gPlansBtn").onclick=()=>gPlans(false, true);
+}
+// 4) tomorrow's preview + passes. blocking=true when the trial or pass has ended
+function gPromo(){ return today()<=GATE.promoEnd; }
+function gNextStory(){ const list=visiblePassages(); const nx=list.find(p=>storyStatus(p).st==="new" && !(rp && p.id===rp.id)) || list.find(p=>storyStatus(p).st!=="done" && !(rp && p.id===rp.id)); return nx||null; }
+function gPlans(blocking, fromCTA){
+  const st=gState(), promo=gPromo(), P=promo?GATE.price.promo:GATE.price.regular, R=GATE.price.regular;
+  let nx=null, stop=null; try{ nx=gNextStory(); }catch(e){} try{ const t=tripState(); stop=TRIP[t.n+1]||null; }catch(e){}
+  const title = st==="pass-ended" ? "パスの期間が終わりました" : st==="trial-ended" ? "1日体験、おつかれさまでした！" : fromCTA ? "フルレッスンのパス" : "明日の予告 🎬";
+  const u=nx?artURL(nx.id):"";
+  const preview = nx ? `<div class="gnext">${u?`<img alt="" src="${u}" onerror="this.remove()">`:""}<div><span class="gsmall">次のお話 Next story</span><span class="jp" lang="ja">「${esc(nx.title.replace(/\s*\(Grade \d\)\s*$/,""))}」</span>${stop?`<span class="gsmall">旅マップの次の目的地は ${stop[4]} <span lang="ja">${stop[0]}</span>（${stop[1]}）</span>`:""}</div></div>` : "";
+  const off3=Math.floor((1-P.m3/(P.m1*3))*100);
+  gate.screen=blocking?"wall":"plans"; gShow(`${gHead()}
+  <h2>${title}</h2>
+  ${preview}
+  <div class="kz"><b lang="ja">継続は力なり。</b><p>1日休むより、5分でも続ける。毎日25分の積み重ねが、1年後、2年後に大きな差になります。</p><p class="en">Keep going, a little every day.</p></div>
+  ${promo?`<p><b>オープン記念価格</b>：2027年1月31日までのお申し込みで、通常 月${R.m1}ドルが<b>半額</b>になります。</p>`:""}
+  <div class="gpass">
+    <div><div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?`通常 <s>$${R.m1}</s>`:"1回払い"}</div></div>
+    <div class="best"><span class="tag">${off3}%オフ</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div></div>
+  </div>
+  <ul class="gl"><li>自動更新なしの1回払いです。</li><li>お申し込みから30日以内は返金します。</li><li>新しいお話が毎週増えていきます。</li></ul>
+  ${gLineBtn("LINEで申し込む")}
+  <p class="gsmall">お支払いの確認後、LINEでパスのコードをお送りします。届いたコードをここに入力してください。</p>${gCodeBox("AS3-XXXX-XXXX")}
+  <div class="glinks">${blocking?"":`<button type="button" id="gClose">${fromCTA?"もどる":"今日はここまで。また明日！"} ▸</button>`}</div>`);
+  gWireCode(); const c=$("gClose"); if (c) c.onclick=()=>{ if (fromCTA) gCTA(); else gHide(); };
+}
+// the thin bar at the top
+function gBar(){
+  const bar=$("gbar"); if (!gateActive){ bar.hidden=true; return; } const s=gState();
+  if (gate.free){ bar.innerHTML=`<span>🎁 無料レッスン Free lesson</span><span>① 🐼 きく Listen → ② 🎤 よむ Read aloud → ③ ❓ クイズ 3 questions</span><span class="sp"></span><button type="button" id="gbarBtn">続きをやる ▶</button>`; bar.hidden=false; $("gbarBtn").onclick=gCTA; return; }
+  if (s==="trial"){ bar.innerHTML=`<span>🎁 1日体験 · フルレッスン Full lesson, today</span><span class="sp"></span><button type="button" id="gbarBtn">明日の予告 ▶</button>`; bar.hidden=false; $("gbarBtn").onclick=()=>gPlans(false); return; }
+  if (s==="pass"){ const left=Math.ceil((gAccess().until-Date.now())/86400000); if (left<=7){ bar.innerHTML=`<span>パスはあと ${left} 日です。継続は力なり！</span><span class="sp"></span><button type="button" id="gbarBtn">パスを続ける ▶</button>`; bar.hidden=false; $("gbarBtn").onclick=()=>gPlans(false); return; } }
+  bar.hidden=true;
+}
+// families on a trial or a pass choose Level 2 or Level 4 (the levels that have a full set of stories)
+function gLevels(){
+  const sel=$("gradeSel"); if (sel.dataset.lv) return; sel.dataset.lv="1"; sel.innerHTML=`<option value="2">Level 2</option><option value="4">Level 4</option>`;
+  let ch=false; profiles.forEach((p,i)=>{ const g=p.grade||[2,4][i]||2; if (g!==2 && g!==4){ p.grade=2; ch=true; } }); if (ch) store.set("pq.profiles",profiles); syncGrade();
+}
+function gRoute(){
+  if (!gateActive) return; const s=gState(), wasFree=!!gate.free;
+  if (s==="none"){ if (wasFree) return; const g=lsGet("as.gate",null); if (g && g.free){ gEnterFree(g.free, true); if (g.done) gCTA(); } else if (gate.screen!=="welcome") gWelcome(); return; }
+  gate.free=null; document.body.classList.remove("gfree"); if (s!=="full") gLevels(); gBar();
+  if (wasFree){ try{ renderWho(); syncGrade(); renderStars(); renderStamp(); showTab("read"); }catch(e){} }
+  if (s==="trial-ended" || s==="pass-ended"){ if (gate.screen!=="wall") gPlans(true); } else if (gate.screen!=="plans") gHide();
+}
+// hooks into the lesson
+{ const ow=openWrite; openWrite=function(){ if (gate.free){ gFreeDone(); return; } ow(); };
+  const md=markDay; markDay=function(part, extra){ md(part, extra); try{ gAfterDay(part); }catch(e){} };
+  const ap=afterPull; afterPull=function(full){ ap(full); try{ gRoute(); }catch(e){} }; }
+function gAfterDay(part){
+  if (!gateActive) return; const a=gAccess(); if (!a || a.k!=="trial" || Date.now()>a.until) return;
+  if (part==="read" && !a.day){ a.day=today(); a.until=Math.min(a.until, gEndOfDay(0)); store.set("pq.access",a); }   // the trial is one study day
+  const d=dayLog()[today()]||{}; if (d.read && d.write && d.kata && lsGet("as.tmr",null)!==today()){ lsSet("as.tmr",today()); setTimeout(()=>{ if ($("gate").hidden) gPlans(false); }, 5000); }
+}
+(async ()=>{
+  if (!gateActive) return;
+  try{
+    const c=gq.get("trial")||gq.get("code");
+    if (c){ const r=await gRedeem(c); try{ history.replaceState(null,"",location.pathname); }catch(e){} gRoute(); if (r==="trial"||r==="pass") gWelcomeIn(r); return; }
+    gRoute();
+    setInterval(()=>{ try{ if (/ended/.test(gState()) && $("gate").hidden) gRoute(); }catch(e){} }, 60000);
+  }catch(e){ console.error("gate", e); }
+})();
 
 </script>
 
