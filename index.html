@@ -2316,9 +2316,11 @@ function gWelcomeIn(kind){ try{ rb(kind==="trial" ? "Welcome! Today you get my f
 // 1) first visit
 function gWelcome(){
   gate.screen="welcome"; gShow(`${gHead()}
-  <h2>海外で育つ子どものための、<br>日本語の先生。</h2>
-  <p class="en">Japanese reading and writing for kids growing up outside Japan. Your child can do it alone, any time.</p>
-  <div class="kz"><b lang="ja">継続は力なり。</b><p>1日25分。それだけを毎日続ければ、1年後、2年後の日本語は大きく変わります。</p><p class="en">A little every day. 25 minutes a day adds up, year after year.</p></div>
+  <h2>日本語より英語の方が得意な<br>子どもたちへ。</h2>
+  <p>海外で暮らす子どものための、日本語教育プログラム。</p>
+  <p class="en">A Japanese program for kids growing up outside Japan.</p>
+  <ul class="gl"><li>毎日25分。好きな時間にできます。</li><li>25分なら、お子さんの隣で見てあげられます。</li><li>終わったら、好きなことをしよう。毎日の約束にしやすい長さです。</li></ul>
+  <div class="kz"><b lang="ja">継続は力なり。</b><p>毎日少しずつでも続ける。毎日25分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en">A little every day. 25 minutes a day adds up, year after year.</p></div>
   <p>まずは<b>5分の無料レッスン</b>から。登録はいりません。お子さまのレベルを選んでください。</p>
   <div class="glv"><button type="button" data-lv="2">Level 2<span>小学2年生レベル<br>「おばあちゃんの 手紙」</span></button><button type="button" data-lv="4">Level 4<span>小学4年生レベル<br>「二つの ことば」</span></button></div>
   <p class="gsmall">迷ったら Level 2 から。学年ではなく、今の日本語のレベルで選べます。<br>iPad かパソコンの Safari / Chrome がおすすめです。声に出して読むので、マイクを「許可」してください。</p>
@@ -2344,7 +2346,7 @@ function gCTA(){
   <p class="en">${done?"Lesson complete! That was day one.":"The full 25-minute lesson is next."}</p>
   <div class="kz"><b lang="ja">継続は力なり。</b><p>今日の5分が最初の一歩です。毎日25分を1年、2年と続けた先に、「読める」「書ける」日本語があります。</p></div>
   <p><b>LINEで友だち追加</b>すると、25分のフルレッスンを<b>1日無料</b>で体験できるコードが届きます。</p>
-  <ul class="gl"><li>読む、書く、カタカナ、漢字チェック。毎日25分で終わります。</li><li>先生の予約も送り迎えもいりません。好きな時間に子ども一人でできます。</li><li>読むたびに日本の旅マップが進みます。</li></ul>
+  <ul class="gl"><li>読む、書く、カタカナ、漢字チェック。毎日25分で終わります。</li><li>先生の予約も送り迎えもいりません。好きな時間にできます。</li><li>25分なら、お子さんの隣で見てあげられます。</li><li>読むたびに日本の旅マップが進みます。</li></ul>
   ${gPromo()?`<div class="gsale"><span>🎉 オープン記念</span><b>50%オフ</b><span>2027年1月31日まで</span></div>`:""}
   ${gLineBtn("LINEで友だち追加して、1日体験コードを受け取る")}
   <p class="gsmall">コードが届いたら、ここに入力してください。</p>${gCodeBox("PANDA-XXXX")}
