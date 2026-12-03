@@ -381,6 +381,8 @@ textarea{width:100%;font:inherit;font-family:var(--model);font-size:18px;padding
 #gate .gpass .pr{font-family:var(--display);font-size:38px;font-weight:700;line-height:1.15}
 #gate .gpass .was{font-size:13px;color:var(--muted)}
 #gate .gpass s{color:var(--muted)}
+#gate .gsale{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#B3261E;color:#fff;border-radius:20px;padding:14px 16px;margin:14px 0 22px;font-size:17px;font-weight:800;text-align:center}
+#gate .gsale b{font-family:var(--display);font-size:44px;line-height:1;font-weight:700}
 #gate ul.gl{margin:8px 0;padding-left:1.2em;font-size:15px;line-height:1.8;font-weight:600}
 @media (max-width:520px){ #gate .gcard{padding:20px 16px} #gate h2{font-size:21px} #gate .glv,#gate .gpass{grid-template-columns:1fr} #gate .gnext img{width:96px;height:70px} }
 #gbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--sun);color:var(--sun-ink);padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;font-size:15px;font-weight:800}
@@ -2343,6 +2345,7 @@ function gCTA(){
   <div class="kz"><b lang="ja">継続は力なり。</b><p>今日の5分が最初の一歩です。毎日25分を1年、2年と続けた先に、「読める」「書ける」日本語があります。</p></div>
   <p><b>LINEで友だち追加</b>すると、25分のフルレッスンを<b>1日無料</b>で体験できるコードが届きます。</p>
   <ul class="gl"><li>読む、書く、カタカナ、漢字チェック。毎日25分で終わります。</li><li>先生の予約も送り迎えもいりません。好きな時間に子ども一人でできます。</li><li>読むたびに日本の旅マップが進みます。</li></ul>
+  ${gPromo()?`<div class="gsale"><span>🎉 オープン記念</span><b>50%オフ</b><span>2027年1月31日まで</span></div>`:""}
   ${gLineBtn("LINEで友だち追加して、1日体験コードを受け取る")}
   <p class="gsmall">コードが届いたら、ここに入力してください。</p>${gCodeBox("PANDA-XXXX")}
   <div class="glinks"><button type="button" id="gPlansBtn">料金を見る ▸</button><button type="button" id="gBack">${done?"もう一度読む":"レッスンにもどる"} ▸</button></div>`);
@@ -2357,17 +2360,17 @@ function gPlans(blocking, fromCTA){
   const title = st==="pass-ended" ? "パスの期間が終わりました" : st==="trial-ended" ? "1日体験、おつかれさまでした！" : fromCTA ? "フルレッスンのパス" : "明日の予告 🎬";
   const u=nx?artURL(nx.id):"";
   const preview = nx ? `<div class="gnext">${u?`<img alt="" src="${u}" onerror="this.remove()">`:""}<div><span class="gsmall">次のお話 Next story</span><span class="jp" lang="ja">「${esc(nx.title.replace(/\s*\(Grade \d\)\s*$/,""))}」</span>${stop?`<span class="gsmall">旅マップの次の目的地は ${stop[4]} <span lang="ja">${stop[0]}</span>（${stop[1]}）</span>`:""}</div></div>` : "";
-  const off3=Math.floor((1-P.m3/(P.m1*3))*100);
+  const off1=Math.floor((1-P.m1/R.m1)*100), off3=Math.floor((1-P.m3/((promo?R.m1:P.m1)*3))*100);
   gate.screen=blocking?"wall":"plans"; gShow(`${gHead()}
   <h2>${title}</h2>
   ${preview}
-  <div class="kz"><b lang="ja">継続は力なり。</b><p>1日休むより、5分でも続ける。毎日25分の積み重ねが、1年後、2年後に大きな差になります。</p><p class="en">Keep going, a little every day.</p></div>
-  ${promo?`<p><b>オープン記念価格</b>：2027年1月31日までのお申し込みで、通常 月${R.m1}ドルが<b>半額</b>になります。</p>`:""}
+  <div class="kz"><b lang="ja">継続は力なり。</b><p>毎日少しずつでも続ける。毎日25分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en">Keep going, a little every day.</p></div>
+  ${promo?`<div class="gsale"><span>🎉 オープン記念</span><b>${off1}%オフ</b><span>2027年1月31日まで</span></div>`:""}
   <div class="gpass">
-    <div><div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?`通常 <s>$${R.m1}</s>`:"1回払い"}</div></div>
-    <div class="best"><span class="tag">${off3}%オフ</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div></div>
+    <div>${promo?`<span class="tag">${off1}%オフ</span>`:""}<div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?`通常 <s>$${R.m1}</s>`:"1回払い"}</div></div>
+    <div class="best"><span class="tag">${off3}%オフ · いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?`通常の3か月分 <s>$${R.m1*3}</s> · `:""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div></div>
   </div>
-  <ul class="gl"><li>自動更新なしの1回払いです。</li><li>お申し込みから30日以内は返金します。</li><li>新しいお話が毎週増えていきます。</li></ul>
+  <ul class="gl"><li>新しいお話が毎週増えます。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li></ul>
   ${gLineBtn("LINEで申し込む")}
   <p class="gsmall">お支払いの確認後、LINEでパスのコードをお送りします。届いたコードをここに入力してください。</p>${gCodeBox("AS3-XXXX-XXXX")}
   <div class="glinks">${blocking?"":`<button type="button" id="gClose">${fromCTA?"もどる":"今日はここまで。また明日！"} ▸</button>`}</div>`);
