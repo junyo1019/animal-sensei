@@ -1868,7 +1868,7 @@ $("dictIn").addEventListener("input", ()=>{
 let micFinals="", micFirst=true, micAlive=false, micDownAt=0, srFlag=null;
 function micMake(){
   const r=new SR(); r.lang="ja-JP"; r.continuous=true; r.interimResults=true;
-  r.onresult=(e)=>{ let interim=""; for (let i=e.resultIndex;i<e.results.length;i++){ const x=e.results[i]; if (x.isFinal) micFinals+=x[0].transcript; else interim+=x[0].transcript; } transcript=micFinals+interim; $("micStatus").textContent="🎤 listening… "+transcript.slice(-30); paintProgress(transcript); };
+  r.onresult=(e)=>{ let interim=""; for (let i=e.resultIndex;i<e.results.length;i++){ const x=e.results[i]; if (x.isFinal) micFinals+=x[0].transcript; else interim+=x[0].transcript; } transcript=micFinals+interim; $("micStatus").textContent="🎤 listening… "+transcript.replace(/‖/g," ").slice(-30); paintProgress(transcript); };
   r.onerror=(e)=>{ const blocked=(e.error==="not-allowed"||e.error==="service-not-allowed");
     if (!micFirst){ if (blocked && reading && rec===r) micNeedTap(); return; }   /* later on: a pause or a time-out is normal, onend opens a new mic */
     rec=null;
@@ -1876,12 +1876,12 @@ function micMake(){
     useDictation(blocked ? "The mic can't be used directly here, so use the keyboard mic instead." : "Mic error ("+e.error+"). Use the keyboard mic instead."); };
   r.onstart=()=>{ micFirst=false; micAlive=true; micDownAt=0; if (srFlag) srFlag(); const b=document.getElementById("micResume"); if (b) $("micStatus").textContent="🎤 listening…"; };
   r.onend=()=>{ if (rec!==r) return; micAlive=false; micDownAt=Date.now(); if (!reading || doneWait) return;
-    micFinals=transcript;   /* keep everything heard so far, even words the mic had not confirmed yet */
+    micFinals=transcript+((transcript && !/‖$/.test(transcript))?"‖":"");   /* keep everything heard so far, and mark the place where the mic was not listening */
     setTimeout(()=>{ if (reading && rec===r && !doneWait) micReopen(); }, 120); };
   return r;
 }
 function micReopen(){ try{ const r=micMake(); rec=r; r.start(); }catch(e){ micNeedTap(); } }
-function micNeedTap(){ if (!reading) return; $("micStatus").innerHTML='🎤 The mic stopped. <button type="button" class="chip go" id="micResume">🎤 Tap here to keep listening</button>'; document.getElementById("micResume").onclick=()=>{ micFinals=transcript; micReopen(); }; }
+function micNeedTap(){ if (!reading) return; $("micStatus").innerHTML='🎤 The mic stopped. <button type="button" class="chip go" id="micResume">🎤 Tap here to keep listening</button>'; document.getElementById("micResume").onclick=()=>{ micFinals=transcript+((transcript && !/‖$/.test(transcript))?"‖":""); micReopen(); }; }
 setInterval(()=>{ if (reading && rec && !micFirst && !micAlive && !doneWait && micDownAt && Date.now()-micDownAt>2500 && !document.getElementById("micResume")) micNeedTap(); }, 1000);   /* the new mic did not come up by itself: ask for a tap */
 
 // Done: the mic is always a moment behind, so first let it finish the last line, then score
@@ -1940,7 +1940,7 @@ function finishRead(){
     if (pass && !was) giveStar(); }
   else { sessions.push({date:today(),sec,acc,taps:tapsThisRead,stumbles:stumbleWords,pass,blue:pass,reads:1}); rstore.set("sess."+rp.id,sessions); if (pass) giveStar(); }
   if (pass) cheer("Perfect! All blue! You read the whole story!");
-  try{ rstore.set("heard."+rp.id, transcript.trim().slice(0,400)); }catch(e){}
+  try{ rstore.set("heard."+rp.id, transcript.replace(/‖/g," ").trim().slice(0,400)); }catch(e){}
   const firstTrip=rstore.get("trip",null)===null && !Object.values(dayLog()).some(d=>d.read);
   markDay("read",{story:rp.title});
   try{ if (firstTrip){ rstore.set("trip",{n:0,last:today(),lap:1}); renderTripCard(); setTimeout(()=>tripOpen(null),2600); } else tripAdvance(); }catch(e){}
@@ -2011,16 +2011,17 @@ const KSTEM_KEYS=Object.keys(KSTEM).sort((a,b)=>b.length-a.length);
 function kanaHit(c, win){
   const w=kataToHira(win); let at=w.indexOf(c); if (at>=0) return {at, len:c.length};
   for (const k of KSTEM_KEYS) if (c.startsWith(k)) for (const alt of KSTEM[k].split("|")){ const f=kataToHira(canon(alt))+c.slice(k.length); at=w.indexOf(f); if (at>=0) return {at, len:f.length}; }
+  const hm=c.match(/^.+?(くん|さん|ちゃん)(.*)$/); if (hm){ for (const hon of (hm[1]==="くん"?["くん","君"]:hm[1]==="さん"?["さん"]:["ちゃん"])){ const f=hon+hm[2]; const j=w.indexOf(f); if (j>=1) return {at:0, len:j+f.length}; } }   /* a name: the mic may write it with any kanji */
   if (c.length>=3) for (let k=1;k<=Math.min(2,c.length-2);k++){ const tail=c.slice(k); let j=w.indexOf(tail); while (j>=0){ if (j>=1 && /[一-鿿々]/.test(w[j-1])) return {at:j-1, len:tail.length+1}; j=w.indexOf(tail, j+1); } }
   return {at:-1, len:0};
 }
 function judge(heard){
-  const h=canon(normHeard(heard)).replace(/[\s、。「」！？!?,.]/g,""); let hpos=0, last=-1, debt=0; const hit={};
+  const h=canon(normHeard(heard)).replace(/[\s、。「」！？!?,.]/g,""); let hpos=0, last=-1, debt=0; const hit={}, pos={};
   for (const o of rTok){
     const surf=canon(o.s).replace(/[\s、。「」！？]/g,""); if (!surf) continue;
     if (!o.kanji && !o.kana){ debt+=surf.length; continue; }   /* single kana and symbols are not checked and never move the place */
     if (o.kana){ const kw=h.slice(hpos, hpos+surf.length+(surf.length<=2?3:8)+debt), kh=kanaHit(surf, kw);
-      if (kh.at>=0){ hpos+=kh.at+kh.len; hit[o.i]=1; last=o.i; debt=0; } else debt+=surf.length; continue; }
+      if (kh.at>=0){ pos[o.i]=[hpos+kh.at, hpos+kh.at+kh.len]; hpos+=kh.at+kh.len; hit[o.i]=1; last=o.i; debt=0; } else debt+=surf.length; continue; }
     const win=h.slice(hpos, hpos+surf.length+12+debt);   // debt: text skipped since the last match (e.g. くばります heard as 配ります) widens the search so one miss never blocks the rest
     let at=win.indexOf(surf), len=surf.length;
     if (at<0 && o.kanji){ at=win.indexOf(o.r); len=o.r.length; }                 // heard as kana
@@ -2029,8 +2030,19 @@ function judge(heard){
     if (at<0 && o.kanji){   // kanji + okurigana in the story, but the recognizer wrote the whole word in kanji (友だち → 友達)
       const m=surf.match(/^([一-鿿]+)([぀-ゟ]{2,})$/); if (m){ const j=win.indexOf(m[1]); if (j>=0 && j<=2 && /[一-鿿]/.test(win[j+m[1].length]||"")){ at=j; len=m[1].length+1; } } }
     if (at<0 && !o.kanji && surf.length>=3){ const part=surf.slice(0,2); at=win.indexOf(part); len=part.length; }   // kana words: loose
-    if (at>=0){ hpos+=at+len; hit[o.i]=1; last=o.i; debt=0; } else debt+=(o.kanji?o.r.length:surf.length);
+    if (at>=0){ pos[o.i]=[hpos+at, hpos+at+len]; hpos+=at+len; hit[o.i]=1; last=o.i; debt=0; } else debt+=(o.kanji?o.r.length:surf.length);
   }
+  /* second look at words that did not match, between two words that did:
+     - the mic was reopening there (‖): the child may have read it while nothing was listening, so up to four words are let through;
+     - something was heard there, just written another way: hiragana words are let through. A hiragana word is red only when nothing was heard in its place. */
+  { let prevEnd=0, grp=[], plain=0;   /* plain: small unchecked letters (は, を …) that belong between the two words anyway */
+    for (const o of rTok){ if (o.i>last) break; if (!(o.kanji||o.kana)){ plain+=canon(o.s).replace(/[\s、。「」！？]/g,"").length; continue; }
+      if (!hit[o.i]){ grp.push(o); continue; }
+      if (grp.length){ const seg=h.slice(prevEnd, pos[o.i][0]), txt=seg.replace(/‖/g,"");
+        if (seg.includes("‖") && grp.length<=4) grp.forEach(x=>{ hit[x.i]=1; });
+        else if (txt.length-plain>=grp.length) grp.forEach(x=>{ if (x.kana) hit[x.i]=1; });
+        grp=[]; }
+      prevEnd=pos[o.i][1]; plain=0; } }
   return {last, st:rTok.map(o=> o.i>last ? "" : ((o.kanji||o.kana) ? (hit[o.i]?"ok":"miss") : "ok"))};
 }
 // scroll only when the word is hidden (behind the sticky clock, or below the screen)
