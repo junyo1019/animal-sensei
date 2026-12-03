@@ -8,6 +8,6 @@ img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd}fig
 const A=JSON.parse(s.split("/*ART*/")[1]),st=JSON.parse(s.match(/ART_STYLE=("(?:[^"\\\\]|\\\\.)*")/)[1]),en=JSON.parse(s.match(/ART_END=("(?:[^"\\\\]|\\\\.)*")/)[1]);
 const V="https://animal-sensei-voice.junyo1019.workers.dev/img?p=",o=document.getElementById("o");
 for(const k in A){const f=document.createElement("figure");f.innerHTML=`<img alt=""><figcaption>${k}</figcaption>`;o.appendChild(f);
- await new Promise(r=>{const i=f.firstChild;i.onload=i.onerror=r;i.src=V+encodeURIComponent(st+A[k]+en);});}
+ await new Promise(r=>{const i=f.firstChild;i.onload=i.onerror=r;const two=A[k].startsWith("2|");i.src=(two?V.replace("/img?","/img2?"):V)+encodeURIComponent(st+(two?A[k].slice(2):A[k])+en);});}
 document.title="done";})();
 </script></html>
