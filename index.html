@@ -431,7 +431,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div class="clock" id="clock" aria-live="off">
   <div><div class="lbl" id="clockLbl">TODAY · 25 MIN</div><div class="big" id="clockBig">25:00</div></div>
   <div class="steps" id="clockSteps" hidden></div>
-  <div class="ctl"><button type="button" class="go" id="clockStart">▶ Start 25 min</button><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
+  <div class="ctl"><button type="button" class="go" id="clockStart">▶ Start 25 min</button><select id="lenSel" hidden aria-label="Lesson length" style="font:inherit;font-weight:800;border-radius:999px;padding:8px 12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)"><option value="15">15 min</option><option value="20">20 min</option><option value="25">25 min</option><option value="30">30 min</option></select><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
   <div class="bar"><i id="clockBar"></i></div>
 </div>
 <nav class="tabs" role="tablist">
@@ -1263,7 +1263,12 @@ const rb = t => { $("rbubble").textContent=t; };
 // ---------- tabs
 // ---------- the 20-minute clock: one big countdown, plus a countdown for each step of the day
 const PLAN=[{id:"read",name:"Read",tab:"read",min:13},{id:"write",name:"Write",tab:"write",min:7},{id:"kata",name:"Katakana",tab:"write",min:3},{id:"wrap",name:"Wrap up",tab:"read",min:2}];
-const TOTAL_MIN = PLAN.reduce((a,p)=>a+p.min,0);
+// lesson length in minutes: the founding family keeps 25; families on a trial or a pass start at 20 and can choose 15, 20, 25 or 30
+const PLANS={15:[8,4,2,1],20:[10,6,3,1],25:[13,7,3,2],30:[16,9,3,2]}, LEN_WORD={15:"Fifteen",20:"Twenty",25:"Twenty-five",30:"Thirty"};
+let TOTAL_MIN=25;
+function lessonLen(){ const a=lsGet("pq.access",null), fam=!a || a.k==="family"; const v=+lsGet("pq.len",0); if (!fam && PLANS[v]) return v; return fam ? 25 : 20; }
+function applyLen(){ const L=lessonLen(), m=PLANS[L]; PLAN.forEach((p,i)=>{ p.min=m[i]; }); TOTAL_MIN=L;
+  try{ $("clockStart").textContent=`▶ Start ${L} min`; const a=lsGet("pq.access",null), sel=$("lenSel"); sel.value=String(L); sel.hidden=!(a && a.k!=="family") || !!clk; }catch(e){} }
 let clk = store.get("pq.clock", null);   // {start, step, stepStart, paused}
 let clkTimer=null; let clkChimed={}; let clkSound=store.get("pq.clockSound",true); let lastTick=-1; let ac=null;
 function beep(f,dur,vol){ if (!clkSound) return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==="suspended") ac.resume(); const o=ac.createOscillator(), g=ac.createGain(); o.type="square"; o.frequency.value=f; o.connect(g); g.connect(ac.destination); const t=ac.currentTime; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.start(t); o.stop(t+dur+0.02); }catch(e){} }
@@ -1288,13 +1293,14 @@ function tick(){
   const b=document.querySelector("#st"+clk.step+" b"); if (b) b.textContent=fmt(Math.max(0,sl));
   // pip, pip, pip: a soft tick every second for the last 3 minutes, louder in the last 10 seconds
   const sec=Math.ceil(tl); if (tl>0 && tl<=180 && sec!==lastTick){ lastTick=sec; if (sec===180) { beep(1200,0.12,0.25); setTimeout(()=>beep(1200,0.12,0.25),200); setTimeout(()=>beep(1200,0.12,0.25),400); } else beep(sec<=10?1400:1000, sec<=10?0.1:0.05, sec<=10?0.25:0.08); }
-  if (tl<=0 && !clkChimed.end){ clkChimed.end=true; ding("end"); rb("Time's up! You focused for 25 minutes. ⭐"); cheer("Time is up! You focused the whole time. Great work! See you tomorrow!"); }
+  if (tl<=0 && !clkChimed.end){ clkChimed.end=true; ding("end"); rb(`Time's up! You focused for ${TOTAL_MIN} minutes. ⭐`); cheer("Time is up! You focused the whole time. Great work! See you tomorrow!"); }
 }
 function gotoStep(i){ if (!clk) return; clk.step=Math.min(PLAN.length-1,i); clk.stepStart=Date.now(); store.set("pq.clock",clk); clkChimed[clk.step]=false; $("clockNext").classList.remove("go"); renderSteps(); const p=PLAN[clk.step]; showTab(p.tab); rb(`${p.name}: ${p.min} minutes. Go!`); if (p.id==="kata") startKatakana(); tick(); }
-$("clockStart").onclick=()=>{ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); }catch(e){} clk={start:Date.now(),step:0,stepStart:Date.now()}; clkChimed={}; store.set("pq.clock",clk); $("clockStart").hidden=true; $("clockNext").hidden=false; $("clockReset").hidden=false; renderSteps(); showTab("read"); rb("Let's go! 25 minutes of focus. Start with reading."); cheer("Let's go! Twenty-five minutes starts now."); autoRead(); tick(); };
+$("clockStart").onclick=()=>{ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); }catch(e){} clk={start:Date.now(),step:0,stepStart:Date.now()}; clkChimed={}; store.set("pq.clock",clk); $("clockStart").hidden=true; $("clockNext").hidden=false; $("clockReset").hidden=false; renderSteps(); showTab("read"); rb(`Let's go! ${TOTAL_MIN} minutes of focus. Start with reading.`); cheer(`Let's go! ${LEN_WORD[TOTAL_MIN]} minutes starts now.`); try{ $("lenSel").hidden=true; }catch(e){} autoRead(); tick(); };
 $("clockNext").onclick=()=>{ if (!clk) return; if (clk.step>=PLAN.length-1){ $("clockReset").click(); return; } gotoStep(clk.step+1); };
-$("clockReset").onclick=()=>{ clk=null; store.set("pq.clock",null); clkChimed={}; $("clockStart").hidden=false; $("clockNext").hidden=true; $("clockReset").hidden=true; $("clockNext").classList.remove("go"); tick(); };
-(function(){ if (clk && Date.now()-clk.start > 90*60*1000){ clk=null; store.set("pq.clock",null); } if (clk){ $("clockStart").hidden=true; $("clockNext").hidden=false; $("clockReset").hidden=false; } renderSteps(); tick(); clkTimer=setInterval(tick,1000); })();
+$("lenSel").onchange=()=>{ const v=+$("lenSel").value; if (PLANS[v]){ store.set("pq.len",v); applyLen(); tick(); } };
+$("clockReset").onclick=()=>{ clk=null; store.set("pq.clock",null); applyLen(); clkChimed={}; $("clockStart").hidden=false; $("clockNext").hidden=true; $("clockReset").hidden=true; $("clockNext").classList.remove("go"); tick(); };
+(function(){ if (clk && Date.now()-clk.start > 90*60*1000){ clk=null; store.set("pq.clock",null); } if (clk){ $("clockStart").hidden=true; $("clockNext").hidden=false; $("clockReset").hidden=false; } applyLen(); renderSteps(); tick(); clkTimer=setInterval(tick,1000); })();
 
 function showTab(name){
   const w = name==="write";
@@ -2265,7 +2271,7 @@ try{ renderSync(); sync.start(); }catch(e){ console.error("sync init", e); }
 
 // =====================================================================
 // ENTRY GATE — for families who are new to Animal Sensei:
-//   free 5-minute lesson (no sign-up) → code from LINE opens the full 25-minute lesson for one day → pass code
+//   free 5-minute lesson (no sign-up) → code from LINE opens the full 20-minute lesson for one day → pass code
 // The founding family (a device that already held records, or one that joins their family code) never sees any of this.
 // GATE.on=false keeps it switched off for everyone. To try it: open the page in a private tab with ?preview=1 at the end of the address.
 // Codes are never stored here, only their fingerprints. Pass lengths are in days.
@@ -2321,7 +2327,7 @@ function gWireCode(){
     if (r==="trial"||r==="pass"){ gRoute(); gWelcomeIn(r); } else err.textContent=G_MSG[r]||G_MSG.bad; };
   const b=$("gCodeGo"); if (b) b.onclick=go; const i=$("gCodeIn"); if (i) i.onkeydown=e=>{ if (e.key==="Enter") go(); };
 }
-function gWelcomeIn(kind){ try{ rb(kind==="trial" ? "Welcome! Today you get my full 25-minute lesson. Tap ▶ Start 25 min!" : "Welcome to Animal Sensei! Let's read a little every day. 継続は力なり!"); }catch(e){} }
+function gWelcomeIn(kind){ try{ rb(kind==="trial" ? "Welcome! Today you get my full 20-minute lesson. Tap ▶ Start 20 min!" : "Welcome to Animal Sensei! Let's read a little every day. 継続は力なり!"); }catch(e){} }
 
 // 1) first visit
 function gWelcome(){
@@ -2329,8 +2335,8 @@ function gWelcome(){
   <h2>日本語より英語の方が得意な<br>お子さまのために。</h2>
   <p>海外で暮らす子どものための、日本語学習プログラム。</p>
   <p class="en">A Japanese program for kids growing up outside Japan.</p>
-  <ul class="gl"><li>毎日25分。好きな時間にできます。</li><li>25分なら、お子さまの隣で見てあげられます。</li><li>終わったら、好きなことをしよう。毎日の約束にしやすい長さです。</li></ul>
-  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日25分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari).</b> A Japanese proverb that means “to keep going is strength.” Small steps taken every day turn into real ability over time. That is why Animal Sensei is built around 25 minutes a day. Keep it up for a year or two, and the difference is big.</p></div>
+  <ul class="gl"><li>毎日20分。好きな時間にできます。</li><li>20分なら、お子さまの隣で見てあげられます。</li><li>終わったら、好きなことをしよう。毎日の約束にしやすい長さです。</li><li>ボタンや説明はすべて英語です。英語の方が得意な子どもが、自分で進められます。</li></ul>
+  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日20分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari).</b> A Japanese proverb that means “to keep going is strength.” Small steps taken every day turn into real ability over time. That is why Animal Sensei is built around 20 minutes a day. Keep it up for a year or two, and the difference is big.</p></div>
   <p>まずは<b>5分の無料レッスン</b>から。登録はいりません。お子さまのレベルを選んでください。</p>
   <div class="glv"><button type="button" data-lv="2">Level 2<span>小学2年生レベル<br>「おばあちゃんの 手紙」</span></button><button type="button" data-lv="4">Level 4<span>小学4年生レベル<br>「二つの ことば」</span></button></div>
   <p class="gsmall">迷ったら Level 2 から。学年ではなく、今の日本語のレベルで選べます。<br>iPad かパソコンの Safari / Chrome がおすすめです。声に出して読むので、マイクを「許可」してください。</p>
@@ -2352,11 +2358,11 @@ function gFreeDone(){ const g=lsGet("as.gate",null)||{}; if (!g.done){ g.done=Da
 function gCTA(){
   const done=!!(lsGet("as.gate",null)||{}).done;
   gate.screen="cta"; gShow(`${gHead()}
-  <h2>${done?"できた！🎉 はじめてのレッスン完了":"続きは、25分のフルレッスンで"}</h2>
-  <p class="en">${done?"Lesson complete! That was day one.":"The full 25-minute lesson is next."}</p>
-  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>今日の5分が最初の一歩です。毎日25分を1年、2年と続けた先に、「読める」「書ける」日本語があります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” Today was the first step.</p></div>
-  <p><b>LINEで友だち追加</b>すると、25分のフルレッスンを<b>1日無料</b>で体験できるコードが届きます。</p>
-  <ul class="gl"><li>読む、書く、カタカナ、漢字チェック。毎日25分で終わります。</li><li>先生の予約も送り迎えもいりません。好きな時間にできます。</li><li>25分なら、お子さまの隣で見てあげられます。</li><li>読むたびに日本の旅マップが進みます。</li></ul>
+  <h2>${done?"できた！🎉 はじめてのレッスン完了":"続きは、20分のフルレッスンで"}</h2>
+  <p class="en">${done?"Lesson complete! That was day one.":"The full 20-minute lesson is next."}</p>
+  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>今日の5分が最初の一歩です。毎日20分を1年、2年と続けた先に、「読める」「書ける」日本語があります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” Today was the first step.</p></div>
+  <p><b>LINEで友だち追加</b>すると、20分のフルレッスンを<b>1日無料</b>で体験できるコードが届きます。</p>
+  <ul class="gl"><li>読む、書く、カタカナ、漢字チェック。毎日20分で終わります。</li><li>先生の予約も送り迎えもいりません。好きな時間にできます。</li><li>20分なら、お子さまの隣で見てあげられます。</li><li>読むたびに日本の旅マップが進みます。</li></ul>
   ${gPromo()?`<div class="gsale"><span>🎉 オープン記念</span><b>50%オフ</b><span>2027年1月31日まで</span></div>`:""}
   ${gLineBtn("LINEで友だち追加して、1日体験コードを受け取る")}
   <p class="gsmall">コードが届いたら、ここに入力してください。</p>${gCodeBox("PANDA-XXXX")}
@@ -2376,13 +2382,13 @@ function gPlans(blocking, fromCTA){
   gate.screen=blocking?"wall":"plans"; gShow(`${gHead()}
   <h2>${title}</h2>
   ${preview}
-  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日25分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” A little every day adds up to a big difference in a year or two.</p></div>
+  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日20分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” A little every day adds up to a big difference in a year or two.</p></div>
   ${promo?`<div class="gsale"><span>🎉 オープン記念</span><b>${off1}%オフ</b><span>2027年1月31日まで</span></div>`:""}
   <div class="gpass">
     <div>${promo?`<span class="tag">${off1}%オフ</span>`:""}<div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?`通常 <s>$${R.m1}</s>`:"1回払い"}</div></div>
     <div class="best"><span class="tag">${off3}%オフ · いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?`通常の3か月分 <s>$${R.m1*3}</s> · `:""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div></div>
   </div>
-  <ul class="gl"><li>新しいお話が毎週増えます。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li></ul>
+  <ul class="gl"><li>ボタンや説明はすべて英語。英語の方が得意な子どもが、自分で進められます。</li><li>1日の長さは20分が基本。15分から30分まで選べます。</li><li>新しいお話が毎週増えます。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li></ul>
   ${gLineBtn("LINEで申し込む")}
   <p class="gsmall">お支払いの確認後、LINEでパスのコードをお送りします。届いたコードをここに入力してください。</p>${gCodeBox("AS3-XXXX-XXXX")}
   <div class="glinks">${blocking?"":`<button type="button" id="gClose">${fromCTA?"もどる":"今日はここまで。また明日！"} ▸</button>`}</div>`);
@@ -2404,7 +2410,7 @@ function gLevels(){
 function gRoute(){
   if (!gateActive) return; const s=gState(), wasFree=!!gate.free;
   if (s==="none"){ if (wasFree) return; const g=lsGet("as.gate",null); if (g && g.free){ gEnterFree(g.free, true); if (g.done) gCTA(); } else if (gate.screen!=="welcome") gWelcome(); return; }
-  gate.free=null; document.body.classList.remove("gfree"); if (s!=="full") gLevels(); gBar();
+  gate.free=null; document.body.classList.remove("gfree"); if (s!=="full") gLevels(); gBar(); try{ applyLen(); tick(); }catch(e){}
   if (wasFree){ try{ renderWho(); syncGrade(); renderStars(); renderStamp(); showTab("read"); }catch(e){} }
   if (s==="trial-ended" || s==="pass-ended"){ if (gate.screen!=="wall") gPlans(true); } else if (gate.screen!=="plans") gHide();
 }
