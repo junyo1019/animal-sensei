@@ -1,0 +1,14 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>手描き絵本風 えらぶ</title>
+<style>body{font-family:system-ui,sans-serif;background:#F6F3EA;color:#1F2A33;margin:0;padding:10px}h1{font-size:18px;margin:0 0 8px}
+.g{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}figure{margin:0;background:#fff;border-radius:8px;overflow:hidden}
+img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#e6e1d3}figcaption{padding:2px;font-weight:700;text-align:center;font-size:11px}</style>
+<h1>手描き絵本風（候補）</h1><div class="g" id="o"></div>
+<script>
+(async()=>{const s=await (await fetch("index.html?"+Date.now())).text();
+const A=JSON.parse(s.split("/*ART*/")[1]),ST="hand-drawn children's picture book illustration, thin slightly wobbly black ink pen outlines drawn by hand, light transparent watercolor washes that do not fill every shape, lots of plain white paper left empty, very simple background with only a few objects, small simple rounded animal characters with tiny dot eyes, soft pink rosy cheeks and gentle smiles, soft limited colors, warm nostalgic classic 1960s Japanese picture book feeling, naive and charming, flat, no shading, no gradients, not glossy, not 3D, ",PA=". every panda is a giant panda with black ears, black patches around the eyes, black arms and black legs, white face and white belly",EN=". no humans, no text, no letters, no signature";
+const V="https://animal-sensei-voice.junyo1019.workers.dev/img2?",o=document.getElementById("o");
+const SEEDS=(new URLSearchParams(location.search).get("s")||"1,2").split(","),ONLY=new URLSearchParams(location.search).get("k");
+for(const k in A){if(ONLY&&!ONLY.split(",").includes(k))continue;for(const sd of SEEDS){const f=document.createElement("figure");f.innerHTML=`<img alt=""><figcaption>${k} #${sd}</figcaption>`;o.appendChild(f);
+ const a=A[k].replace(/^2\|/,"");await new Promise(r=>{const i=f.firstChild;i.onload=i.onerror=r;i.src=V+"s="+sd+"&p="+encodeURIComponent(ST+a+(/panda/.test(a)?PA:"")+EN);});}}
+document.title="done";})();
+</script></html>
