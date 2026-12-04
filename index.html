@@ -2065,7 +2065,7 @@ function wordOK(o){
 function n2k(n){ const d="〇一二三四五六七八九"; if (n<10) return d[n]; if (n<20) return "十"+(n%10?d[n%10]:""); if (n<100) return d[Math.floor(n/10)]+"十"+(n%10?d[n%10]:""); return String(n); }
 function normHeard(s){ return s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\d+/g,m=>n2k(parseInt(m,10))); }
 // kanji the recognizer may pick instead of the one in the story (same sound): map both sides to one form
-const HOMO={街:"町",観:"見",視:"見",訊:"聞",聴:"聞",効:"聞",利:"聞",造:"作",創:"作",逢:"会",云:"言",想:"思",脚:"足",返:"帰",付:"着",來:"来",保:"持",測:"計",量:"計",泊:"止",留:"止",暖:"温",替:"変",代:"変",換:"変",鳴:"泣",採:"取",獲:"取",撮:"取",映:"写",勝:"買"};
+const HOMO={街:"町",観:"見",視:"見",訊:"聞",聴:"聞",効:"聞",利:"聞",造:"作",創:"作",逢:"会",云:"言",想:"思",脚:"足",返:"帰",付:"着",來:"来",保:"持",測:"計",量:"計",泊:"止",留:"止",暖:"温",替:"変",代:"変",換:"変",鳴:"泣",採:"取",獲:"取",撮:"取",映:"写",勝:"買",歯:"葉",刃:"葉",鼻:"花",飴:"雨",箸:"橋",髪:"紙"};
 const canon = t => t.replace(/[一-鿿]/g,c=>HOMO[c]||c);
 // words the story writes with kana that the recognizer returns in full kanji
 const ALT={"友だち":"友達","子ども":"子供","日よう日":"日曜日","きゅう食":"給食","ごはん":"ご飯","気もち":"気持ち","長ぐつ":"長靴","かさ":"傘","見つけました":"見付けました","拾いました":"ひろいました","持ち物":"持ちもの","お姉さん":"おねえさん","お兄さん":"おにいさん","日直":"にっちょく","当番":"とうばん","上手":"じょうず","元気":"げんき","苦手":"にがて","黄色":"きいろ","一つ":"ひとつ","二人":"ふたり","一行":"いちぎょう","十":"じゅう","三":"さん","一":"いち","三つ":"みっつ","二つ":"ふたつ","持った":"待った","持って":"待って","開いて":"あいて","重い":"おもい","笑って":"わらって","自動":"じどう"};
@@ -2089,10 +2089,10 @@ function judge(heard){
     if (o.kana){ const kw=h.slice(hpos, hpos+surf.length+(surf.length<=2?3:8)+debt), kh=kanaHit(surf, kw);
       if (kh.at>=0){ pos[o.i]=[hpos+kh.at, hpos+kh.at+kh.len]; hpos+=kh.at+kh.len; hit[o.i]=1; last=o.i; debt=0; } else debt+=surf.length; continue; }
     const win=h.slice(hpos, hpos+surf.length+12+debt);   // debt: text skipped since the last match (e.g. くばります heard as 配ります) widens the search so one miss never blocks the rest
-    let at=win.indexOf(surf), len=surf.length;
-    if (at<0 && o.kanji){ at=win.indexOf(o.r); len=o.r.length; }                 // heard as kana
-    if (at<0 && o.kata){ at=win.indexOf(kataToHira(surf)); len=surf.length; }   // katakana heard as hiragana
-    if (at<0 && o.kanji) for (const alt of altForms(o)){ const ca=canon(alt); at=win.indexOf(ca); if (at>=0){ len=ca.length; break; } }
+    /* every way the word may be written (kanji, kana, usual other spellings): take the place that comes FIRST, so a later copy of the same word never pulls the place ahead (え … 絵) */
+    let at=-1, len=0; { const forms=[surf]; if (o.kanji) forms.push(o.r); if (o.kata) forms.push(kataToHira(surf)); if (o.kanji) for (const alt of altForms(o)) forms.push(canon(alt));
+      const wk=kataToHira(win);   /* the mic sometimes writes kana words in katakana */
+      for (const f of forms){ if (!f) continue; const j=(o.kanji && f===o.r) ? wk.indexOf(f) : win.indexOf(f); if (j>=0 && (at<0 || j<at || (j===at && f.length>len))){ at=j; len=f.length; } } }
     if (at<0 && o.kanji){   // kanji + okurigana in the story, but the recognizer wrote the whole word in kanji (友だち → 友達)
       const m=surf.match(/^([一-鿿]+)([぀-ゟ]{2,})$/); if (m){ const j=win.indexOf(m[1]); if (j>=0 && j<=2 && /[一-鿿]/.test(win[j+m[1].length]||"")){ at=j; len=m[1].length+1; } } }
     if (at<0 && !o.kanji && surf.length>=3){ const part=surf.slice(0,2); at=win.indexOf(part); len=part.length; }   // kana words: loose
