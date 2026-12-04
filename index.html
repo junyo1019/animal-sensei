@@ -357,6 +357,7 @@ textarea{width:100%;font:inherit;font-family:var(--model);font-size:18px;padding
 #gate .kz{background:var(--bubble);border-radius:18px;padding:14px 18px;margin:16px 0}
 #gate .kz b{display:block;font-size:24px;letter-spacing:.06em;margin-bottom:2px}
 #gate .kz p{margin:4px 0}
+#gate .kz .kzr{display:block;font-size:14px;font-weight:800;color:var(--muted);letter-spacing:.12em;margin-bottom:6px}
 #gate .glv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
 #gate .glv button{background:var(--sun);color:var(--sun-ink);border-radius:20px;padding:16px 12px;text-align:center;font-family:var(--display);font-size:24px;font-weight:700;line-height:1.25;min-height:96px}
 #gate .glv button span{display:block;font-family:var(--body);font-size:14px;font-weight:800;margin-top:4px}
@@ -2320,7 +2321,7 @@ function gWelcome(){
   <p>海外で暮らす子どものための、日本語学習プログラム。</p>
   <p class="en">A Japanese program for kids growing up outside Japan.</p>
   <ul class="gl"><li>毎日25分。好きな時間にできます。</li><li>25分なら、お子さんの隣で見てあげられます。</li><li>終わったら、好きなことをしよう。毎日の約束にしやすい長さです。</li></ul>
-  <div class="kz"><b lang="ja">継続は力なり。</b><p>毎日少しずつでも続ける。毎日25分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b>Keizoku wa chikara nari.</b> A Japanese proverb that means “to keep going is strength.” Small steps taken every day turn into real ability over time. That is why Animal Sensei is built around 25 minutes a day. Keep it up for a year or two, and the difference is big.</p></div>
+  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日25分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari).</b> A Japanese proverb that means “to keep going is strength.” Small steps taken every day turn into real ability over time. That is why Animal Sensei is built around 25 minutes a day. Keep it up for a year or two, and the difference is big.</p></div>
   <p>まずは<b>5分の無料レッスン</b>から。登録はいりません。お子さまのレベルを選んでください。</p>
   <div class="glv"><button type="button" data-lv="2">Level 2<span>小学2年生レベル<br>「おばあちゃんの 手紙」</span></button><button type="button" data-lv="4">Level 4<span>小学4年生レベル<br>「二つの ことば」</span></button></div>
   <p class="gsmall">迷ったら Level 2 から。学年ではなく、今の日本語のレベルで選べます。<br>iPad かパソコンの Safari / Chrome がおすすめです。声に出して読むので、マイクを「許可」してください。</p>
@@ -2344,7 +2345,7 @@ function gCTA(){
   gate.screen="cta"; gShow(`${gHead()}
   <h2>${done?"できた！🎉 はじめてのレッスン完了":"続きは、25分のフルレッスンで"}</h2>
   <p class="en">${done?"Lesson complete! That was day one.":"The full 25-minute lesson is next."}</p>
-  <div class="kz"><b lang="ja">継続は力なり。</b><p>今日の5分が最初の一歩です。毎日25分を1年、2年と続けた先に、「読める」「書ける」日本語があります。</p><p class="en"><b>Keizoku wa chikara nari:</b> “to keep going is strength.” Today was the first step.</p></div>
+  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>今日の5分が最初の一歩です。毎日25分を1年、2年と続けた先に、「読める」「書ける」日本語があります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” Today was the first step.</p></div>
   <p><b>LINEで友だち追加</b>すると、25分のフルレッスンを<b>1日無料</b>で体験できるコードが届きます。</p>
   <ul class="gl"><li>読む、書く、カタカナ、漢字チェック。毎日25分で終わります。</li><li>先生の予約も送り迎えもいりません。好きな時間にできます。</li><li>25分なら、お子さんの隣で見てあげられます。</li><li>読むたびに日本の旅マップが進みます。</li></ul>
   ${gPromo()?`<div class="gsale"><span>🎉 オープン記念</span><b>50%オフ</b><span>2027年1月31日まで</span></div>`:""}
@@ -2366,7 +2367,7 @@ function gPlans(blocking, fromCTA){
   gate.screen=blocking?"wall":"plans"; gShow(`${gHead()}
   <h2>${title}</h2>
   ${preview}
-  <div class="kz"><b lang="ja">継続は力なり。</b><p>毎日少しずつでも続ける。毎日25分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b>Keizoku wa chikara nari:</b> “to keep going is strength.” A little every day adds up to a big difference in a year or two.</p></div>
+  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日25分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” A little every day adds up to a big difference in a year or two.</p></div>
   ${promo?`<div class="gsale"><span>🎉 オープン記念</span><b>${off1}%オフ</b><span>2027年1月31日まで</span></div>`:""}
   <div class="gpass">
     <div>${promo?`<span class="tag">${off1}%オフ</span>`:""}<div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?`通常 <s>$${R.m1}</s>`:"1回払い"}</div></div>
