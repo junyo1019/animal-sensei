@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Animal Sensei</title></head>
+<body>
+<!-- Shows Animal Sensei exactly as a brand-new family sees it. Nothing is saved, and the records on this device are never read or changed. -->
+<script>
+(function(){
+  fetch("../index.html",{cache:"no-store"}).then(function(r){ return r.text(); }).then(function(t){
+    t=t.replace(/<head[^>]*>/i, function(m){ return m+'<base href="../">'; });
+    document.open(); document.write(t); document.close();
+  }).catch(function(){ document.body.textContent="Could not load. Please check your connection and reload."; });
+})();
+</script>
+</body></html>
