@@ -184,6 +184,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .storyart[hidden]{display:none}
 .scard .th{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--line);display:block}
 .passage .w.h.miss{cursor:pointer}
+#startRead.locked{opacity:.55;filter:grayscale(.6)}
 /* ---------- Japan Trip (one prefecture a day) */
 .tripcard{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#DCEBFF,#E4F3E8);border:3px solid #6FA8E8;border-radius:20px;padding:12px 16px;margin:0 0 12px;color:#1F2A33}
 .tripcard .ic{font-size:34px}
@@ -1256,7 +1257,16 @@ let reading=false, rStart=0, transcript="", rec=null, parentOn=false;
 let helpWord=null, stumbles=new Set(), tapsThisRead=0;
 let phase="read", runFinal=false, wrec=null;   // phase: read (first/again) → fix (red words) → final (blue run)
 function setSt(o, st){ o.st=st; o.el.classList.remove("read","miss","blue"); if (st==="ok") o.el.classList.add("read"); else if (st==="miss") o.el.classList.add("miss"); else if (st==="blue") o.el.classList.add("blue"); }
-function setStartLabel(){ $("startRead").textContent = phase==="final" ? "💙 Final run" : phase==="fix" ? "🎤 Read again from the top" : "🎤 Start reading"; }
+// A new story: the child must first listen to Macha read ALL of it. Until then the Start button is locked (no skipping).
+let shadowT0=0, shadowFor="", shadowSeen=new Set();
+function machaLocked(){
+  try{ if (!rp || rstore.get("sess."+rp.id,[]).length || rstore.get("listened."+rp.id,false)) return false;
+    if (!(("speechSynthesis" in window) || cv.ok)) return false;   /* no voice on this device: nothing to wait for */
+    const need=rTok.reduce((n,o)=>n+o.s.replace(/\s/g,"").length,0)*330+15000;   /* safety: if the voice never reports its end, waiting this long also counts */
+    if (shadowFor===rp.id && shadowT0 && Date.now()-shadowT0>need){ rstore.set("listened."+rp.id,true); return false; }
+    return true; }catch(e){ return false; } }
+function setStartLabel(){ const lock=machaLocked(); $("startRead").classList.toggle("locked",lock);
+  $("startRead").textContent = lock ? "🔒 Listen to Macha first" : phase==="final" ? "💙 Final run" : phase==="fix" ? "🎤 Read again from the top" : "🎤 Start reading"; }
 function stopWordListen(){ if (wrec){ try{ wrec.onend=null; wrec.abort(); }catch(e){} wrec=null; } }
 const rb = t => { $("rbubble").textContent=t; };
 
@@ -1684,6 +1694,7 @@ function loadPassage(id){ try{ showArt(id); }catch(e){}
   }
   const sessions = rstore.get("sess."+rp.id, []);
   const day = Math.min(sessions.length+1, 3);
+  setStartLabel();
   $("plan").textContent = `Day ${day} of 3 · ` + (day===1?"Macha reads, then you read":day===2?"Read again, then answer questions":"Read, then write about it");
   $("qs").hidden = day<2; $("qsLock").hidden = day>=2; $("writeQ").hidden = day<3;
   if (day>=2) renderQuestions();
@@ -1840,8 +1851,11 @@ renderSpeed();
 function shadowSplit(){ const sents=[]; let cur=[];
   for (let i=0;i<rTok.length;i++){ const o=rTok[i]; cur.push(o); const nx=rTok[i+1]; if (nx && nx.g===o.g) continue; if (/[。！？]$/.test(o.gs.trim()) && !(nx && /^」/.test(nx.gs))){ sents.push(cur); cur=[]; } } if (cur.length) sents.push(cur); return sents; }
 function shadowClear(){ document.querySelectorAll(".passage .w.now").forEach(e=>e.classList.remove("now")); }
-function shadowLight(j){ const sents=shadowSents; shadowClear(); if (!sents[j]) return; shadowK=j; sents[j].forEach(o=>o.el.classList.add("now")); keepVisible(sents[j][0].el); }
-function shadowFinish(){ shadowClear(); shadowOn=false; $("pauseRead").hidden=true; rb("Your turn! Tap 🎤 Start reading and read it all by yourself."); }
+function shadowLight(j){ const sents=shadowSents; shadowSeen.add(j); shadowClear(); if (!sents[j]) return; shadowK=j; sents[j].forEach(o=>o.el.classList.add("now")); keepVisible(sents[j][0].el); }
+function shadowFinish(){ shadowClear(); shadowOn=false; $("pauseRead").hidden=true;
+  try{ if (rp && shadowFor===rp.id && shadowSents.length && shadowSeen.size>=shadowSents.length) rstore.set("listened."+rp.id,true); }catch(e){}   /* every sentence was played: the story is unlocked */
+  setStartLabel();
+  rb(machaLocked() ? "Tap 🐼 Macha reads first and listen to the whole story." : "Your turn! Tap 🎤 Start reading and read it all by yourself."); }
 function speakFrom(k){
   const sents=shadowSents; if (!sents[k]) return;
   if (cv.ok && VOICE_URL && navigator.onLine!==false) cloudSpeakFrom(k); else deviceSpeakFrom(k);
@@ -1878,6 +1892,7 @@ $("shadow").onclick=()=>{
   // Macha reads the whole story, sentence after sentence with no gap; the sentence being read is highlighted; ⏸ pauses, ▶ continues from that sentence
   cv.fresh(); const sents=shadowSplit();
   shadowSents=sents; shadowPaused=false; shadowOn=true; $("pauseRead").hidden=false; $("pauseRead").textContent="⏸ Pause";
+  shadowT0=Date.now(); shadowFor=rp?rp.id:""; shadowSeen=new Set();
   rb("Listen and follow along. Tap ⏸ to pause. Then it's your turn."); speakFrom(0);
 };
 $("pauseRead").onclick=()=>{
@@ -1891,6 +1906,8 @@ function stopShadow(){ if (shadowOn){ shadowOn=false; shadowPaused=false; cv.sto
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 $("parentMode").onclick=()=>{ parentOn=!parentOn; $("parentMode").setAttribute("aria-pressed",parentOn); rb(parentOn?"Parent Check is on. Tap the words your child got wrong: they turn red.":"Tap a word and I'll help you read it."); };
 $("startRead").onclick=()=>{
+  if (machaLocked()){ rb("Listen to me read the whole story first! 🐼 Then it's your turn."); if (!shadowOn) $("shadow").click(); setStartLabel(); return; }
+  setStartLabel();
   stopWordListen(); stopShadow(); runFinal=(phase==="final");
   reading=true; rStart=Date.now(); transcript=""; tapsThisRead=0; stumbles=new Set();
   document.querySelectorAll(".passage .w").forEach(e=>e.classList.remove("stumble","show","now","cursor"));
