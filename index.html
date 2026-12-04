@@ -2451,6 +2451,14 @@ function gAfterDay(part){
   }catch(e){ console.error("gate", e); }
 })();
 
+
+// ==================== Keep the screen on while the app is open (no dimming or auto-lock during a lesson) ====================
+let wakeLock=null;
+async function keepAwake(){ try{ if (!("wakeLock" in navigator) || document.visibilityState!=="visible" || wakeLock) return;
+  wakeLock=await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release",()=>{ wakeLock=null; }); }catch(e){ wakeLock=null; } }
+document.addEventListener("visibilitychange",keepAwake);
+["pointerdown","touchstart","keydown"].forEach(ev=>document.addEventListener(ev,keepAwake,{passive:true}));
+keepAwake();
 </script>
 
 </body></html>
