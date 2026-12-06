@@ -1078,7 +1078,7 @@ function buildStoryList(){
 }
 function markSetDone(){
   const P=rp; if (!P) return; const done=pdata().done; const words=LIST.filter(k=>k[5]==="w" && k[6]!=="kata");
-  if (words.length && words.every(k=>done[k[0]])){ const key="wset."+P.id; const st=rstore.get(key,{date:today(),start:0,done:false}); if (!st.done){ st.done=true; rstore.set(key,st); markDay("write"); setTimeout(()=>{ bubble.innerHTML=`<span class="big ok">All of today's words done! 🎉</span>Tomorrow there will be new words from the story. You can still do the ？ question now.`; cheer("All of today's words are done! New words tomorrow."); },1200); } }
+  if (words.length && words.every(k=>done[k[0]])){ const key="wset."+P.id; const st=rstore.get(key,{date:today(),start:0,done:false}); if (!st.done){ st.done=true; rstore.set(key,st); rstore.set("wdone."+P.id,true); try{ renderCards(); }catch(e){} markDay("write"); setTimeout(()=>{ bubble.innerHTML=`<span class="big ok">All of today's words done! 🎉</span>Tomorrow there will be new words from the story. You can still do the ？ question now.`; cheer("All of today's words are done! New words tomorrow."); },1200); } }
 }
 function setWMode(m){
   wmode="story"; LIST=buildStoryList(); if (!LIST.length){ LIST=KANALIST; wmode="kana"; $("wmInfo").textContent="Kana practice"; }
@@ -1614,7 +1614,8 @@ renderKqCard();
 // what is finished for one story: 📖 read, ❓ questions, ✏️ writing
 function storyStatus(p){
   const sess=rstore.get("sess."+p.id,[]), qa=rstore.get("qa."+p.id,{});
-  const read=sess.length>0, qs=(p.qs||[]).length>0 && p.qs.every((q,i)=>i in qa), wrote=!!qa.wrote || qa.write===true;
+  const read=sess.length>0, qs=(p.qs||[]).length>0 && p.qs.every((q,i)=>i in qa), ws=rstore.get("wset."+p.id,null),
+    wrote=!!qa.wrote || qa.write===true || !!rstore.get("wdone."+p.id,false) || (!!ws && (!!ws.done || ws.start>0));   /* ✏️ = a set of the story's words finished on the Write tab (any day), or the story answer written */
   const n=(read?1:0)+(qs?1:0)+(wrote?1:0), last=sess.length?sess[sess.length-1].date:null;
   return {read,qs,wrote,n,blue:sess.some(x=>x.blue||x.pass),date:last,st:n===3?"done":n>0?"part":"new"};
 }
