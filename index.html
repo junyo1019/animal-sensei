@@ -924,13 +924,16 @@ function scoreCell(ch, list){
   const norm = list.map(st=>st.map(p=>({x:gx+(p.x-cx)*sc, y:gy+(p.y-cy)*sc, p:p.p})));
   const ref  = mask(S,(x)=>glyph(x,S,ch,"#000",0));
   const refD = mask(S,(x)=>glyph(x,S,ch,"#000",S*0.10));
+  const refT = mask(S,(x)=>glyph(x,S,ch,"#000",S*0.035));   /* the model, only a little fatter: ink far from every line is scribble */
   const dr   = mask(S,(x)=>renderStrokes(x,S,1,norm));
   const drD  = mask(S,(x)=>renderStrokes(x,S,3,norm));
-  let nRef=0,nDr=0,cov=0,prec=0;
+  const drU  = mask(S,(x)=>renderStrokes(x,S,1,norm.map(st=>st.map(q=>({x:q.x,y:q.y,p:0.5})))));   /* the same writing with an even pen, to measure how much ink was used */
+  let nRef=0,nDr=0,cov=0,prec=0,tight=0,nU=0;
   for (let i=3;i<ref.length;i+=4){
     const r=ref[i]>100, rd=refD[i]>100, d=dr[i]>100, dd=drD[i]>100;
     if (r){ nRef++; if (dd) cov++; }
     if (d){ nDr++; if (rd) prec++; }
+    if (drU[i]>100){ nU++; if (refT[i]>100) tight++; }
   }
   if (nDr < nRef*0.05) return {empty:true};
   const kana=/[ぁ-ゖァ-ヺー]/.test(ch);   // kana: shape is what counts, stroke count and order are advice only
@@ -941,8 +944,11 @@ function scoreCell(ch, list){
   // stroke order and direction, from the stroke data (only when the count is about right)
   const ord=orderCheck(ch, norm); let opn=0; if (ord && !kana){ opn=Math.min(16, (ord.wrong.length + ord.reversed.length)*8); pen+=opn; }
   const total=Math.max(0,Math.round(sh-pen));
+  /* Colouring the box in covers every line of the model, so it used to pass. Real writing, even messy or gone over twice, uses about as much ink
+     as the model (0.7 to 1.05 times); scribble uses much more, and most of it lies away from the lines. */
+  const ink=nU/nRef, tightR=tight/Math.max(1,nU), scribble = ink>1.6 || (ink>1.1 && tightR<0.66);
   const miss = !kana && !!n && (n>=10 ? list.length<n-2 : list.length<n);   /* too few strokes: a part is missing, so it is a different character (木 is not 本) */
-  return {ch, score:total, shape:Math.round(sh), cov:cov/nRef, prec:prec/nDr, strokeDiff:sd, n, used:list.length, pen, opn, order:ord, sizeRatio, need, pass:total>=need && !miss, near:total>=need-20 && !miss, miss};
+  return {ch, score:total, shape:Math.round(sh), cov:cov/nRef, prec:prec/nDr, ink, tight:tightR, scribble, strokeDiff:sd, n, used:list.length, pen, opn, order:ord, sizeRatio, need, pass:total>=need && !miss && !scribble, near:total>=need-20 && !miss && !scribble, miss};
 }
 function score(){ return cellChars().map((ch,i)=>scoreCell(ch, cellStrokes(i))); }
 function resample(st, m){ const out=[]; if (st.length===1) return Array(m).fill(st[0]); let L=0; const seg=[0]; for (let i=1;i<st.length;i++){ L+=Math.hypot(st[i].x-st[i-1].x, st[i].y-st[i-1].y); seg.push(L); }
@@ -976,7 +982,7 @@ $("check").onclick=()=>{
     if (r.empty){ bad.push(i); notes.push(`${step===2&&!guideOn?"Box "+(i+1):chars[i]}: not written yet`); return; }
     const ok = r.pass || (step===1 && r.near);
     if (!ok) bad.push(i);
-    let why = r.pass ? "" : r.miss ? "a line is missing" : (r.cov<0.6 ? "a big part of the shape is missing" : r.cov<0.8 ? "part of the shape is missing" : "the shape is a little off");
+    let why = r.pass ? "" : r.scribble ? "that is colouring in, not writing. Write only the lines" : r.miss ? "a line is missing" : (r.cov<0.6 ? "a big part of the shape is missing" : r.cov<0.8 ? "part of the shape is missing" : "the shape is a little off");
     if (r.strokeDiff>0) why += (why?", ":"")+`${strokesWord(r.n)} needed, you used ${strokesWord(r.used)}`;
     else if (r.strokeDiff<0) why += (why?", ":"")+`needs ${strokesWord(r.n)}`;
     if (r.sizeRatio<0.3) why += (why?", ":"")+"write it bigger";
