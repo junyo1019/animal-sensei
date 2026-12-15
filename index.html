@@ -2370,7 +2370,7 @@ $("wundo").onclick=()=>{ wb.strokes.pop(); wbDraw(); wbSave(); };
 $("wclear").onclick=()=>{ wb.strokes=[]; wbDraw(); wbSave(); $("wfeedback").hidden=true; };
 $("wmore").onclick=()=>{ wbLines(wb.lines+3); wbSave(); requestAnimationFrame(wbDraw); };
 // ---- one letter per box: write a letter big, pause, and it joins the sentence above. Same on a phone and on a tablet.
-const WX_WAIT=1300, WX_MAX=80;
+const WX_WAIT=650, WX_MAX=80;
 const wbx={ cells:[], cur:[], st:null, pen:false, timer:null };
 let wBox = store.get("pq.wbox", true) !== false;
 function wxMode(){ $("wBoxes").hidden=!wBox; $("wLines").hidden=wBox; $("wmodeBtn").textContent = wBox ? "▤ Write on lines" : "▦ One letter per box"; if (wBox) requestAnimationFrame(wxDraw); else requestAnimationFrame(wbDraw); }
