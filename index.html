@@ -982,7 +982,7 @@ $("check").onclick=()=>{
     if (r.empty){ bad.push(i); notes.push(`${step===2&&!guideOn?"Box "+(i+1):chars[i]}: not written yet`); return; }
     const ok = r.pass || (step===1 && r.near);
     if (!ok) bad.push(i);
-    let why = r.pass ? "" : r.scribble ? "that is colouring in, not writing. Write only the lines" : r.miss ? "a line is missing" : (r.cov<0.6 ? "a big part of the shape is missing" : r.cov<0.8 ? "part of the shape is missing" : "the shape is a little off");
+    let why = r.pass ? "" : r.scribble ? "the shape is a little off" : r.miss ? "a line is missing" : (r.cov<0.6 ? "a big part of the shape is missing" : r.cov<0.8 ? "part of the shape is missing" : "the shape is a little off");
     if (r.strokeDiff>0) why += (why?", ":"")+`${strokesWord(r.n)} needed, you used ${strokesWord(r.used)}`;
     else if (r.strokeDiff<0) why += (why?", ":"")+`needs ${strokesWord(r.n)}`;
     if (r.sizeRatio<0.3) why += (why?", ":"")+"write it bigger";
