@@ -2306,7 +2306,7 @@ function renderQuestions(){
     d.innerHTML=`<div class="qt">${qi+1}. ${toks.map(o=>`<span class="qw" data-i="${o.i}">${o.ruby?`<span class="qk" data-r="${esc(o.r)}">${esc(o.s)}</span>`:esc(o.s)}</span>`).join("")}</div><div class="qread"><button type="button" class="chip go qmic">🎤 Read the question</button><span class="qmsg"></span></div><div class="opts"></div><div class="why" hidden></div>`;
     const ob=d.querySelector(".opts"), why=d.querySelector(".why"), mic=d.querySelector(".qmic"), msg=d.querySelector(".qmsg"), spans=[...d.querySelectorAll(".qw")];
     let tries=0;
-    const isOpen=()=> !SR || !chk.length || (qi in rstore.get("qa."+rp.id,{})) || !!rstore.get("qread."+rp.id,{})[qi];
+    const isOpen=()=> !SR || !chk.length || !!rstore.get("qread."+rp.id,{})[qi];
     const paint=(st)=>{ toks.forEach(o=>{ spans[o.i].classList.toggle("ok", st==="all" || (!!st && st[o.i]==="ok")); }); };
     const setLock=()=>{ const open=isOpen(); d.classList.toggle("locked",!open); d.querySelector(".qread").hidden=open || !SR; if (open && (readOK[qi] || rstore.get("qread."+rp.id,{})[qi])) paint("all"); };
     const pass=()=>{ const r=rstore.get("qread."+rp.id,{}); r[qi]=true; rstore.set("qread."+rp.id,r); paint("all"); setLock(); msg.textContent=""; rb("Nice reading! Now choose the answer."); };
