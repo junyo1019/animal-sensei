@@ -135,7 +135,29 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .clock .ctl .go{background:var(--sun);color:var(--sun-ink);font-family:var(--display);font-size:16px;font-weight:700}
 .clock .bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--bg);overflow:hidden}
 .clock .bar i{display:block;height:100%;width:0;background:var(--sea);transition:width 1s linear}
+.clock .face{display:flex;align-items:center;gap:12px}
+.clock .pie{width:clamp(52px,7vw,72px);height:clamp(52px,7vw,72px);flex:none}
+.clock .pie .pbg{fill:var(--bg)}
+.clock .pie .pfill{fill:none;stroke:var(--sea);stroke-width:17;transition:stroke-dasharray 1s linear}
+.clock .pie .pring{fill:none;stroke:var(--line);stroke-width:1.5}
+.clock.low .pie .pfill{stroke:var(--warn)}.clock.over .pie .pfill{stroke:#B3261E}
+.clock.paused .pie{opacity:.45}
+.clock .barwrap{grid-column:1/-1;position:relative;padding:11px 12px 3px 0}
+.clock .barwrap .bar{grid-column:auto}
+.clock .marks{position:absolute;left:0;right:12px;top:0;height:30px;pointer-events:none}
+.clock .marks span{position:absolute;top:0;transform:translateX(-50%);font-size:22px;line-height:30px;filter:grayscale(1);opacity:.35;transition:opacity .3s,filter .3s}
+.clock .marks span.on{filter:none;opacity:1}
+.clock .marks span.pop{animation:starpop .9s ease-out}
+@keyframes starpop{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(2.4) rotate(-12deg)}100%{transform:translateX(-50%) scale(1)}}
+.tbanner{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:60;pointer-events:none;background:var(--sun);color:var(--sun-ink);border-radius:26px;padding:16px 26px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;animation:tban 3.2s ease-in-out both}
+.tbanner .ts{font-size:30px;letter-spacing:.1em}
+.tbanner .tj{font-family:var(--display);font-weight:700;font-size:clamp(28px,7.5vw,46px);line-height:1.25;white-space:nowrap}
+.tbanner .te{font-size:16px;font-weight:800;opacity:.85;white-space:nowrap}
+.tbanner .ts{white-space:nowrap}
+@media (max-width:560px){.tbanner{top:30%;padding:14px 18px}}
+@keyframes tban{0%{opacity:0;transform:translateX(-50%) scale(.7)}12%{opacity:1;transform:translateX(-50%) scale(1.06)}20%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(.96)}}
 @media (max-width:700px){.clock{grid-template-columns:1fr auto}.clock .steps{grid-column:1/-1}}
+@media (max-width:560px){.clock{grid-template-columns:1fr;gap:8px}.clock .ctl{grid-column:1/-1;justify-self:start;flex-wrap:wrap}.clock .ctl button{padding:8px 12px}}
 .stamp{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#FDE0DC;color:#B3261E;font-family:var(--display);font-weight:700;font-size:15px;border:2px solid #B3261E;transform:rotate(-3deg)}
 .stamp.half{background:var(--paper);color:var(--muted);border-color:var(--line);transform:none}
 .stamp button{font:inherit;color:inherit;background:none;border:0;padding:6px 2px;margin:-6px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
@@ -459,11 +481,12 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div class="kq" id="kq" hidden role="dialog" aria-label="Kanji Check"><div class="kqp" id="kqp"></div></div>
 <div class="kqconf" id="kqConf"></div>
 <div class="clock" id="clock" aria-live="off">
-  <div><div class="lbl" id="clockLbl">TODAY · 25 MIN</div><div class="big" id="clockBig">25:00</div></div>
+  <div class="face"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pring" cx="18" cy="18" r="17"/></svg><div><div class="lbl" id="clockLbl">TODAY · 25 MIN</div><div class="big" id="clockBig">25:00</div></div></div>
   <div class="steps" id="clockSteps" hidden></div>
   <div class="ctl"><button type="button" class="go" id="clockStart">▶ Start 25 min</button><select id="lenSel" hidden aria-label="Lesson length" style="font:inherit;font-weight:800;border-radius:999px;padding:8px 12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)"><option value="20">20 min</option><option value="25">25 min</option></select><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockPause" hidden>⏸ Pause</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
-  <div class="bar"><i id="clockBar"></i></div>
+  <div class="barwrap"><div class="bar"><i id="clockBar"></i></div><div class="marks" id="clockStars"></div></div>
 </div>
+<div class="tbanner" id="tBanner" aria-live="polite" hidden></div>
 <nav class="tabs" role="tablist">
   <button role="tab" id="tabRead" aria-selected="true" type="button">📖 Read</button>
   <button role="tab" id="tabWrite" aria-selected="false" type="button">✏️ Write</button>
@@ -1378,20 +1401,48 @@ function totalLeft(){ if (!clk) return TOTAL_MIN*60; return TOTAL_MIN*60 - (clkN
 function clkButtons(){ const on=!!clk; $("clockStart").hidden=on; $("clockNext").hidden=!on; $("clockReset").hidden=!on; $("clockPause").hidden=!on || totalLeft()<=0;
   $("clockPause").textContent=(clk && clk.paused) ? "▶ Resume" : "⏸ Pause"; $("clockPause").classList.toggle("go", !!(clk && clk.paused)); }
 function ding(kind){ if (!clkSound) return; try{ const ac=new (window.AudioContext||window.webkitAudioContext)(); const notes=kind==="end"?[660,880,1100]:[880,660]; notes.forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0.0001,ac.currentTime+i*0.18); g.gain.exponentialRampToValueAtTime(0.3,ac.currentTime+i*0.18+0.02); g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+i*0.18+0.17); o.start(ac.currentTime+i*0.18); o.stop(ac.currentTime+i*0.18+0.2); }); }catch(e){} }
+/* every 5 minutes: a star lights up on the bar, a banner shows the time left, a chime plays and Macha says it in Japanese */
+const T_KANA={5:"ごふん",10:"じゅっぷん",15:"じゅうごふん",20:"にじゅっぷん"};
+function tLine(left){ const half=(left*2===TOTAL_MIN); return {
+  jp:"あと "+left+(left%10===0?"ぷん":"ふん")+(left===5?"！":" だよ"),
+  say:"あと"+T_KANA[left]+(left===5?"！ラストスパート！":half?"だよ。はんぶんまできたよ！":"だよ。そのちょうし！"),
+  en:left+" minutes left"+(left===5?" · Last push!":half?" · Half way!":" · Keep going!") }; }
+function tMarks(){ const out=[]; for (let m=5;m<TOTAL_MIN;m+=5) out.push(m); return out; }   /* minutes passed at each star; the last star is the finish */
+function renderClockStars(){ const box=$("clockStars"); if (!box) return; const el=clk?Math.max(0,TOTAL_MIN*60-totalLeft()):0, ms=tMarks().concat([TOTAL_MIN]);
+  if (box.children.length!==ms.length || box.dataset.t!==String(TOTAL_MIN)){ box.dataset.t=String(TOTAL_MIN); box.innerHTML=ms.map(m=>`<span style="left:${100*m/TOTAL_MIN}%">${m===TOTAL_MIN?"🏁":"⭐"}</span>`).join(""); }
+  ms.forEach((m,i)=>box.children[i].classList.toggle("on", !!clk && el>=m*60)); }
+function renderPie(){ const f=$("clockPieFill"); if (!f) return; const C=2*Math.PI*8.5, fr=Math.max(0,Math.min(1,totalLeft()/(TOTAL_MIN*60))); f.setAttribute("stroke-dasharray",(C*fr).toFixed(2)+" "+C.toFixed(2)); }
+function micBusy(){ return !!reading || !!qrecStop || !!wrec || !!wreadStop || (shadowOn && !shadowPaused); }
+function chime3(){ if (!clkSound) return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==="suspended") ac.resume(); [784,988,1175].forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(); o.type="sine"; o.frequency.value=f; o.connect(g); g.connect(ac.destination); const t=ac.currentTime+i*0.16; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.3,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.5); o.start(t); o.stop(t+0.55); }); }catch(e){} }
+let tBanT=null;
+function timeMark(m){ const left=TOTAL_MIN-m, L=tLine(left), n=m/5, tot=tMarks().length+1;
+  try{ const b=$("tBanner"); b.innerHTML=`<div class="ts">${"⭐".repeat(n)}${"☆".repeat(Math.max(0,tot-n))}</div><div class="tj">${L.jp}</div><div class="te">${L.en}</div>`; b.hidden=true; void b.offsetWidth; b.hidden=false; clearTimeout(tBanT); tBanT=setTimeout(()=>{ b.hidden=true; },3200); }catch(e){}
+  try{ const sp=$("clockStars").children[n-1]; if (sp){ sp.classList.remove("pop"); void sp.offsetWidth; sp.classList.add("pop"); } }catch(e){}
+  chime3();
+  if (!clkSound || micBusy()) return;   /* never talk over the child's reading or over Macha's own reading: the chime and the banner are enough then */
+  setTimeout(async ()=>{ if (micBusy()) return;
+    try{ if (cv.ok && cv.ctx && cv.ctx.state==="running"){ const clip=await Promise.race([cv.get(L.say), new Promise((_,rej)=>setTimeout(()=>rej(new Error("slow")),2500))]); if (micBusy()) return; const how=await cv.playBuffer(clip); if (how!=="stall") return; } }catch(e){}
+    if (!micBusy()) speakJa(L.say); }, 650); }
+function timeMarksWarm(){ try{ if (!cv.ok || !clkSound) return; cv.unlock(); tMarks().forEach(m=>{ try{ cv.get(tLine(TOTAL_MIN-m).say).catch(()=>{}); }catch(e){} }); }catch(e){} }
+function timeMarksCheck(){ if (!clk || clk.paused) return; const el=TOTAL_MIN*60-totalLeft(); clk.ms=clk.ms||{}; let ch=false;
+  for (const m of tMarks()){ if (el>=m*60 && !clk.ms[m]){ clk.ms[m]=1; ch=true; if (el-m*60<20) timeMark(m); } }   /* a star that was passed while the app was closed lights up quietly */
+  if (ch) store.set("pq.clock",clk); }
 function tick(){
+  renderPie(); renderClockStars();
   const c=$("clock"); if (!clk){ $("clockBig").textContent=fmt(TOTAL_MIN*60); $("clockLbl").textContent=`TODAY · ${TOTAL_MIN} MIN`; c.className="clock"; $("clockBar").style.width="0"; renderSteps(); return; }
   const tl=totalLeft(), sl=stepLeft(), p=PLAN[clk.step];
   $("clockBig").textContent=fmt(tl); $("clockLbl").textContent=clk.paused?"PAUSED · tap ▶ Resume":tl>0?"FOCUS TIME · LEFT":"TIME'S UP";
   c.className="clock on"+(tl<=300&&tl>180?" low":"")+(tl<=180?" over":"")+(clk.paused?" paused":"");
   if (clk.paused){ $("clockBar").style.width=Math.min(100, 100*(1-tl/(TOTAL_MIN*60)))+"%"; return; }   /* no ticking sounds and no "time's up" while paused */
   $("clockBar").style.width=Math.min(100, 100*(1-tl/(TOTAL_MIN*60)))+"%";
+  try{ timeMarksCheck(); }catch(e){}
   const b=document.querySelector("#st"+clk.step+" b"); if (b) b.textContent=fmt(Math.max(0,sl));
   // pip, pip, pip: a soft tick every second for the last 3 minutes, louder in the last 10 seconds
   const sec=Math.ceil(tl); if (tl>0 && tl<=180 && sec!==lastTick){ lastTick=sec; if (sec===180) { beep(1200,0.12,0.25); setTimeout(()=>beep(1200,0.12,0.25),200); setTimeout(()=>beep(1200,0.12,0.25),400); } else beep(sec<=10?1400:1000, sec<=10?0.1:0.05, sec<=10?0.25:0.08); }
   if (tl<=0 && !clkChimed.end){ clkChimed.end=true; ding("end"); rb(`Time's up! You focused for ${TOTAL_MIN} minutes. ⭐`); cheer("Time is up! You focused the whole time. Great work! See you tomorrow!"); }
 }
 function gotoStep(i){ if (!clk) return; clk.step=Math.min(PLAN.length-1,i); clk.stepStart=Date.now(); store.set("pq.clock",clk); clkChimed[clk.step]=false; $("clockNext").classList.remove("go"); renderSteps(); const p=PLAN[clk.step]; showTab(p.tab); rb(`${p.name}: ${p.min} minutes. Go!`); if (p.id==="kata") startKatakana(); tick(); }
-$("clockStart").onclick=()=>{ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); }catch(e){} clk={start:Date.now(),step:0,stepStart:Date.now()}; clkChimed={}; store.set("pq.clock",clk); clkButtons(); renderSteps(); showTab("read"); rb(`Let's go! ${TOTAL_MIN} minutes of focus. Start with reading.`); cheer(`Let's go! ${LEN_WORD[TOTAL_MIN]} minutes starts now.`); try{ $("lenSel").hidden=true; }catch(e){} autoRead(); tick(); };
+$("clockStart").onclick=()=>{ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); }catch(e){} clk={start:Date.now(),step:0,stepStart:Date.now(),ms:{}}; clkChimed={}; store.set("pq.clock",clk); timeMarksWarm(); clkButtons(); renderSteps(); showTab("read"); rb(`Let's go! ${TOTAL_MIN} minutes of focus. Start with reading.`); cheer(`Let's go! ${LEN_WORD[TOTAL_MIN]} minutes starts now.`); try{ $("lenSel").hidden=true; }catch(e){} autoRead(); tick(); };
 $("clockNext").onclick=()=>{ if (!clk) return; if (clk.step>=PLAN.length-1){ $("clockReset").click(); return; } gotoStep(clk.step+1); };
 $("lenSel").onchange=()=>{ const v=+$("lenSel").value; if (PLANS[v]){ store.set("pq.len",v); applyLen(); tick(); } };
 $("clockPause").onclick=()=>{ if (!clk) return;
