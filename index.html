@@ -179,6 +179,20 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .qk.on::after{content:attr(data-r);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:var(--sun);color:#4A3300;font-size:.72em;font-weight:700;padding:2px 7px;border-radius:8px;white-space:nowrap;z-index:6;pointer-events:none}
 .wboard{--wl:clamp(58px,11.5vw,92px);--wn:6;position:relative;width:100%;height:calc(var(--wl) * var(--wn));border:3px solid var(--line);border-radius:18px;background:#FFFEF9;overflow:hidden;margin:6px 0 10px;
   background-image:repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--wl) - 2px), #DCE7DD calc(var(--wl) - 2px), #DCE7DD var(--wl))}
+.wsent{display:flex;flex-wrap:wrap;gap:4px;min-height:52px;padding:6px;border:2px dashed var(--line);border-radius:14px;background:#FFFEF9;margin:6px 0 10px;align-items:center}
+.wsent canvas,.wsent .pt,.wsent .cur{width:44px;height:44px;border-radius:8px;background:#fff;border:1px solid #E3EAE3;display:block}
+.wsent .pt{font-family:var(--model);font-size:30px;line-height:44px;text-align:left;padding-left:4px;color:#1F3550;box-sizing:border-box}
+.wsent .cur{border:2px solid #F0B429;background:#FFF8DD}
+.wcell{position:relative;width:min(100%,56vh,440px);aspect-ratio:1;margin:0 auto 10px;border:3px solid var(--line);border-radius:18px;background:#FFFEF9;overflow:hidden;
+  background-image:linear-gradient(to right, transparent calc(50% - 1px), #E3EAE3 calc(50% - 1px), #E3EAE3 calc(50% + 1px), transparent calc(50% + 1px)),linear-gradient(to bottom, transparent calc(50% - 1px), #E3EAE3 calc(50% - 1px), #E3EAE3 calc(50% + 1px), transparent calc(50% + 1px))}
+.wcell canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wcell .wbar{position:absolute;left:0;bottom:0;height:6px;width:0;background:#F0B429}
+.wcell .wbar.go{width:100%;transition:width var(--wwait,1.3s) linear}
+#wBoxes .row{gap:6px;flex-wrap:nowrap;justify-content:center}
+#wBoxes .row .chip{padding-left:12px;padding-right:12px;white-space:nowrap}
+#wxTen,#wxMaru{min-width:44px;font-size:20px}
+.wcell.locked canvas{pointer-events:none}
+.wcell.locked::after{content:"🔒 Read the question out loud first";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,254,249,.85);font-weight:800;font-size:18px;color:#6B7F74;text-align:center;padding:12px}
 .wboard.locked canvas{pointer-events:none}
 .wboard.locked::after{content:"🔒 Read the question out loud first";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,254,249,.82);font-weight:800;font-size:18px;color:#6B7F74;text-align:center;padding:12px}
 .write .qw.ok{color:#1E8E4E}
@@ -577,9 +591,18 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
     <h2>Write about it</h2>
     <p id="wprompt"></p>
     <div class="qread" id="wread"><button type="button" class="chip go qmic" id="wmic">🎤 Read the question</button><span class="qmsg" id="wmsg"></span></div>
-    <p class="qhint">Write your answer by hand with your pencil or finger. Hiragana or kanji are both OK. Need more room? Tap ＋ More lines.</p>
-    <div class="wboard" id="wboard"><canvas id="wcanvas" aria-label="Write your answer here by hand"></canvas></div>
-    <div class="row"><button class="chip" id="wundo" type="button">↩ Undo</button><button class="chip" id="wclear" type="button">Clear</button><button class="chip" id="wmore" type="button">＋ More lines</button><button class="chip go" id="wcheck" type="button">✅ Done! Show Macha</button></div>
+    <div id="wBoxes">
+      <p class="qhint">Write ONE letter in the big box. Stop for a moment and it jumps up to your sentence. Hiragana or kanji are both OK.</p>
+      <div class="wsent" id="wsent" aria-label="Your sentence so far"></div>
+      <div class="wcell" id="wcell"><canvas id="wcellC" aria-label="Write one letter here"></canvas><i class="wbar" id="wbar"></i></div>
+      <div class="row"><button class="chip" id="wxBack" type="button">⌫ Back</button><button class="chip" id="wxUndo" type="button">↩ Undo</button><button class="chip" id="wxTen" type="button" lang="ja">、</button><button class="chip" id="wxMaru" type="button" lang="ja">。</button><button class="chip go" id="wxNext" type="button">Next →</button></div>
+    </div>
+    <div id="wLines" hidden>
+      <p class="qhint">Write your answer by hand with your pencil or finger. Hiragana or kanji are both OK. Need more room? Tap ＋ More lines.</p>
+      <div class="wboard" id="wboard"><canvas id="wcanvas" aria-label="Write your answer here by hand"></canvas></div>
+      <div class="row"><button class="chip" id="wundo" type="button">↩ Undo</button><button class="chip" id="wclear" type="button">Clear</button><button class="chip" id="wmore" type="button">＋ More lines</button></div>
+    </div>
+    <div class="row"><button class="chip go" id="wcheck" type="button">✅ Done! Show Macha</button><button class="chip" id="wmodeBtn" type="button">▤ Write on lines</button></div>
     <div class="bubble" id="wfeedback" hidden></div>
   </section>
 
@@ -1765,7 +1788,7 @@ function loadPassage(id){ try{ showArt(id); }catch(e){}
   $("plan").textContent = `Day ${day} of 3 · ` + (day===1?"Macha reads, then you read":day===2?"Read again, then answer questions":"Read, then write about it");
   const qaNow=rstore.get("qa."+rp.id,{}), wrNow=rstore.get("wr."+rp.id,null);
   const showQ = day>=2 || Object.keys(qaNow).length>0;                                                   /* questions already started: keep them open */
-  const showW = day>=3 || !!qaNow.wrote || !!(wrNow && Array.isArray(wrNow.s) && wrNow.s.length) || (showQ && allAnswered());   /* the written answer never disappears */
+  const showW = day>=3 || !!qaNow.wrote || !!(wrNow && ((Array.isArray(wrNow.s) && wrNow.s.length) || (Array.isArray(wrNow.cells) && wrNow.cells.length))) || (showQ && allAnswered());   /* the written answer never disappears */
   $("qs").hidden = !showQ; $("qsLock").hidden = showQ; $("writeQ").hidden = !showW;
   if (showQ) renderQuestions();
   if (showW){ $("wfeedback").hidden=true; wbLoad(); wreadSetup(); }
@@ -2319,8 +2342,12 @@ function wbSize(){ const c=$("wcanvas"), r=$("wboard").getBoundingClientRect(), 
 function wbDraw(){ if (!wbSize()) return; const c=$("wcanvas"), x=c.getContext("2d"), W=c.width, H=c.height; x.clearRect(0,0,W,H); x.lineCap="round"; x.lineJoin="round"; x.strokeStyle="#1F3550"; x.fillStyle="#1F3550"; const lw=Math.max(3,W*0.0045);
   for (const st of wb.strokes){ if (st.length<=2){ x.beginPath(); x.arc(st[0]/1000*W, st[1]/1000*W, lw*0.6, 0, Math.PI*2); x.fill(); continue; }
     x.lineWidth=lw; x.beginPath(); x.moveTo(st[0]/1000*W, st[1]/1000*W); for (let k=2;k<st.length;k+=2) x.lineTo(st[k]/1000*W, st[k+1]/1000*W); x.stroke(); } }
-function wbSave(){ if (rp) rstore.set("wr."+rp.id, {v:3, s:wb.strokes, n:wb.lines}); }
+function wbSave(){ if (rp) rstore.set("wr."+rp.id, {v:3, s:wb.strokes, n:wb.lines, cells:wbx.cells, cur:wbx.cur}); }
 function wbLoad(){ const d=rp?rstore.get("wr."+rp.id,null):null; wb.cur=null;
+  wxStopTimer(); wbx.cells=(d && Array.isArray(d.cells)) ? d.cells : []; wbx.cur=(d && Array.isArray(d.cur)) ? d.cur : []; wbx.st=null;
+  if (d && Array.isArray(d.s) && d.s.length && !wbx.cells.length && !wbx.cur.length && wBox){ wBox=false; }   /* an answer already written on lines opens on lines */
+  else if (!(d && Array.isArray(d.s) && d.s.length)) wBox = store.get("pq.wbox", true) !== false;
+  wxMode(); wxSent();
   if (d && d.v===3 && Array.isArray(d.s)){ wb.strokes=d.s; wbLines(d.n); }
   else if (d && d.v===2 && Array.isArray(d.s)){ const w=$("wboard").getBoundingClientRect().width||700, k=Math.min(420, Math.max(300, innerHeight*0.46))/w;   /* an answer from the old short board: its height was a fraction of the screen */
     wb.strokes=d.s.map(st=>st.map((v,i)=>i%2?Math.round(v*k):v)); wbLines(WB_MIN); }
@@ -2340,16 +2367,52 @@ function wbInk(){ let len=0; for (const st of wb.strokes) for (let k=2;k<st.leng
 $("wundo").onclick=()=>{ wb.strokes.pop(); wbDraw(); wbSave(); };
 $("wclear").onclick=()=>{ wb.strokes=[]; wbDraw(); wbSave(); $("wfeedback").hidden=true; };
 $("wmore").onclick=()=>{ wbLines(wb.lines+3); wbSave(); requestAnimationFrame(wbDraw); };
+// ---- one letter per box: write a letter big, pause, and it joins the sentence above. Same on a phone and on a tablet.
+const WX_WAIT=1300, WX_MAX=80;
+const wbx={ cells:[], cur:[], st:null, pen:false, timer:null };
+let wBox = store.get("pq.wbox", true) !== false;
+function wxMode(){ $("wBoxes").hidden=!wBox; $("wLines").hidden=wBox; $("wmodeBtn").textContent = wBox ? "▤ Write on lines" : "▦ One letter per box"; if (wBox) requestAnimationFrame(wxDraw); else requestAnimationFrame(wbDraw); }
+function wxStrokes(x, strokes, S, lw){ x.lineCap="round"; x.lineJoin="round"; x.strokeStyle=x.fillStyle="#1F3550"; x.lineWidth=lw;
+  for (const st of strokes){ x.beginPath(); x.moveTo(st[0]/1000*S, st[1]/1000*S); if (st.length<=2) x.lineTo(st[0]/1000*S+0.5, st[1]/1000*S); for (let k=2;k<st.length;k+=2) x.lineTo(st[k]/1000*S, st[k+1]/1000*S); x.stroke(); } }
+function wxDraw(){ const c=$("wcellC"), r=$("wcell").getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2); if (!r.width) return; const S=Math.round(r.width*d);
+  if (c.width!==S || c.height!==S){ c.width=S; c.height=S; } const x=c.getContext("2d"); x.clearRect(0,0,S,S); wxStrokes(x, wbx.cur, S, Math.max(4,S*0.022)); }
+function wxSent(){ const box=$("wsent"); box.innerHTML="";
+  for (const cell of wbx.cells){ if (cell.t){ const e=document.createElement("span"); e.className="pt"; e.lang="ja"; e.textContent=cell.t; box.appendChild(e); continue; }
+    const c=document.createElement("canvas"); c.width=88; c.height=88; wxStrokes(c.getContext("2d"), cell.s, 88, 4); box.appendChild(c); }
+  const cur=document.createElement("span"); cur.className="cur"; box.appendChild(cur); }
+function wxStopTimer(){ clearTimeout(wbx.timer); wbx.timer=null; const b=$("wbar"); b.classList.remove("go"); }
+function wxCommit(){ wxStopTimer(); if (!wbx.cur.length || wbx.cells.length>=WX_MAX) return false; wbx.cells.push({s:wbx.cur}); wbx.cur=[]; wbx.st=null; wxDraw(); wxSent(); wbSave(); return true; }
+{ const c=$("wcellC"); const P=e=>{ const r=c.getBoundingClientRect(); return [Math.round((e.clientX-r.left)/r.width*1000), Math.round((e.clientY-r.top)/r.height*1000)]; };
+  c.addEventListener("pointerdown",e=>{ if (e.pointerType==="pen") wbx.pen=true; if (e.pointerType==="touch" && wbx.pen) return;
+    e.preventDefault(); try{ c.setPointerCapture(e.pointerId); }catch(err){} wxStopTimer(); wbx.st=P(e); wbx.cur.push(wbx.st); wxDraw(); });
+  c.addEventListener("pointermove",e=>{ if (!wbx.st) return; e.preventDefault(); const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    for (const ev of evs){ const q=P(ev), n=wbx.st.length; if (Math.abs(q[0]-wbx.st[n-2])+Math.abs(q[1]-wbx.st[n-1])>=3) wbx.st.push(q[0],q[1]); } wxDraw(); });
+  const up=()=>{ if (!wbx.st) return; wbx.st=null; wbSave();
+    wxStopTimer(); const b=$("wbar"); b.style.setProperty("--wwait",(WX_WAIT/1000)+"s"); void b.offsetWidth; b.classList.add("go"); wbx.timer=setTimeout(wxCommit, WX_WAIT); };   /* a short pause = this letter is finished */
+  c.addEventListener("pointerup",up); c.addEventListener("pointercancel",up);
+  window.addEventListener("resize",()=>{ if (!$("writeQ").hidden && wBox) wxDraw(); }); }
+$("wxNext").onclick=()=>{ wxCommit(); };
+$("wxUndo").onclick=()=>{ wxStopTimer(); wbx.cur.pop(); wxDraw(); wbSave(); };
+$("wxBack").onclick=()=>{ wxStopTimer(); if (wbx.cur.length) wbx.cur=[]; else wbx.cells.pop(); wxDraw(); wxSent(); wbSave(); $("wfeedback").hidden=true; };
+for (const [id,t] of [["wxTen","、"],["wxMaru","。"]]) $(id).onclick=()=>{ wxCommit(); if (wbx.cells.length<WX_MAX){ wbx.cells.push({t}); wxSent(); wbSave(); } };
+$("wmodeBtn").onclick=()=>{ wxCommit(); wBox=!wBox; store.set("pq.wbox", wBox); wxMode(); };
+// the picture of the boxes for Macha: the letters set side by side in neat rows, like print
+function wxImage(){ const C=110, per=12, pad=30, n=wbx.cells.length, rows=Math.max(1,Math.ceil(n/per)), cols=Math.min(per,Math.max(1,n));
+  const c=document.createElement("canvas"); c.width=cols*C+pad*2; c.height=rows*(C+14)+pad*2; const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height);
+  wbx.cells.forEach((cell,i)=>{ const ox=pad+(i%per)*C, oy=pad+Math.floor(i/per)*(C+14); x.save(); x.translate(ox,oy);
+    if (cell.t){ x.fillStyle="#000"; x.font="80px serif"; x.textBaseline="alphabetic"; x.fillText(cell.t, 6, C-8); }
+    else { wxStrokes(x, cell.s, C, 7); } x.restore(); });
+  x.globalCompositeOperation="source-over"; return new Promise(res=>c.toBlob(res,"image/png")); }
 // ---- the writing question is read out loud first, like the other questions; then the board unlocks
 let wreadStop=null;
-function wreadOpen(){ return !SR || parentOn || !!rstore.get("wread."+rp.id,false) || wb.strokes.length>0 || !!rstore.get("qa."+rp.id,{}).wrote; }
+function wreadOpen(){ return !SR || parentOn || !!rstore.get("wread."+rp.id,false) || wb.strokes.length>0 || wbx.cells.length>0 || wbx.cur.length>0 || !!rstore.get("qa."+rp.id,{}).wrote; }
 function wreadSetup(){
   if (wreadStop){ try{ wreadStop(); }catch(e){} }
   const toks=qTokens(rp.write.q), chk=toks.filter(o=>o.kanji||o.kana), box=$("wprompt"), mic=$("wmic"), msg=$("wmsg");
   box.innerHTML=toks.map(o=>`<span class="qw" data-i="${o.i}">${o.ruby?`<span class="qk" data-r="${esc(o.r)}">${esc(o.s)}</span>`:esc(o.s)}</span>`).join("");
   const spans=[...box.querySelectorAll(".qw")]; let tries=0; msg.textContent="";
   const paint=(st)=>{ toks.forEach(o=>spans[o.i].classList.toggle("ok", st==="all" || (!!st && st[o.i]==="ok"))); };
-  const lock=()=>{ const open=wreadOpen() || !chk.length; $("wboard").classList.toggle("locked",!open); $("wread").hidden=open; if (open && rstore.get("wread."+rp.id,false)) paint("all"); };
+  const lock=()=>{ const open=wreadOpen() || !chk.length; $("wboard").classList.toggle("locked",!open); $("wcell").classList.toggle("locked",!open); $("wread").hidden=open; if (open && rstore.get("wread."+rp.id,false)) paint("all"); };
   const pass=()=>{ rstore.set("wread."+rp.id,true); paint("all"); msg.textContent=""; lock(); rb("Nice reading! Now write your answer."); };
   mic.onclick=()=>{
     if (wreadStop){ wreadStop(); return; }
@@ -2391,12 +2454,13 @@ async function readHandwriting(blob){
   return null;
 }
 $("wcheck").onclick=async ()=>{
-  const fb=$("wfeedback"), ink=wbInk(); fb.hidden=false;
+  if (wBox) wxCommit();
+  const fb=$("wfeedback"), ink = wBox ? {n: wbx.cells.filter(c=>c.s).length>=3 ? 99 : 0, len:99999} : wbInk(); fb.hidden=false;
   if (ink.n<4 || ink.len<900){ fb.innerHTML=`<span class="big low">Write a little more.</span>Try to write one whole sentence with your pencil.`; cheer("Write a little more. Try one whole sentence."); return; }
   wbSave(); const mark=(ok)=>{ const a=rstore.get("qa."+rp.id,{}); a.wrote=true; if (ok!=null) a.write=!!ok; rstore.set("qa."+rp.id,a); renderReport(); };
   fb.textContent="Macha is reading your answer…";
   try{
-    const r=await readHandwriting(await wbImage());
+    const r=await readHandwriting(await (wBox ? wxImage() : wbImage()));
     if (!r){ mark(null); fb.innerHTML=`<span class="big ok">Saved! ✏️</span>Nice work writing a whole answer by hand.`; cheer("Saved! Nice work writing by hand."); return; }
     if (r.ok){ mark(true); fb.innerHTML=`<span class="big ok">Pass! ⭕</span>${esc(String(r.praise||""))}<br>📖 I read: ${esc(String(r.read||""))}${r.fix?`<br>✍️ Even better: ${esc(String(r.fix))}`:""}${r.tip?`<br>💡 ${esc(String(r.tip))}`:""}`; cheer("Pass! "+String(r.praise||"")); }
     else { fb.innerHTML=`<span class="big low">Not yet.</span>I couldn't understand it yet. ${esc(String(r.tip||"Try writing it again, a little bigger."))}${r.read?`<br>📖 I read: ${esc(String(r.read))}`:""}${r.fix?`<br>✍️ Try: ${esc(String(r.fix))}`:""}`; cheer("Not yet. "+String(r.tip||"Try writing it again.")); const a=rstore.get("qa."+rp.id,{}); a.write=false; rstore.set("qa."+rp.id,a); renderReport(); }
