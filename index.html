@@ -1130,6 +1130,8 @@ const MACHA_PITCH=1.25;   // a little higher than an adult = young-sounding. (1.
 // iPad keeps two loudness settings: after the microphone has been used it plays sound in "call" mode, which is much quieter.
 // Before Macha speaks we ask for normal "playback" mode (the loud one); before the microphone opens we hand the choice back to the iPad.
 function audioMode(m){ try{ const a=navigator.audioSession; if (a && a.type!==m) a.type=m; }catch(e){} }
+/* on every tap, before any button runs: ask for loud "playback" sound, which also plays when the iPhone is on silent mode */
+["pointerdown","touchend","click"].forEach(ev=>document.addEventListener(ev,()=>{ try{ voiceMode(); }catch(e){} },{capture:true,passive:true}));
 function voiceMode(){ try{ if (!(typeof reading!=="undefined" && reading) && !(typeof wrec!=="undefined" && wrec)) audioMode("playback"); }catch(e){} }
 // While the child is reading with the mic on, Macha's helping voice would knock the iPad's mic out (and the mic would hear Macha).
 // So the mic is closed for the moment she speaks and opened again right after; what was heard before is kept.
