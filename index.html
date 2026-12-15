@@ -73,7 +73,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .pad{background:var(--paper);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .sq{position:relative;width:100%;aspect-ratio:1/1;max-width:100%;margin:0 auto;border-radius:16px;overflow:hidden;background:#FFFEF9;touch-action:none;border:2px solid var(--line)}
 .pad .cellfail{position:absolute;left:0;right:0;border:3px solid #E8733C;border-radius:12px;pointer-events:none;box-sizing:border-box}
-.order{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 2px}
+.order{display:none}   /* the step-by-step stroke strip is gone: the tracing boxes show the next stroke, and ▶ Watch the strokes plays them */
 .order .oc{display:flex;flex-direction:column;align-items:center;gap:2px}
 .order canvas{width:70px;height:70px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
 .order .oc span{font-size:13px;font-weight:800;color:var(--muted)}
@@ -822,7 +822,7 @@ function drawStarts(ctx, S, ch, oy, only, color){
 }
 // stroke numbers at the start of each stroke, like a kanji drill book
 // stroke order strip: the character built up one stroke at a time, newest stroke in green (like a kanji drill)
-function renderOrder(){
+function renderOrder(){ return;   /* no longer shown */
   const box=$("order"); box.innerHTML=""; if (isQ(LIST[cur])) return;
   const sea=getComputedStyle(document.documentElement).getPropertyValue("--sea").trim()||"#3A9D5D";
   const g=getComputedStyle(document.documentElement).getPropertyValue("--guide").trim()||"#B9CAD9";
@@ -1036,8 +1036,10 @@ $("check").onclick=()=>{
     const d=pdata(); d.done[k[0]]=true; d.stars=(d.stars||0)+1; savep(d);
     renderStars(); renderGrid(); const p=$("pop"); p.classList.remove("on"); void p.offsetWidth; p.classList.add("on");
     $("s2").className="step done";
-    bubble.innerHTML = `<span class="big ok">Awesome!</span>You wrote ${k[0]} ${peeks?`with ${peeks} peek${peeks>1?"s":""}`:"from memory"}. ⭐ Star earned. Tap Next to keep going.<br>${detail}`;
+    bubble.innerHTML = `<span class="big ok">Awesome!</span>You wrote ${k[0]} ${peeks?`with ${peeks} peek${peeks>1?"s":""}`:"from memory"}. ⭐ Star earned.${cur<LIST.length-1?" Next word in a moment…":""}<br>${detail}`;
+    const setWas=!!(rp && rstore.get("wset."+rp.id,{}).done);
     cheer("Awesome! You earned a star!"); markSetDone(); markKataDone();
+    { const at=cur, setNow=!!(rp && rstore.get("wset."+rp.id,{}).done); if (at<LIST.length-1) setTimeout(()=>{ if (cur===at && !$("writeTab").hidden) show(at+1); }, (setNow && !setWas) ? 5500 : 2300); }   /* longer when "all of today's words done" is on screen */   /* on to the next word by itself, after the star has been seen */
   } else if (!bad.length && guideOn){
     bubble.innerHTML = `<span class="big mid">Looking good!</span>Stars are for writing without the example. Turn it off and try once more.<br>${detail}`;
     cheer("Looking good! Now try it without the example.");
