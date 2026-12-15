@@ -1852,7 +1852,7 @@ renderSpeed();
 function shadowSplit(){ const sents=[]; let cur=[];
   for (let i=0;i<rTok.length;i++){ const o=rTok[i]; cur.push(o); const nx=rTok[i+1]; if (nx && nx.g===o.g) continue; if (/[。！？]$/.test(o.gs.trim()) && !(nx && /^」/.test(nx.gs))){ sents.push(cur); cur=[]; } } if (cur.length) sents.push(cur); return sents; }
 function shadowClear(){ document.querySelectorAll(".passage .w.now").forEach(e=>e.classList.remove("now")); }
-function shadowLight(j){ const sents=shadowSents; shadowSeen.add(j); shadowClear(); if (!sents[j]) return; shadowK=j; sents[j].forEach(o=>o.el.classList.add("now"));
+function shadowLight(j){ const sents=shadowSents; shadowSeen.add(j); shadowClear(); if (!sents[j]) return; shadowK=j; sents[j].forEach(o=>o.el.classList.add("now")); keepVisible(sents[j][sents[j].length-1].el);
   try{ if (machaLocked()) $("micStatus").textContent="🐼 Macha is reading "+(j+1)+" of "+sents.length+". Listen now. Your turn to read comes after."; }catch(e){} }
 function shadowFinish(){ shadowClear(); shadowOn=false; $("pauseRead").hidden=true; try{ if (/^🐼/.test($("micStatus").textContent)) $("micStatus").textContent=""; }catch(e){}
   try{ if (rp && shadowFor===rp.id && shadowSents.length && shadowSeen.size>=shadowSents.length) rstore.set("listened."+rp.id,true); }catch(e){}   /* every sentence was played: the story is unlocked */
@@ -2030,7 +2030,8 @@ function finishRead(){
   markDay("read",{story:rp.title});
   try{ if (firstTrip){ rstore.set("trip",{n:0,last:today(),lap:1}); renderTripCard(); setTimeout(()=>tripOpen(null),2600); } else tripAdvance(); }catch(e){}
   $("result").innerHTML=msg; $("result").hidden=false;
-  $("qs").hidden=false; $("qsLock").hidden=true; renderQuestions();   /* fast track: questions open right after ✅ Done, on any day (the page does not jump down to them) */
+  $("qs").hidden=false; $("qsLock").hidden=true; renderQuestions();   /* fast track: questions open right after ✅ Done, on any day */
+  if (!reds.length) setTimeout(()=>{ try{ if (Date.now()-userScrollAt>2500 && !reading && !rTok.some(o=>o.st==="miss")) { const cb=$("clock").getBoundingClientRect().bottom; window.scrollBy({top:$("qs").getBoundingClientRect().top-Math.max(0,Math.min(cb,innerHeight*0.35))-14, behavior:"smooth"}); } }catch(e){} }, 2600);   /* a clean reading: after the praise, glide down to the questions. With red words the page stays, so they can be fixed. */
   if (Math.min(sessions.length,3)>=3 || allAnswered()) openWrite();
   renderReport();
 };
@@ -2140,8 +2141,19 @@ function judge(heard){
   return {last, st:rTok.map(o=> o.i>last ? "" : ((o.kanji||o.kana) ? (hit[o.i]?"ok":"miss") : "ok"))};
 }
 // scroll only when the word is hidden (behind the sticky clock, or below the screen)
-function keepVisible(el){ return;   /* the page never moves by itself any more: the child scrolls */
-  const r=el.getBoundingClientRect(); const top=$("clock").getBoundingClientRect().bottom+8; if (r.top>=top && r.bottom<=window.innerHeight-20) return; try{ el.scrollIntoView({block:"center", behavior:"smooth"}); }catch(e){ el.scrollIntoView(); } }
+// Gentle following: the page moves only when the line being read is about to leave the screen, only a little, and never while the child is scrolling.
+let userScrollAt=0, autoScrollAt=0;
+["wheel","touchmove","keydown"].forEach(ev=>window.addEventListener(ev,()=>{ userScrollAt=Date.now(); },{passive:true}));
+function keepVisible(el){
+  try{
+    const now=Date.now(); if (now-userScrollAt<4000 || now-autoScrollAt<1200) return;   /* the child is moving the page, or it just moved */
+    const r=el.getBoundingClientRect(), vh=window.innerHeight, cr=$("clock").getBoundingClientRect();
+    const top=Math.max(0, Math.min(cr.bottom, vh*0.35))+12;                              /* below the timer bar when it is stuck to the top */
+    if (r.top>=top && r.bottom<=vh-110) return;                                          /* still comfortably on screen: do nothing */
+    const delta=r.top-Math.max(top, vh*0.3);                                             /* bring the line to the upper third, so the next lines show below it */
+    if (Math.abs(delta)<24 || Math.abs(delta)>vh*0.9) return;                            /* nothing to gain, or a jump too far to be right */
+    autoScrollAt=now; window.scrollBy({top:delta, behavior:"smooth"});
+  }catch(e){} }
 function paintProgress(heard){
   if (!heard.replace(/[\s、。「」！？!?,.]/g,"")) return;
   const r=judge(heard);
