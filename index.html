@@ -1117,11 +1117,24 @@ const MACHA_PITCH=1.25;   // a little higher than an adult = young-sounding. (1.
 // Before Macha speaks we ask for normal "playback" mode (the loud one); before the microphone opens we hand the choice back to the iPad.
 function audioMode(m){ try{ const a=navigator.audioSession; if (a && a.type!==m) a.type=m; }catch(e){} }
 function voiceMode(){ try{ if (!(typeof reading!=="undefined" && reading) && !(typeof wrec!=="undefined" && wrec)) audioMode("playback"); }catch(e){} }
+// While the child is reading with the mic on, Macha's helping voice would knock the iPad's mic out (and the mic would hear Macha).
+// So the mic is closed for the moment she speaks and opened again right after; what was heard before is kept.
+let micHold=false, micHoldTok=0;
+function micPause(){ try{ if (!(reading && rec) || (typeof doneWait!=="undefined" && doneWait)) return 0;
+    if (!micHold){ micHold=true; const r=rec; micFinals=transcript+((transcript && !/‖$/.test(transcript))?"‖":"");
+      try{ r.onend=null; r.onresult=null; r.onerror=null; if (r.abort) r.abort(); else r.stop(); }catch(e){}
+      micAlive=false; micDownAt=0; $("micStatus").textContent="🐼 Macha is helping… then keep reading."; }
+    return ++micHoldTok; }catch(e){ return 0; } }
+function micResume(tok){ if (!micHold || tok!==micHoldTok) return; micHold=false;
+  if (reading && !(typeof doneWait!=="undefined" && doneWait)){ $("micStatus").textContent="🎤 listening… keep reading."; micReopen(); } }
 function speakNow(text, lang){
+  const held=micPause();
   voiceMode();
   const u=new SpeechSynthesisUtterance(text); u.lang=lang||"ja-JP"; u.rate=lang==="en-US"?1.0:0.85; u.pitch=MACHA_PITCH; u.volume=1;
   const v = lang==="en-US" ? enVoice() : jaVoice(); if (v) u.voice=v;
   u.onerror=(e)=>{ if (e.error!=="interrupted" && e.error!=="canceled") say("No sound came out. Check the iPad is not muted. Opening this page in Safari usually helps."); };
+  if (held){ let done=false; const fin=()=>{ if (done) return; done=true; setTimeout(()=>micResume(held), 250); };
+    const oe=u.onerror; u.onend=fin; u.onerror=(e)=>{ fin(); if (oe) oe(e); }; setTimeout(fin, Math.min(8000, String(text).length*350+1800)); }   /* the timer is for iPads that never report the end of speech */
   lastU=u; try{ speechSynthesis.resume(); }catch(e){} speechSynthesis.speak(u);
 }
 // Macha says the feedback out loud in English (only when the device can speak)
