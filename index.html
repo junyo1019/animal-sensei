@@ -1113,7 +1113,12 @@ const HQ_VOICE=/premium|enhanced|拡張|プレミアム|高品質/i;
 function jaVoice(){ const all=voices.filter(v=>/^ja/i.test(v.lang||"")); const hq=all.filter(v=>HQ_VOICE.test(v.name)); const ja=hq.length?hq:all; return ja.find(v=>/o-ren|hattori/i.test(v.name)) || ja.find(v=>/kyoko/i.test(v.name)) || ja.find(v=>KID_JA.test(v.name)) || ja[0] || null; }
 function enVoice(){ const en=voices.filter(v=>/^en/i.test(v.lang||"")); return en.find(v=>/junior/i.test(v.name)) || en.find(v=>/flo|sandy|shelley/i.test(v.name)) || en.find(v=>/samantha/i.test(v.name)) || en.find(v=>KID_EN.test(v.name)) || en[0] || null; }
 const MACHA_PITCH=1.25;   // a little higher than an adult = young-sounding. (1.6 bent the voice so far that the natural intonation was lost)
+// iPad keeps two loudness settings: after the microphone has been used it plays sound in "call" mode, which is much quieter.
+// Before Macha speaks we ask for normal "playback" mode (the loud one); before the microphone opens we hand the choice back to the iPad.
+function audioMode(m){ try{ const a=navigator.audioSession; if (a && a.type!==m) a.type=m; }catch(e){} }
+function voiceMode(){ try{ if (!(typeof reading!=="undefined" && reading) && !(typeof wrec!=="undefined" && wrec)) audioMode("playback"); }catch(e){} }
 function speakNow(text, lang){
+  voiceMode();
   const u=new SpeechSynthesisUtterance(text); u.lang=lang||"ja-JP"; u.rate=lang==="en-US"?1.0:0.85; u.pitch=MACHA_PITCH; u.volume=1;
   const v = lang==="en-US" ? enVoice() : jaVoice(); if (v) u.voice=v;
   u.onerror=(e)=>{ if (e.error!=="interrupted" && e.error!=="canceled") say("No sound came out. Check the iPad is not muted. Opening this page in Safari usually helps."); };
@@ -1829,9 +1834,10 @@ const SPEEDS=[[1.45,"🐢 Medium"],[1.8,"🐌 Slow"],[1,"🐇 Fast"]];
 function voiceBuffer(ctx, clip){   // the clip stretched for the chosen speed (and for the kid voice), made once and kept
   const f=cv.speed*(cv.kid?KID_RATE:1), key=f.toFixed(3); if (Math.abs(f-1)<0.01) return clip.raw; if (clip.v[key]) return clip.v[key];
   const sr=clip.raw.sampleRate, y=stretchSamples(clip.raw.getChannelData(0), sr, f); const out=ctx.createBuffer(1, y.length, sr); out.getChannelData(0).set(y); clip.v={[key]:out}; return out; }
+const VOICE_BOOST=2.2;   /* how much louder than "full level" Macha speaks (the limiter keeps it clean) */
 const cv={ kid:true /* Macha always reads in the kid voice */, speed:(()=>{ const v=store.get("pq.readSpeed",SPEEDS[0][0]); return SPEEDS.some(x=>x[0]===v)?v:SPEEDS[0][0]; })(), ctx:null, clips:new Map(), src:null, done:null, token:0, ok:!!(window.AudioContext||window.webkitAudioContext),
   unlock(){ if (!this.ok) return; try{ if (!this.ctx) this.ctx=new (window.AudioContext||window.webkitAudioContext)(); if (this.ctx.state!=="running") this.ctx.resume(); }catch(e){ this.ok=false; } },
-  fresh(){ /* called from a tap: if the sound engine is not running (iPad stops it after the mic was used), throw it away and make a new one */
+  fresh(){ voiceMode(); /* called from a tap: if the sound engine is not running (iPad stops it after the mic was used), throw it away and make a new one */
     if (!this.ok) return; try{ if (this.ctx && this.ctx.state!=="running"){ this.stop(); const old=this.ctx; this.ctx=null; try{ old.close(); }catch(e){} } }catch(e){} this.unlock(); },
   get(text){   // one download per sentence, kept for this visit
     if (!this.clips.has(text)){ const p=(async()=>{ const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),12000);
@@ -1841,7 +1847,13 @@ const cv={ kid:true /* Macha always reads in the kid voice */, speed:(()=>{ cons
       p.catch(()=>this.clips.delete(text)); this.clips.set(text,p); }
     return this.clips.get(text); },
   stop(){ this.token++; if (this.src){ try{ this.src.onended=null; this.src.stop(); }catch(e){} this.src=null; } if (this.done){ const d=this.done; this.done=null; d(); } },
-  playBuffer(clip){ return new Promise(res=>{ const n=this.ctx.createBufferSource(); let b=clip.raw, rate=1; try{ b=voiceBuffer(this.ctx, clip); rate=this.kid?KID_RATE:1; }catch(e){ b=clip.raw; rate=1; } n.buffer=b; n.playbackRate.value=rate; n.connect(this.ctx.destination); this.src=n; this.done=res; n.onended=()=>{ if (this.src===n){ this.src=null; this.done=null; res(); } }; const t0=this.ctx.currentTime; n.start();
+  playBuffer(clip){ return new Promise(res=>{ const n=this.ctx.createBufferSource(); let b=clip.raw, rate=1; try{ b=voiceBuffer(this.ctx, clip); rate=this.kid?KID_RATE:1; }catch(e){ b=clip.raw; rate=1; } n.buffer=b; n.playbackRate.value=rate;
+      /* louder voice: lift each clip to full level, add a boost, and hold the peaks with a limiter so it does not crackle */
+      try{ let pk=clip.pk; if (!pk){ const d=clip.raw.getChannelData(0); pk=0.01; for (let i=0;i<d.length;i+=3){ const v=d[i]<0?-d[i]:d[i]; if (v>pk) pk=v; } clip.pk=pk; }
+        const g=this.ctx.createGain(); g.gain.value=Math.min(6, (0.95/pk)*VOICE_BOOST);
+        const lim=this.ctx.createDynamicsCompressor(); lim.threshold.value=-6; lim.knee.value=6; lim.ratio.value=12; lim.attack.value=0.003; lim.release.value=0.12;
+        n.connect(g); g.connect(lim); lim.connect(this.ctx.destination); }catch(e){ n.connect(this.ctx.destination); }
+      this.src=n; this.done=res; n.onended=()=>{ if (this.src===n){ this.src=null; this.done=null; res(); } }; const t0=this.ctx.currentTime; n.start();
       setTimeout(()=>{ if (this.src===n && this.ctx && this.ctx.currentTime-t0<0.15){ try{ n.onended=null; n.stop(); }catch(e){} this.src=null; this.done=null; res("stall"); } }, 1500);   /* the clock is not moving: no sound is coming out */
     }); }
 };
@@ -1952,6 +1964,7 @@ $("dictIn").addEventListener("input", ()=>{
 // ---- the story mic. iPad stops listening by itself after about a minute, so every time it stops we open a fresh one and keep what was heard.
 let micFinals="", micFirst=true, micAlive=false, micDownAt=0, srFlag=null;
 function micMake(){
+  audioMode("auto");
   const r=new SR(); r.lang="ja-JP"; r.continuous=true; r.interimResults=true;
   r.onresult=(e)=>{ let interim=""; for (let i=e.resultIndex;i<e.results.length;i++){ const x=e.results[i]; if (x.isFinal) micFinals+=x[0].transcript; else interim+=x[0].transcript; } transcript=micFinals+interim; $("micStatus").textContent="🎤 listening… "+transcript.replace(/‖/g," ").slice(-30); paintProgress(transcript); };
   r.onerror=(e)=>{ const blocked=(e.error==="not-allowed"||e.error==="service-not-allowed");
@@ -2062,6 +2075,7 @@ function listenWord(o){
   stopWordListen();
   if (!SR){ $("micStatus").textContent="No mic here. Say it out loud, then ask a parent to tap ✅ Parent: OK."; return; }
   try{
+    audioMode("auto");
     const r=new SR(); wrec=r; r.lang="ja-JP"; r.continuous=false; r.interimResults=true; r.maxAlternatives=3;
     let got=false, heardAny=false;
     r.onresult=(e)=>{ let heard=""; heardAny=true;
