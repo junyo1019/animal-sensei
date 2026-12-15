@@ -1852,8 +1852,9 @@ renderSpeed();
 function shadowSplit(){ const sents=[]; let cur=[];
   for (let i=0;i<rTok.length;i++){ const o=rTok[i]; cur.push(o); const nx=rTok[i+1]; if (nx && nx.g===o.g) continue; if (/[。！？]$/.test(o.gs.trim()) && !(nx && /^」/.test(nx.gs))){ sents.push(cur); cur=[]; } } if (cur.length) sents.push(cur); return sents; }
 function shadowClear(){ document.querySelectorAll(".passage .w.now").forEach(e=>e.classList.remove("now")); }
-function shadowLight(j){ const sents=shadowSents; shadowSeen.add(j); shadowClear(); if (!sents[j]) return; shadowK=j; sents[j].forEach(o=>o.el.classList.add("now")); keepVisible(sents[j][0].el); }
-function shadowFinish(){ shadowClear(); shadowOn=false; $("pauseRead").hidden=true;
+function shadowLight(j){ const sents=shadowSents; shadowSeen.add(j); shadowClear(); if (!sents[j]) return; shadowK=j; sents[j].forEach(o=>o.el.classList.add("now"));
+  try{ if (machaLocked()) $("micStatus").textContent="🐼 Macha is reading "+(j+1)+" of "+sents.length+". Listen now. Your turn to read comes after."; }catch(e){} }
+function shadowFinish(){ shadowClear(); shadowOn=false; $("pauseRead").hidden=true; try{ if (/^🐼/.test($("micStatus").textContent)) $("micStatus").textContent=""; }catch(e){}
   try{ if (rp && shadowFor===rp.id && shadowSents.length && shadowSeen.size>=shadowSents.length) rstore.set("listened."+rp.id,true); }catch(e){}   /* every sentence was played: the story is unlocked */
   setStartLabel();
   rb(machaLocked() ? "Tap 🐼 Macha reads first and listen to the whole story." : "Your turn! Tap 🎤 Start reading and read it all by yourself."); }
@@ -1901,7 +1902,7 @@ $("pauseRead").onclick=()=>{
   if (!shadowPaused){ shadowPaused=true; cv.stop(); try{ speechSynthesis.cancel(); }catch(e){} $("pauseRead").textContent="▶ Continue"; rb("Paused. Tap ▶ to continue from this sentence."); }
   else { shadowPaused=false; $("pauseRead").textContent="⏸ Pause"; speakFrom(shadowK); }
 };
-function stopShadow(){ if (shadowOn){ shadowOn=false; shadowPaused=false; cv.stop(); try{ speechSynthesis.cancel(); }catch(e){} $("pauseRead").hidden=true; document.querySelectorAll(".passage .w.now").forEach(e=>e.classList.remove("now")); } }
+function stopShadow(){ if (shadowOn){ try{ if (/^🐼/.test($("micStatus").textContent)) $("micStatus").textContent=""; }catch(e){} shadowOn=false; shadowPaused=false; cv.stop(); try{ speechSynthesis.cancel(); }catch(e){} $("pauseRead").hidden=true; document.querySelectorAll(".passage .w.now").forEach(e=>e.classList.remove("now")); } }
 
 // ---------- read-aloud check (timer + on-device speech recognition when allowed)
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
