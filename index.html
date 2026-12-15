@@ -1742,7 +1742,6 @@ function showTip(o, extra){
 }
 function reveal(o, text){
   o.el.classList.add("show"); speakJa(o.r); showTip(o);
-  if (window.innerWidth<=820) $("helper").scrollIntoView({block:"nearest",behavior:"smooth"});
   const h=$("helper"); h.hidden=false;
   h.innerHTML = `<span class="big">${esc(o.s)} → ${esc(o.r)}</span>${esc(text)}<br><span class="hint">${esc(o.kata?"katakana · "+o.r:o.en)}</span>`;
   rb(text);
@@ -2030,7 +2029,7 @@ function finishRead(){
   markDay("read",{story:rp.title});
   try{ if (firstTrip){ rstore.set("trip",{n:0,last:today(),lap:1}); renderTripCard(); setTimeout(()=>tripOpen(null),2600); } else tripAdvance(); }catch(e){}
   $("result").innerHTML=msg; $("result").hidden=false;
-  $("qs").hidden=false; $("qsLock").hidden=true; renderQuestions(); setTimeout(()=>{ try{ $("qs").scrollIntoView({block:"start",behavior:"smooth"}); }catch(e){} }, 900);   /* fast track: questions right after ✅ Done, on any day */
+  $("qs").hidden=false; $("qsLock").hidden=true; renderQuestions();   /* fast track: questions open right after ✅ Done, on any day (the page does not jump down to them) */
   if (Math.min(sessions.length,3)>=3 || allAnswered()) openWrite();
   renderReport();
 };
@@ -2102,11 +2101,20 @@ function kanaHit(c, win){
 }
 function judge(heard){
   const h=canon(normHeard(heard)).replace(/[\s、。「」！？!?,.]/g,""); let hpos=0, last=-1, debt=0; const hit={}, pos={};
+  const bare=x=>canon(x.s).replace(/[\s、。「」！？]/g,"");
+  const quick=(n,str)=>{ const sf=bare(n); if (n.kana) return kanaHit(sf,str).at>=0; if (str.includes(sf) || kataToHira(str).includes(n.r)) return true; for (const a of altForms(n)) if (str.includes(canon(a))) return true; return false; };
+  /* A word found after a long stretch of story that was not heard (more than about a sentence) could be a chance copy of a common word.
+     It only counts when the next word follows it too, or when the mic was reopening in between (‖). Otherwise one stray word could throw the place far down the story. */
+  const stray=(o,end)=>{ if (debt<=24 || h.slice(hpos,end).includes("‖")) return false;
+    let need=debt>60?2:1, e=end;   /* the longer the jump, the more following words must agree */
+    for (let k=o.i+1;k<rTok.length && need>0;k++){ const x=rTok[k]; if (!((x.kanji||x.kana) && bare(x))) continue;
+      const seg=h.slice(e, e+Math.max(bare(x).length, x.kanji?x.r.length:0)+10); if (!quick(x, seg)) return true; need--; e+=Math.min(seg.length, bare(x).length); }
+    return need>0; };   /* ran out of story before enough words agreed */
   for (const o of rTok){
     const surf=canon(o.s).replace(/[\s、。「」！？]/g,""); if (!surf) continue;
     if (!o.kanji && !o.kana){ debt+=surf.length; continue; }   /* single kana and symbols are not checked and never move the place */
     if (o.kana){ const kw=h.slice(hpos, hpos+surf.length+(surf.length<=2?3:8)+debt), kh=kanaHit(surf, kw);
-      if (kh.at>=0){ pos[o.i]=[hpos+kh.at, hpos+kh.at+kh.len]; hpos+=kh.at+kh.len; hit[o.i]=1; last=o.i; debt=0; } else debt+=surf.length; continue; }
+      if (kh.at>=0 && !stray(o, hpos+kh.at+kh.len)){ pos[o.i]=[hpos+kh.at, hpos+kh.at+kh.len]; hpos+=kh.at+kh.len; hit[o.i]=1; last=o.i; debt=0; } else debt+=surf.length; continue; }
     const win=h.slice(hpos, hpos+surf.length+12+debt);   // debt: text skipped since the last match (e.g. くばります heard as 配ります) widens the search so one miss never blocks the rest
     /* every way the word may be written (kanji, kana, usual other spellings): take the place that comes FIRST, so a later copy of the same word never pulls the place ahead (え … 絵) */
     let at=-1, len=0; { const forms=[surf]; if (o.kanji) forms.push(o.r); if (o.kata) forms.push(kataToHira(surf)); if (o.kanji) for (const alt of altForms(o)) forms.push(canon(alt));
@@ -2115,7 +2123,7 @@ function judge(heard){
     if (at<0 && o.kanji){   // kanji + okurigana in the story, but the recognizer wrote the whole word in kanji (友だち → 友達)
       const m=surf.match(/^([一-鿿]+)([぀-ゟ]{2,})$/); if (m){ const j=win.indexOf(m[1]); if (j>=0 && j<=2 && /[一-鿿]/.test(win[j+m[1].length]||"")){ at=j; len=m[1].length+1; } } }
     if (at<0 && !o.kanji && surf.length>=3){ const part=surf.slice(0,2); at=win.indexOf(part); len=part.length; }   // kana words: loose
-    if (at>=0){ pos[o.i]=[hpos+at, hpos+at+len]; hpos+=at+len; hit[o.i]=1; last=o.i; debt=0; } else debt+=(o.kanji?o.r.length:surf.length);
+    if (at>=0 && !stray(o, hpos+at+len)){ pos[o.i]=[hpos+at, hpos+at+len]; hpos+=at+len; hit[o.i]=1; last=o.i; debt=0; } else debt+=(o.kanji?o.r.length:surf.length);
   }
   /* second look at words that did not match, between two words that did:
      - the mic was reopening there (‖): the child may have read it while nothing was listening, so up to four words are let through;
@@ -2131,7 +2139,8 @@ function judge(heard){
   return {last, st:rTok.map(o=> o.i>last ? "" : ((o.kanji||o.kana) ? (hit[o.i]?"ok":"miss") : "ok"))};
 }
 // scroll only when the word is hidden (behind the sticky clock, or below the screen)
-function keepVisible(el){ const r=el.getBoundingClientRect(); const top=$("clock").getBoundingClientRect().bottom+8; if (r.top>=top && r.bottom<=window.innerHeight-20) return; try{ el.scrollIntoView({block:"center", behavior:"smooth"}); }catch(e){ el.scrollIntoView(); } }
+function keepVisible(el){ return;   /* the page never moves by itself any more: the child scrolls */
+  const r=el.getBoundingClientRect(); const top=$("clock").getBoundingClientRect().bottom+8; if (r.top>=top && r.bottom<=window.innerHeight-20) return; try{ el.scrollIntoView({block:"center", behavior:"smooth"}); }catch(e){ el.scrollIntoView(); } }
 function paintProgress(heard){
   if (!heard.replace(/[\s、。「」！？!?,.]/g,"")) return;
   const r=judge(heard);
