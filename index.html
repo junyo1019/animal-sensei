@@ -176,8 +176,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 /* tap a kanji in a question to see how to read it */
 .qk{border-bottom:2px dotted var(--sea);cursor:pointer;position:relative;display:inline-block;line-height:1.2}
 .qk.on::after{content:attr(data-r);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:var(--sun);color:#4A3300;font-size:.72em;font-weight:700;padding:2px 7px;border-radius:8px;white-space:nowrap;z-index:6;pointer-events:none}
-.wboard{position:relative;width:100%;height:min(46vh,420px);min-height:300px;border:3px solid var(--line);border-radius:18px;background:#FFFEF9;overflow:hidden;margin:6px 0 10px;
-  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent calc(25% - 2px), #DCE7DD calc(25% - 2px), #DCE7DD 25%)}
+.wboard{--wl:clamp(58px,11.5vw,92px);--wn:6;position:relative;width:100%;height:calc(var(--wl) * var(--wn));border:3px solid var(--line);border-radius:18px;background:#FFFEF9;overflow:hidden;margin:6px 0 10px;
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--wl) - 2px), #DCE7DD calc(var(--wl) - 2px), #DCE7DD var(--wl))}
+.wboard.locked canvas{pointer-events:none}
+.wboard.locked::after{content:"🔒 Read the question out loud first";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,254,249,.82);font-weight:800;font-size:18px;color:#6B7F74;text-align:center;padding:12px}
+.write .qw.ok{color:#1E8E4E}
+.write .qread{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
+.write .qread .qmsg{font-size:15px;font-weight:700;color:#6B7F74}
+.write .qmic.on{background:#E5484D;color:#fff}
 .wboard canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .qhint{font-size:13px;color:var(--muted);margin:0 0 8px}
 .storyart{display:block;width:min(100%,520px);aspect-ratio:3/2;object-fit:cover;border-radius:20px;margin:6px auto 14px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
@@ -569,9 +575,10 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
   <section class="write" id="writeQ" hidden>
     <h2>Write about it</h2>
     <p id="wprompt"></p>
-    <p class="qhint">Write your answer by hand with your pencil. Hiragana or kanji are both OK.</p>
+    <div class="qread" id="wread"><button type="button" class="chip go qmic" id="wmic">🎤 Read the question</button><span class="qmsg" id="wmsg"></span></div>
+    <p class="qhint">Write your answer by hand with your pencil or finger. Hiragana or kanji are both OK. Need more room? Tap ＋ More lines.</p>
     <div class="wboard" id="wboard"><canvas id="wcanvas" aria-label="Write your answer here by hand"></canvas></div>
-    <div class="row"><button class="chip" id="wundo" type="button">↩ Undo</button><button class="chip" id="wclear" type="button">Clear</button><button class="chip go" id="wcheck" type="button">✅ Done! Show Macha</button></div>
+    <div class="row"><button class="chip" id="wundo" type="button">↩ Undo</button><button class="chip" id="wclear" type="button">Clear</button><button class="chip" id="wmore" type="button">＋ More lines</button><button class="chip go" id="wcheck" type="button">✅ Done! Show Macha</button></div>
     <div class="bubble" id="wfeedback" hidden></div>
   </section>
 
@@ -1757,7 +1764,7 @@ function loadPassage(id){ try{ showArt(id); }catch(e){}
   $("plan").textContent = `Day ${day} of 3 · ` + (day===1?"Macha reads, then you read":day===2?"Read again, then answer questions":"Read, then write about it");
   $("qs").hidden = day<2; $("qsLock").hidden = day>=2; $("writeQ").hidden = day<3;
   if (day>=2) renderQuestions();
-  if (day>=3){ $("wprompt").innerHTML=rubyHTML(rp.write.q); $("wfeedback").hidden=true; wbLoad(); }
+  if (day>=3){ $("wfeedback").hidden=true; wbLoad(); wreadSetup(); }
   rb(day===1 ? "New story! Listen to me first, then you read it." : `Welcome back! Last time: ${fmtSess(sessions[sessions.length-1])}. Let's beat it.`);
   try{ if (cv.ok && VOICE_URL && navigator.onLine!==false) shadowSplit().slice(0,3).forEach(sn=>cv.get(sayText(sn)).catch(()=>{})); }catch(e){}   // get the first sentences of Macha's voice ready
   autoRead();
@@ -2102,7 +2109,7 @@ function finishRead(){
   renderReport();
 };
 function allAnswered(){ const a=rstore.get("qa."+rp.id,{}); return rp.qs.every((q,i)=>i in a); }
-function openWrite(){ const w=$("writeQ"); if (!w.hidden) return; $("wprompt").innerHTML=rubyHTML(rp.write.q); $("wfeedback").hidden=true; w.hidden=false; wbLoad(); }
+function openWrite(){ const w=$("writeQ"); if (!w.hidden) return; $("wfeedback").hidden=true; w.hidden=false; wbLoad(); wreadSetup(); }
 function giveStar(){ const d=pdata(); d.stars=(d.stars||0)+1; savep(d); renderStars(); const p=$("pop"); p.classList.remove("on"); void p.offsetWidth; p.classList.add("on"); }
 
 // ---- red word: Macha reads it, the child says it, it turns green
@@ -2301,15 +2308,25 @@ function renderQuestions(){
   });
 }
 // ---------- writing answer: handwritten on a big board (no keyboard). Macha looks at the handwriting itself.
-const wb={ strokes:[], cur:null, pen:false };
+const wb={ strokes:[], cur:null, pen:false, lines:6 };
+const WB_MIN=6, WB_MAX=18;
+function wbLines(n){ wb.lines=Math.max(WB_MIN, Math.min(WB_MAX, n||WB_MIN)); $("wboard").style.setProperty("--wn", wb.lines); $("wmore").hidden=wb.lines>=WB_MAX; }
 function wbSize(){ const c=$("wcanvas"), r=$("wboard").getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2); if (!r.width) return false; const w=Math.round(r.width*d), h=Math.round(r.height*d); if (c.width!==w || c.height!==h){ c.width=w; c.height=h; } return true; }
 function wbDraw(){ if (!wbSize()) return; const c=$("wcanvas"), x=c.getContext("2d"), W=c.width, H=c.height; x.clearRect(0,0,W,H); x.lineCap="round"; x.lineJoin="round"; x.strokeStyle="#1F3550"; x.fillStyle="#1F3550"; const lw=Math.max(3,W*0.0045);
-  for (const st of wb.strokes){ if (st.length<=2){ x.beginPath(); x.arc(st[0]/1000*W, st[1]/1000*H, lw*0.6, 0, Math.PI*2); x.fill(); continue; }
-    x.lineWidth=lw; x.beginPath(); x.moveTo(st[0]/1000*W, st[1]/1000*H); for (let k=2;k<st.length;k+=2) x.lineTo(st[k]/1000*W, st[k+1]/1000*H); x.stroke(); } }
-function wbSave(){ if (rp) rstore.set("wr."+rp.id, {v:2, s:wb.strokes}); }
-function wbLoad(){ const d=rp?rstore.get("wr."+rp.id,null):null; wb.strokes=(d && d.v===2 && Array.isArray(d.s)) ? d.s : []; wb.cur=null; requestAnimationFrame(wbDraw); }
-function wbInk(){ let len=0; for (const st of wb.strokes) for (let k=2;k<st.length;k+=2) len+=Math.hypot(st[k]-st[k-2], (st[k+1]-st[k-1])*0.4); return {n:wb.strokes.length, len}; }   // len in board widths x1000
-{ const c=$("wcanvas"); const P=e=>{ const r=c.getBoundingClientRect(); return [Math.round((e.clientX-r.left)/r.width*1000), Math.round((e.clientY-r.top)/r.height*1000)]; };
+  for (const st of wb.strokes){ if (st.length<=2){ x.beginPath(); x.arc(st[0]/1000*W, st[1]/1000*W, lw*0.6, 0, Math.PI*2); x.fill(); continue; }
+    x.lineWidth=lw; x.beginPath(); x.moveTo(st[0]/1000*W, st[1]/1000*W); for (let k=2;k<st.length;k+=2) x.lineTo(st[k]/1000*W, st[k+1]/1000*W); x.stroke(); } }
+function wbSave(){ if (rp) rstore.set("wr."+rp.id, {v:3, s:wb.strokes, n:wb.lines}); }
+function wbLoad(){ const d=rp?rstore.get("wr."+rp.id,null):null; wb.cur=null;
+  if (d && d.v===3 && Array.isArray(d.s)){ wb.strokes=d.s; wbLines(d.n); }
+  else if (d && d.v===2 && Array.isArray(d.s)){ const w=$("wboard").getBoundingClientRect().width||700, k=Math.min(420, Math.max(300, innerHeight*0.46))/w;   /* an answer from the old short board: its height was a fraction of the screen */
+    wb.strokes=d.s.map(st=>st.map((v,i)=>i%2?Math.round(v*k):v)); wbLines(WB_MIN); }
+  else { wb.strokes=[]; wbLines(WB_MIN); }
+  /* make sure everything already written is inside the board */
+  { const r=$("wboard").getBoundingClientRect(), lh=r.height/wb.lines, maxY=wbMaxY()/1000*(r.width||1); if (lh>0 && maxY>r.height) wbLines(Math.ceil(maxY/lh)+1); }
+  requestAnimationFrame(wbDraw); }
+function wbMaxY(){ let m=0; for (const st of wb.strokes) for (let k=1;k<st.length;k+=2) if (st[k]>m) m=st[k]; return m; }
+function wbInk(){ let len=0; for (const st of wb.strokes) for (let k=2;k<st.length;k+=2) len+=Math.hypot(st[k]-st[k-2], st[k+1]-st[k-1]); return {n:wb.strokes.length, len}; }   // len in board widths x1000
+{ const c=$("wcanvas"); const P=e=>{ const r=c.getBoundingClientRect(); return [Math.round((e.clientX-r.left)/r.width*1000), Math.round((e.clientY-r.top)/r.width*1000)]; };
   c.addEventListener("pointerdown",e=>{ if (e.pointerType==="pen") wb.pen=true; if (e.pointerType==="touch" && wb.pen) return;   // palm rejection once a pencil is in use
     e.preventDefault(); try{ c.setPointerCapture(e.pointerId); }catch(err){} wb.cur=P(e); wb.strokes.push(wb.cur); wbDraw(); });
   c.addEventListener("pointermove",e=>{ if (!wb.cur) return; e.preventDefault(); const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
@@ -2318,8 +2335,38 @@ function wbInk(){ let len=0; for (const st of wb.strokes) for (let k=2;k<st.leng
   window.addEventListener("resize",()=>{ if (!$("writeQ").hidden) wbDraw(); }); }
 $("wundo").onclick=()=>{ wb.strokes.pop(); wbDraw(); wbSave(); };
 $("wclear").onclick=()=>{ wb.strokes=[]; wbDraw(); wbSave(); $("wfeedback").hidden=true; };
-function wbImage(){ const c=document.createElement("canvas"), src=$("wcanvas"); const W=800, H=Math.round(W*src.height/src.width); c.width=W; c.height=H; const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,W,H);
-  x.lineCap="round"; x.lineJoin="round"; x.strokeStyle="#000"; x.lineWidth=5; for (const st of wb.strokes){ x.beginPath(); x.moveTo(st[0]/1000*W, st[1]/1000*H); if (st.length<=2) x.lineTo(st[0]/1000*W+1, st[1]/1000*H); for (let k=2;k<st.length;k+=2) x.lineTo(st[k]/1000*W, st[k+1]/1000*H); x.stroke(); }
+$("wmore").onclick=()=>{ wbLines(wb.lines+3); wbSave(); requestAnimationFrame(wbDraw); };
+// ---- the writing question is read out loud first, like the other questions; then the board unlocks
+let wreadStop=null;
+function wreadOpen(){ return !SR || parentOn || !!rstore.get("wread."+rp.id,false) || wb.strokes.length>0 || !!rstore.get("qa."+rp.id,{}).wrote; }
+function wreadSetup(){
+  if (wreadStop){ try{ wreadStop(); }catch(e){} }
+  const toks=qTokens(rp.write.q), chk=toks.filter(o=>o.kanji||o.kana), box=$("wprompt"), mic=$("wmic"), msg=$("wmsg");
+  box.innerHTML=toks.map(o=>`<span class="qw" data-i="${o.i}">${o.ruby?`<span class="qk" data-r="${esc(o.r)}">${esc(o.s)}</span>`:esc(o.s)}</span>`).join("");
+  const spans=[...box.querySelectorAll(".qw")]; let tries=0; msg.textContent="";
+  const paint=(st)=>{ toks.forEach(o=>spans[o.i].classList.toggle("ok", st==="all" || (!!st && st[o.i]==="ok"))); };
+  const lock=()=>{ const open=wreadOpen() || !chk.length; $("wboard").classList.toggle("locked",!open); $("wread").hidden=open; if (open && rstore.get("wread."+rp.id,false)) paint("all"); };
+  const pass=()=>{ rstore.set("wread."+rp.id,true); paint("all"); msg.textContent=""; lock(); rb("Nice reading! Now write your answer."); };
+  mic.onclick=()=>{
+    if (wreadStop){ wreadStop(); return; }
+    try{ stopShadow(); stopWordListen(); stopQListen(); try{ speechSynthesis.cancel(); }catch(e){} audioMode("auto");
+      const r=new SR(); r.lang="ja-JP"; r.continuous=true; r.interimResults=true; let heard="", best=0, done=false, timer=null;
+      const finish=(ok)=>{ if (done) return; done=true; clearTimeout(timer); wreadStop=null; try{ r.onend=null; r.onresult=null; r.onerror=null; r.stop(); }catch(e){} mic.textContent="🎤 Read the question"; mic.classList.remove("on");
+        if (ok){ pass(); return; } if (heard.trim()) tries++;
+        if ((tries>=2 && best>=0.7) || tries>=3){ pass(); return; }
+        msg.textContent = heard.trim() ? " Almost! Read it again. The words that are not green were not heard." : " I didn't hear you. Tap 🎤 and read the question out loud."; };
+      wreadStop=()=>finish(false);
+      r.onresult=(e)=>{ let t=""; for (let i=0;i<e.results.length;i++) t+=e.results[i][0].transcript; heard=t; const j=judge(t, toks); paint(j.st);
+        const okN=chk.filter(o=>j.st[o.i]==="ok").length; best=Math.max(best, okN/chk.length); msg.textContent=" 🎤 "+t.slice(-24); if (okN===chk.length) finish(true); };
+      r.onerror=(e)=>{ if (e.error==="not-allowed"||e.error==="service-not-allowed"){ done=true; clearTimeout(timer); wreadStop=null; rstore.set("wread."+rp.id,true); lock(); } };
+      r.onend=()=>finish(false); timer=setTimeout(()=>finish(false), 20000);
+      r.start(); mic.textContent="⏹ Listening… read it out loud"; mic.classList.add("on"); msg.textContent="";
+    }catch(e){ wreadStop=null; rstore.set("wread."+rp.id,true); lock(); }
+  };
+  lock();
+}
+function wbImage(){ const c=document.createElement("canvas"), src=$("wcanvas"); const W=800, full=Math.round(W*src.height/src.width), H=Math.max(200, Math.min(full, Math.round(wbMaxY()/1000*W)+50)); c.width=W; c.height=H; const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,W,H);
+  x.lineCap="round"; x.lineJoin="round"; x.strokeStyle="#000"; x.lineWidth=5; for (const st of wb.strokes){ x.beginPath(); x.moveTo(st[0]/1000*W, st[1]/1000*W); if (st.length<=2) x.lineTo(st[0]/1000*W+1, st[1]/1000*W); for (let k=2;k<st.length;k+=2) x.lineTo(st[k]/1000*W, st[k+1]/1000*W); x.stroke(); }
   return new Promise(res=>c.toBlob(res,"image/png")); }
 // Macha reads the handwriting. Returns null when no reader is connected on this page.
 const AI_READ_URL="https://animal-sensei-macha.junyo1019.workers.dev/";   // Animal Sensei's own reading service (Cloudflare Workers AI, free daily allowance)
