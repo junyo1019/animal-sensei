@@ -330,6 +330,13 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .qs .qt{font-family:var(--model);font-size:26px;line-height:1.6;margin-bottom:10px}
 .qs .opts{display:flex;gap:8px;flex-wrap:wrap}
 .qs .opts button{padding:14px 20px;border-radius:16px;background:var(--bg);font-family:var(--model);font-size:24px;line-height:1.4}
+.qs .q.locked .opts button{opacity:.4}
+.qs .qw.ok{color:#1E8E4E}
+.qs .qread{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 10px}
+.qs .qread .qmsg{font-size:15px;font-weight:700;color:var(--muted,#6B7F74)}
+.qs .qmic.on{background:#E5484D;color:#fff}
+@keyframes qnudge{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.qs .qmic.nudge{animation:qnudge .35s 2}
 .qs .opts button.right{background:var(--ok);color:#fff}.qs .opts button.wrong{background:#FDE2D3}
 .qs .why{margin-top:8px;font-size:18px;color:var(--muted);font-weight:600}
 .write p{font-family:var(--model);font-size:18px;margin:0 0 8px}
@@ -1933,6 +1940,7 @@ function stopShadow(){ if (shadowOn){ try{ if (/^🐼/.test($("micStatus").textC
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 $("parentMode").onclick=()=>{ parentOn=!parentOn; $("parentMode").setAttribute("aria-pressed",parentOn); rb(parentOn?"Parent Check is on. Tap the words your child got wrong: they turn red.":"Tap a word and I'll help you read it."); };
 $("startRead").onclick=()=>{
+  try{ stopQListen(); }catch(e){}
   if (machaLocked()){ rb("Listen to me read the whole story first! 🐼 Then it's your turn."); if (!shadowOn) $("shadow").click(); setStartLabel(); return; }
   setStartLabel();
   stopWordListen(); stopShadow(); runFinal=(phase==="final");
@@ -2128,7 +2136,7 @@ function kanaHit(c, win){
   if (c.length>=3) for (let k=1;k<=Math.min(2,c.length-2);k++){ const tail=c.slice(k); let j=w.indexOf(tail); while (j>=0){ if (j>=1 && /[一-鿿々]/.test(w[j-1])) return {at:j-1, len:tail.length+1}; j=w.indexOf(tail, j+1); } }
   return {at:-1, len:0};
 }
-function judge(heard){
+function judge(heard, T){ T=T||rTok;
   const h=canon(normHeard(heard)).replace(/[\s、。「」！？!?,.]/g,""); let hpos=0, last=-1, debt=0; const hit={}, pos={};
   const bare=x=>canon(x.s).replace(/[\s、。「」！？]/g,"");
   const quick=(n,str)=>{ const sf=bare(n); if (n.kana) return kanaHit(sf,str).at>=0; if (str.includes(sf) || kataToHira(str).includes(n.r)) return true; for (const a of altForms(n)) if (str.includes(canon(a))) return true; return false; };
@@ -2136,10 +2144,10 @@ function judge(heard){
      It only counts when the next word follows it too, or when the mic was reopening in between (‖). Otherwise one stray word could throw the place far down the story. */
   const stray=(o,end)=>{ if (debt<=24 || h.slice(hpos,end).includes("‖")) return false;
     let need=debt>60?2:1, e=end;   /* the longer the jump, the more following words must agree */
-    for (let k=o.i+1;k<rTok.length && need>0;k++){ const x=rTok[k]; if (!((x.kanji||x.kana) && bare(x))) continue;
+    for (let k=o.i+1;k<T.length && need>0;k++){ const x=T[k]; if (!((x.kanji||x.kana) && bare(x))) continue;
       const seg=h.slice(e, e+Math.max(bare(x).length, x.kanji?x.r.length:0)+10); if (!quick(x, seg)) return true; need--; e+=Math.min(seg.length, bare(x).length); }
     return need>0; };   /* ran out of story before enough words agreed */
-  for (const o of rTok){
+  for (const o of T){
     const surf=canon(o.s).replace(/[\s、。「」！？]/g,""); if (!surf) continue;
     if (!o.kanji && !o.kana){ debt+=surf.length; continue; }   /* single kana and symbols are not checked and never move the place */
     if (o.kana){ const kw=h.slice(hpos, hpos+surf.length+(surf.length<=2?3:8)+debt), kh=kanaHit(surf, kw);
@@ -2158,14 +2166,14 @@ function judge(heard){
      - the mic was reopening there (‖): the child may have read it while nothing was listening, so up to four words are let through;
      - something was heard there, just written another way: hiragana words are let through. A hiragana word is red only when nothing was heard in its place. */
   { let prevEnd=0, grp=[], plain=0;   /* plain: small unchecked letters (は, を …) that belong between the two words anyway */
-    for (const o of rTok){ if (o.i>last) break; if (!(o.kanji||o.kana)){ plain+=canon(o.s).replace(/[\s、。「」！？]/g,"").length; continue; }
+    for (const o of T){ if (o.i>last) break; if (!(o.kanji||o.kana)){ plain+=canon(o.s).replace(/[\s、。「」！？]/g,"").length; continue; }
       if (!hit[o.i]){ grp.push(o); continue; }
       if (grp.length){ const seg=h.slice(prevEnd, pos[o.i][0]), txt=seg.replace(/‖/g,"");
         if (seg.includes("‖") && grp.length<=4) grp.forEach(x=>{ hit[x.i]=1; });
         else if (txt.length-plain>=grp.length) grp.forEach(x=>{ if (x.kana) hit[x.i]=1; });
         grp=[]; }
       prevEnd=pos[o.i][1]; plain=0; } }
-  return {last, st:rTok.map(o=> o.i>last ? "" : ((o.kanji||o.kana) ? (hit[o.i]?"ok":"miss") : "ok"))};
+  return {last, st:T.map(o=> o.i>last ? "" : ((o.kanji||o.kana) ? (hit[o.i]?"ok":"miss") : "ok"))};
 }
 // scroll only when the word is hidden (behind the sticky clock, or below the screen)
 // Gentle following: the page moves only when the line being read is about to leave the screen, only a little, and never while the child is scrolling.
@@ -2207,15 +2215,56 @@ function align(heard){
 }
 
 // ---------- questions (day 2) and writing (day 3)
+// ---- questions: the child reads each question out loud; when it has turned green the answers can be chosen
+function qTokens(text){   /* the question as words, with the same shape as the story's words, so the same reading check can be used */
+  const src=RUBY[text]||text, out=[]; let m; const re=/\{([^|{}]+)\|([^|{}]+)\}|([ぁ-ゖ][ぁ-ゖー]+)|([ァ-ヶ][ァ-ヶー]*)|([一-鿿々]+)|([\s\S])/g;
+  while ((m=re.exec(src))){ const o={i:out.length, st:""};
+    if (m[1]!=null) Object.assign(o,{s:m[1], r:m[2], kanji:true, ruby:true});
+    else if (m[3]!=null) Object.assign(o,{s:m[3], r:m[3], kana:true});
+    else if (m[4]!=null) Object.assign(o,{s:m[4], r:kataToHira(m[4]), kanji:true, kata:true});
+    else if (m[5]!=null) Object.assign(o,{s:m[5], r:m[5], kanji:true});
+    else Object.assign(o,{s:m[6], r:m[6]});
+    out.push(o); }
+  return out; }
+let qrec=null, qrecStop=null;
+function stopQListen(){ if (qrecStop){ const f=qrecStop; qrecStop=null; try{ f(); }catch(e){} } }
 function renderQuestions(){
+  stopQListen();
   const box=$("qlist"); box.innerHTML="";
+  const answered=rstore.get("qa."+rp.id,{}), readOK=rstore.get("qread."+rp.id,{});
   rp.qs.forEach((q,qi)=>{
+    const toks=qTokens(q.q), chk=toks.filter(o=>o.kanji||o.kana);
     const d=document.createElement("div"); d.className="q";
-    d.innerHTML=`<div class="qt">${qi+1}. ${rubyHTML(q.q)}</div><div class="opts"></div><div class="why" hidden></div>`;
-    const ob=d.querySelector(".opts"), why=d.querySelector(".why");
+    d.innerHTML=`<div class="qt">${qi+1}. ${toks.map(o=>`<span class="qw" data-i="${o.i}">${o.ruby?`<span class="qk" data-r="${esc(o.r)}">${esc(o.s)}</span>`:esc(o.s)}</span>`).join("")}</div><div class="qread"><button type="button" class="chip go qmic">🎤 Read the question</button><span class="qmsg"></span></div><div class="opts"></div><div class="why" hidden></div>`;
+    const ob=d.querySelector(".opts"), why=d.querySelector(".why"), mic=d.querySelector(".qmic"), msg=d.querySelector(".qmsg"), spans=[...d.querySelectorAll(".qw")];
+    let tries=0;
+    const isOpen=()=> !SR || !chk.length || (qi in rstore.get("qa."+rp.id,{})) || !!rstore.get("qread."+rp.id,{})[qi];
+    const paint=(st)=>{ toks.forEach(o=>{ spans[o.i].classList.toggle("ok", st==="all" || (!!st && st[o.i]==="ok")); }); };
+    const setLock=()=>{ const open=isOpen(); d.classList.toggle("locked",!open); d.querySelector(".qread").hidden=open || !SR; if (open && (readOK[qi] || rstore.get("qread."+rp.id,{})[qi])) paint("all"); };
+    const pass=()=>{ const r=rstore.get("qread."+rp.id,{}); r[qi]=true; rstore.set("qread."+rp.id,r); paint("all"); setLock(); msg.textContent=""; rb("Nice reading! Now choose the answer."); };
+    mic.onclick=()=>{
+      if (qrecStop){ stopQListen(); return; }
+      try{ stopShadow(); stopWordListen(); try{ speechSynthesis.cancel(); }catch(e){} audioMode("auto");
+        const r=new SR(); qrec=r; r.lang="ja-JP"; r.continuous=true; r.interimResults=true; let heard="", best=0, done=false, timer=null;
+        const finish=(ok)=>{ if (done) return; done=true; clearTimeout(timer); qrecStop=null; qrec=null; try{ r.onend=null; r.onresult=null; r.onerror=null; r.stop(); }catch(e){} mic.textContent="🎤 Read the question"; mic.classList.remove("on");
+          if (ok){ pass(); return; }
+          if (heard.trim()) tries++;
+          if ((tries>=2 && best>=0.7) || tries>=3){ pass(); return; }   /* the mic sometimes writes a word its own way: never leave the child stuck */
+          msg.textContent = heard.trim() ? " Almost! Read it again. The words that are not green were not heard." : " I didn't hear you. Tap 🎤 and read the question out loud."; };
+        qrecStop=()=>finish(false);
+        r.onresult=(e)=>{ let t=""; for (let i=0;i<e.results.length;i++) t+=e.results[i][0].transcript; heard=t; const j=judge(t, toks); paint(j.st);
+          const okN=chk.filter(o=>j.st[o.i]==="ok").length; best=Math.max(best, okN/chk.length); msg.textContent=" 🎤 "+t.slice(-24); if (okN===chk.length) finish(true); };
+        r.onerror=(e)=>{ if (e.error==="not-allowed"||e.error==="service-not-allowed"){ done=true; clearTimeout(timer); qrecStop=null; qrec=null; const rr=rstore.get("qread."+rp.id,{}); rr[qi]=true; rstore.set("qread."+rp.id,rr); setLock(); msg.textContent=""; } };   /* no microphone allowed here: do not lock the answers */
+        r.onend=()=>finish(false);
+        timer=setTimeout(()=>finish(false), 15000);
+        r.start(); mic.textContent="⏹ Listening… read it out loud"; mic.classList.add("on"); msg.textContent="";
+      }catch(e){ qrecStop=null; qrec=null; const rr=rstore.get("qread."+rp.id,{}); rr[qi]=true; rstore.set("qread."+rp.id,rr); setLock(); }
+    };
     q.opts.forEach((o,oi)=>{ const b=document.createElement("button"); b.type="button"; b.innerHTML=["ア","イ","ウ"][oi]+" "+rubyHTML(o);
-      b.onclick=()=>{ ob.querySelectorAll("button").forEach(x=>x.classList.remove("right","wrong")); if (oi===q.a){ b.classList.add("right"); why.hidden=false; why.textContent="Right! ⭕"; cheer("Right!"); } else { b.classList.add("wrong"); why.hidden=false; why.textContent="Not that one. "+q.why; cheer("Not that one. "+q.why); } const a=rstore.get("qa."+rp.id,{}); a[qi]=(oi===q.a); rstore.set("qa."+rp.id,a); renderReport(); if (allAnswered() && $("writeQ").hidden){ openWrite(); setTimeout(()=>{ rb("Great! Now write about it ✏️"); try{ $("writeQ").scrollIntoView({block:"start",behavior:"smooth"}); }catch(e){} }, 1200); } };
+      b.onclick=()=>{ if (!isOpen() && !parentOn){ rb("Read the question out loud first. Tap 🎤 Read the question."); mic.classList.remove("nudge"); void mic.offsetWidth; mic.classList.add("nudge"); return; }
+        ob.querySelectorAll("button").forEach(x=>x.classList.remove("right","wrong")); if (oi===q.a){ b.classList.add("right"); why.hidden=false; why.textContent="Right! ⭕"; cheer("Right!"); } else { b.classList.add("wrong"); why.hidden=false; why.textContent="Not that one. "+q.why; cheer("Not that one. "+q.why); } const a=rstore.get("qa."+rp.id,{}); a[qi]=(oi===q.a); rstore.set("qa."+rp.id,a); setLock(); renderReport(); if (allAnswered() && $("writeQ").hidden){ openWrite(); setTimeout(()=>{ rb("Great! Now write about it ✏️"); try{ $("writeQ").scrollIntoView({block:"start",behavior:"smooth"}); }catch(e){} }, 1200); } };
       ob.appendChild(b); });
+    setLock();
     box.appendChild(d);
   });
 }
