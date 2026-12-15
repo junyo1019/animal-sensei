@@ -330,6 +330,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .qs .qt{font-family:var(--model);font-size:26px;line-height:1.6;margin-bottom:10px}
 .qs .opts{display:flex;gap:8px;flex-wrap:wrap}
 .qs .opts button{padding:14px 20px;border-radius:16px;background:var(--bg);font-family:var(--model);font-size:24px;line-height:1.4}
+.clock.paused .big{opacity:.45}
 .qs .q.locked .opts button{opacity:.4}
 .qs .qw.ok{color:#1E8E4E}
 .qs .qread{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 10px}
@@ -439,7 +440,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div class="clock" id="clock" aria-live="off">
   <div><div class="lbl" id="clockLbl">TODAY · 25 MIN</div><div class="big" id="clockBig">25:00</div></div>
   <div class="steps" id="clockSteps" hidden></div>
-  <div class="ctl"><button type="button" class="go" id="clockStart">▶ Start 25 min</button><select id="lenSel" hidden aria-label="Lesson length" style="font:inherit;font-weight:800;border-radius:999px;padding:8px 12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)"><option value="20">20 min</option><option value="25">25 min</option></select><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
+  <div class="ctl"><button type="button" class="go" id="clockStart">▶ Start 25 min</button><select id="lenSel" hidden aria-label="Lesson length" style="font:inherit;font-weight:800;border-radius:999px;padding:8px 12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)"><option value="20">20 min</option><option value="25">25 min</option></select><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockPause" hidden>⏸ Pause</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
   <div class="bar"><i id="clockBar"></i></div>
 </div>
 <nav class="tabs" role="tablist">
@@ -1316,14 +1317,18 @@ function renderSteps(){
   PLAN.forEach((p,i)=>{ const d=document.createElement("div"); d.className="st"+(clk&&i===clk.step?" now":"")+(clk&&i<clk.step?" done":""); d.id="st"+i;
     d.innerHTML=`<span>${p.name}</span><b>${clk&&i===clk.step?fmt(stepLeft()):p.min+":00"}</b>`; d.onclick=()=>{ if (clk) gotoStep(i); }; box.appendChild(d); });
 }
-function stepLeft(){ if (!clk) return 0; return PLAN[clk.step].min*60 - (Date.now()-clk.stepStart)/1000; }
-function totalLeft(){ if (!clk) return TOTAL_MIN*60; return TOTAL_MIN*60 - (Date.now()-clk.start)/1000; }
+function clkNow(){ return (clk && clk.paused) ? clk.paused : Date.now(); }   /* while paused, time stands still at the moment Pause was pressed */
+function stepLeft(){ if (!clk) return 0; return PLAN[clk.step].min*60 - (clkNow()-clk.stepStart)/1000; }
+function totalLeft(){ if (!clk) return TOTAL_MIN*60; return TOTAL_MIN*60 - (clkNow()-clk.start)/1000; }
+function clkButtons(){ const on=!!clk; $("clockStart").hidden=on; $("clockNext").hidden=!on; $("clockReset").hidden=!on; $("clockPause").hidden=!on || totalLeft()<=0;
+  $("clockPause").textContent=(clk && clk.paused) ? "▶ Resume" : "⏸ Pause"; $("clockPause").classList.toggle("go", !!(clk && clk.paused)); }
 function ding(kind){ if (!clkSound) return; try{ const ac=new (window.AudioContext||window.webkitAudioContext)(); const notes=kind==="end"?[660,880,1100]:[880,660]; notes.forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0.0001,ac.currentTime+i*0.18); g.gain.exponentialRampToValueAtTime(0.3,ac.currentTime+i*0.18+0.02); g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+i*0.18+0.17); o.start(ac.currentTime+i*0.18); o.stop(ac.currentTime+i*0.18+0.2); }); }catch(e){} }
 function tick(){
   const c=$("clock"); if (!clk){ $("clockBig").textContent=fmt(TOTAL_MIN*60); $("clockLbl").textContent=`TODAY · ${TOTAL_MIN} MIN`; c.className="clock"; $("clockBar").style.width="0"; renderSteps(); return; }
   const tl=totalLeft(), sl=stepLeft(), p=PLAN[clk.step];
-  $("clockBig").textContent=fmt(tl); $("clockLbl").textContent=tl>0?"FOCUS TIME · LEFT":"TIME'S UP";
-  c.className="clock on"+(tl<=300&&tl>180?" low":"")+(tl<=180?" over":"");
+  $("clockBig").textContent=fmt(tl); $("clockLbl").textContent=clk.paused?"PAUSED · tap ▶ Resume":tl>0?"FOCUS TIME · LEFT":"TIME'S UP";
+  c.className="clock on"+(tl<=300&&tl>180?" low":"")+(tl<=180?" over":"")+(clk.paused?" paused":"");
+  if (clk.paused){ $("clockBar").style.width=Math.min(100, 100*(1-tl/(TOTAL_MIN*60)))+"%"; return; }   /* no ticking sounds and no "time's up" while paused */
   $("clockBar").style.width=Math.min(100, 100*(1-tl/(TOTAL_MIN*60)))+"%";
   const b=document.querySelector("#st"+clk.step+" b"); if (b) b.textContent=fmt(Math.max(0,sl));
   // pip, pip, pip: a soft tick every second for the last 3 minutes, louder in the last 10 seconds
@@ -1331,11 +1336,16 @@ function tick(){
   if (tl<=0 && !clkChimed.end){ clkChimed.end=true; ding("end"); rb(`Time's up! You focused for ${TOTAL_MIN} minutes. ⭐`); cheer("Time is up! You focused the whole time. Great work! See you tomorrow!"); }
 }
 function gotoStep(i){ if (!clk) return; clk.step=Math.min(PLAN.length-1,i); clk.stepStart=Date.now(); store.set("pq.clock",clk); clkChimed[clk.step]=false; $("clockNext").classList.remove("go"); renderSteps(); const p=PLAN[clk.step]; showTab(p.tab); rb(`${p.name}: ${p.min} minutes. Go!`); if (p.id==="kata") startKatakana(); tick(); }
-$("clockStart").onclick=()=>{ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); }catch(e){} clk={start:Date.now(),step:0,stepStart:Date.now()}; clkChimed={}; store.set("pq.clock",clk); $("clockStart").hidden=true; $("clockNext").hidden=false; $("clockReset").hidden=false; renderSteps(); showTab("read"); rb(`Let's go! ${TOTAL_MIN} minutes of focus. Start with reading.`); cheer(`Let's go! ${LEN_WORD[TOTAL_MIN]} minutes starts now.`); try{ $("lenSel").hidden=true; }catch(e){} autoRead(); tick(); };
+$("clockStart").onclick=()=>{ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); }catch(e){} clk={start:Date.now(),step:0,stepStart:Date.now()}; clkChimed={}; store.set("pq.clock",clk); clkButtons(); renderSteps(); showTab("read"); rb(`Let's go! ${TOTAL_MIN} minutes of focus. Start with reading.`); cheer(`Let's go! ${LEN_WORD[TOTAL_MIN]} minutes starts now.`); try{ $("lenSel").hidden=true; }catch(e){} autoRead(); tick(); };
 $("clockNext").onclick=()=>{ if (!clk) return; if (clk.step>=PLAN.length-1){ $("clockReset").click(); return; } gotoStep(clk.step+1); };
 $("lenSel").onchange=()=>{ const v=+$("lenSel").value; if (PLANS[v]){ store.set("pq.len",v); applyLen(); tick(); } };
-$("clockReset").onclick=()=>{ clk=null; store.set("pq.clock",null); applyLen(); clkChimed={}; $("clockStart").hidden=false; $("clockNext").hidden=true; $("clockReset").hidden=true; $("clockNext").classList.remove("go"); tick(); };
-(function(){ if (clk && Date.now()-clk.start > 90*60*1000){ clk=null; store.set("pq.clock",null); } if (clk){ $("clockStart").hidden=true; $("clockNext").hidden=false; $("clockReset").hidden=false; } applyLen(); renderSteps(); tick(); clkTimer=setInterval(tick,1000); })();
+$("clockPause").onclick=()=>{ if (!clk) return;
+  if (clk.paused){ const d=Date.now()-clk.paused; clk.start+=d; clk.stepStart+=d; delete clk.paused; rb("Welcome back! The timer is running again."); }
+  else { clk.paused=Date.now(); try{ stopShadow(); }catch(e){} rb("Paused. Tap ▶ Resume when you are ready to go on."); }
+  store.set("pq.clock",clk); clkButtons(); tick(); };
+$("clockReset").onclick=()=>{ clk=null; store.set("pq.clock",null); applyLen(); clkChimed={}; clkButtons(); $("clockNext").classList.remove("go"); tick(); };
+(function(){ if (clk && (clk.paused ? new Date(clk.paused).toDateString()!==new Date().toDateString() : Date.now()-clk.start > 90*60*1000)){ clk=null; store.set("pq.clock",null); }   /* a pause left over from another day starts fresh */
+  clkButtons(); applyLen(); renderSteps(); tick(); clkTimer=setInterval(tick,1000); })();
 
 function showTab(name){
   const w = name==="write";
