@@ -1974,8 +1974,10 @@ function stretchSamples(x, sr, r){   // returns x made r times longer without ch
 }
 // reading speed: how many times longer each sentence lasts than the recording (1 = as recorded). The pitch does not change.
 const SPEEDS=[[1.45,"🐢 Medium"],[1.8,"🐌 Slow"],[1,"🐇 Fast"]];
+// for Macha's recorded voice (猫使ビィ, made at speed 0.85): how many times longer each clip plays. Medium = the old Slow, which Jun found just right.
+const NAT_STRETCH={1.45:1.24, 1.8:1.55, 1:1.0};
 function voiceBuffer(ctx, clip){   // the clip stretched for the chosen speed (and for the kid voice), made once and kept
-  const f=clip.nat ? cv.speed/SPEEDS[0][0] : cv.speed*(cv.kid?KID_RATE:1), key=f.toFixed(3);   /* nat: Macha's own recorded voice (猫使ビィ) is already a child's voice and already at the chosen pace: no pitch change, Medium = as recorded */ if (Math.abs(f-1)<0.01) return clip.raw; if (clip.v[key]) return clip.v[key];
+  const f=clip.nat ? (NAT_STRETCH[cv.speed]||1.24) : cv.speed*(cv.kid?KID_RATE:1), key=f.toFixed(3);   /* nat: Macha's own recorded voice (猫使ビィ) is already a child's voice and already at the chosen pace: no pitch change, Medium = as recorded */ if (Math.abs(f-1)<0.01) return clip.raw; if (clip.v[key]) return clip.v[key];
   const sr=clip.raw.sampleRate, y=stretchSamples(clip.raw.getChannelData(0), sr, f); const out=ctx.createBuffer(1, y.length, sr); out.getChannelData(0).set(y); clip.v={[key]:out}; return out; }
 const VOICE_BOOST=2.2;   /* how much louder than "full level" Macha speaks (the limiter keeps it clean) */
 const cv={ kid:true /* Macha always reads in the kid voice */, speed:(()=>{ const v=store.get("pq.readSpeed",SPEEDS[0][0]); return SPEEDS.some(x=>x[0]===v)?v:SPEEDS[0][0]; })(), ctx:null, clips:new Map(), src:null, done:null, token:0, ok:!!(window.AudioContext||window.webkitAudioContext),
@@ -2190,7 +2192,7 @@ function finishRead(){
   try{ if (firstTrip){ rstore.set("trip",{n:0,last:today(),lap:1}); renderTripCard(); setTimeout(()=>tripOpen(null),2600); } else tripAdvance(); }catch(e){}
   $("result").innerHTML=msg; $("result").hidden=false;
   $("qs").hidden=false; $("qsLock").hidden=true; renderQuestions();   /* fast track: questions open right after ✅ Done, on any day */
-  if (!reds.length) setTimeout(()=>{ try{ if (Date.now()-userScrollAt>2500 && !reading && !rTok.some(o=>o.st==="miss")) { const cb=$("clock").getBoundingClientRect().bottom; window.scrollBy({top:$("qs").getBoundingClientRect().top-Math.max(0,Math.min(cb,innerHeight*0.35))-14, behavior:"smooth"}); } }catch(e){} }, 2600);   /* a clean reading: after the praise, glide down to the questions. With red words the page stays, so they can be fixed. */
+  if (!reds.length) setTimeout(()=>{ try{ if (Date.now()-userScrollAt>2500 && !reading && !rTok.some(o=>o.st==="miss")) { const cb=$("clock").getBoundingClientRect().bottom; glideBy($("qs").getBoundingClientRect().top-Math.max(0,Math.min(cb,innerHeight*0.35))-14); } }catch(e){} }, 2600);   /* a clean reading: after the praise, glide down to the questions. With red words the page stays, so they can be fixed. */
   if (Math.min(sessions.length,3)>=3 || allAnswered()) openWrite();
   renderReport();
 };
@@ -2302,17 +2304,22 @@ function judge(heard, T){ T=T||rTok;
 }
 // scroll only when the word is hidden (behind the sticky clock, or below the screen)
 // Gentle following: the page moves only when the line being read is about to leave the screen, only a little, and never while the child is scrolling.
-let userScrollAt=0, autoScrollAt=0;
+let userScrollAt=0, autoScrollAt=0, glideId=0;
+// the page glides by itself at half the browser's usual smooth-scroll speed (about twice as long), and stops at once if the child touches it
+function glideBy(delta, ms){ const my=++glideId, y0=window.scrollY, t0=performance.now(); ms=ms||Math.min(1800, Math.max(900, Math.abs(delta)*2.2));
+  const step=t=>{ if (my!==glideId) return; const k=Math.min(1,(t-t0)/ms), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; window.scrollTo(0, y0+delta*e); if (k<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); }
+["wheel","touchstart","keydown"].forEach(ev=>window.addEventListener(ev,()=>{ glideId++; },{passive:true}));
 ["wheel","touchmove","keydown"].forEach(ev=>window.addEventListener(ev,()=>{ userScrollAt=Date.now(); },{passive:true}));
 function keepVisible(el){
   try{
-    const now=Date.now(); if (now-userScrollAt<4000 || now-autoScrollAt<1200) return;   /* the child is moving the page, or it just moved */
+    const now=Date.now(); if (now-userScrollAt<4000 || now-autoScrollAt<2000) return;   /* the child is moving the page, or it just moved */
     const r=el.getBoundingClientRect(), vh=window.innerHeight, cr=$("clock").getBoundingClientRect();
     const top=Math.max(0, Math.min(cr.bottom, vh*0.35))+12;                              /* below the timer bar when it is stuck to the top */
     if (r.top>=top && r.bottom<=vh-110) return;                                          /* still comfortably on screen: do nothing */
     const delta=r.top-Math.max(top, vh*0.3);                                             /* bring the line to the upper third, so the next lines show below it */
     if (Math.abs(delta)<24 || Math.abs(delta)>vh*0.9) return;                            /* nothing to gain, or a jump too far to be right */
-    autoScrollAt=now; window.scrollBy({top:delta, behavior:"smooth"});
+    autoScrollAt=now; glideBy(delta);
   }catch(e){} }
 function paintProgress(heard){
   if (!heard.replace(/[\s、。「」！？!?,.]/g,"")) return;
