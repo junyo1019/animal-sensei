@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#EEF5EC"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:light}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#EEF5EC"><link rel="apple-touch-icon" href="macha-icon.png"><style>:root{color-scheme:light}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Animal Sensei</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&family=Klee+One:wght@600&display=swap">
@@ -67,8 +67,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .bubble::before{content:"";position:absolute;left:28px;top:-9px;border:9px solid transparent;border-top:0;border-bottom-color:var(--bubble)}
 .bubble .big{font-family:var(--display);font-size:30px;line-height:1.1;display:block;margin-bottom:4px;font-weight:700}
 .bubble .big.ok{color:var(--ok)} .bubble .big.mid{color:var(--sun)} .bubble .big.low{color:var(--warn)}
+.machaImg{object-fit:contain;display:block;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.18))}.brandFace{width:46px;height:46px;flex:none}
 .coach{display:flex;gap:10px;align-items:flex-start}
-.coach svg{flex:0 0 56px;width:56px;height:64px}
+.coach svg,.coach .machaImg{flex:0 0 56px;width:56px;height:56px}
 
 .pad{background:var(--paper);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .sq{position:relative;width:100%;aspect-ratio:1/1;max-width:100%;margin:0 auto;border-radius:16px;overflow:hidden;background:#FFFEF9;touch-action:none;border:2px solid var(--line)}
@@ -323,7 +324,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .passage .w{scroll-margin-top:150px}
 .rside{display:flex;flex-direction:column;gap:10px;position:sticky;top:8px}
 .rside .coach{align-items:flex-start}
-.rside .coach svg{flex:0 0 64px;width:64px;height:72px}
+.rside .coach svg,.rside .coach .machaImg{flex:0 0 64px;width:64px;height:64px}
 .rside .rtools .chip{flex:1 1 45%;justify-content:center}
 .progress{height:10px;border-radius:999px;background:var(--bg);overflow:hidden;margin-bottom:12px}
 .progress .bar{height:100%;width:0;background:linear-gradient(90deg,var(--sea),#A6CB6A);transition:width .3s}
@@ -400,7 +401,7 @@ textarea{width:100%;font:inherit;font-family:var(--model);font-size:18px;padding
 #gate{position:fixed;inset:0;z-index:90;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 28px;box-sizing:border-box}
 #gate .gcard{max-width:760px;margin:0 auto;background:var(--paper);border-radius:26px;padding:26px 26px 22px;box-shadow:0 10px 30px rgba(31,42,51,.10)}
 #gate .ghead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
-#gate .ghead svg{width:64px;height:72px;flex:none}
+#gate .ghead svg,#gate .ghead .machaImg{width:64px;height:64px;flex:none}
 #gate .ghead h1{font-family:var(--display);font-size:30px;margin:0;line-height:1.1}
 #gate .ghead small{font-family:var(--display);font-weight:600;color:var(--muted);letter-spacing:.08em;font-size:12px}
 #gate h2{font-size:25px;line-height:1.4;margin:14px 0 4px;font-weight:800}
@@ -450,7 +451,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <svg width="44" height="50" aria-hidden="true" viewBox="0 0 64 72"><circle cx="15" cy="14" r="8" fill="#7BA23F"/><circle cx="49" cy="14" r="8" fill="#7BA23F"/><ellipse cx="32" cy="58" rx="19" ry="13" fill="#fff" stroke="#5B7F2E" stroke-width="1.5"/><ellipse cx="17" cy="60" rx="6" ry="8" fill="#7BA23F" transform="rotate(20 17 60)"/><ellipse cx="47" cy="60" rx="6" ry="8" fill="#7BA23F" transform="rotate(-20 47 60)"/><circle cx="32" cy="30" r="24" fill="#fff" stroke="#5B7F2E" stroke-width="1.5"/><path d="M30 7c-1-4 1-6 4-7-1 3 0 5 2 6" fill="#A6CB6A" stroke="#5B7F2E" stroke-width="1"/><ellipse cx="20" cy="34" rx="7.5" ry="8.5" fill="#7BA23F" transform="rotate(38 20 34)"/><ellipse cx="44" cy="34" rx="7.5" ry="8.5" fill="#7BA23F" transform="rotate(-38 44 34)"/><ellipse cx="21.5" cy="36" rx="3.6" ry="3.2" fill="#fff"/><ellipse cx="42.5" cy="36" rx="3.6" ry="3.2" fill="#fff"/><path d="M17.6 35.2q3.9-3.4 7.8 0z" fill="#7BA23F"/><path d="M38.6 35.2q3.9-3.4 7.8 0z" fill="#7BA23F"/><circle cx="21.8" cy="37" r="1.7" fill="#2B3A2B"/><circle cx="42.2" cy="37" r="1.7" fill="#2B3A2B"/><circle cx="22.4" cy="36.4" r=".6" fill="#fff"/><circle cx="42.8" cy="36.4" r=".6" fill="#fff"/><ellipse cx="32" cy="43.5" rx="3.3" ry="2.2" fill="#5B7F2E"/><path d="M27.5 47q4.5 4 9 0" stroke="#5B7F2E" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="13.5" cy="43" r="3.2" fill="#FFB3A7" opacity=".85"/><circle cx="50.5" cy="43" r="3.2" fill="#FFB3A7" opacity=".85"/></svg>
+    <img class="machaImg brandFace" src="macha-face.png" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -515,7 +516,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <svg aria-hidden="true" viewBox="0 0 64 72"><circle cx="15" cy="14" r="8" fill="#7BA23F"/><circle cx="49" cy="14" r="8" fill="#7BA23F"/><ellipse cx="32" cy="58" rx="19" ry="13" fill="#fff" stroke="#5B7F2E" stroke-width="1.5"/><ellipse cx="17" cy="60" rx="6" ry="8" fill="#7BA23F" transform="rotate(20 17 60)"/><ellipse cx="47" cy="60" rx="6" ry="8" fill="#7BA23F" transform="rotate(-20 47 60)"/><circle cx="32" cy="30" r="24" fill="#fff" stroke="#5B7F2E" stroke-width="1.5"/><path d="M30 7c-1-4 1-6 4-7-1 3 0 5 2 6" fill="#A6CB6A" stroke="#5B7F2E" stroke-width="1"/><ellipse cx="20" cy="34" rx="7.5" ry="8.5" fill="#7BA23F" transform="rotate(38 20 34)"/><ellipse cx="44" cy="34" rx="7.5" ry="8.5" fill="#7BA23F" transform="rotate(-38 44 34)"/><ellipse cx="21.5" cy="36" rx="3.6" ry="3.2" fill="#fff"/><ellipse cx="42.5" cy="36" rx="3.6" ry="3.2" fill="#fff"/><path d="M17.6 35.2q3.9-3.4 7.8 0z" fill="#7BA23F"/><path d="M38.6 35.2q3.9-3.4 7.8 0z" fill="#7BA23F"/><circle cx="21.8" cy="37" r="1.7" fill="#2B3A2B"/><circle cx="42.2" cy="37" r="1.7" fill="#2B3A2B"/><circle cx="22.4" cy="36.4" r=".6" fill="#fff"/><circle cx="42.8" cy="36.4" r=".6" fill="#fff"/><ellipse cx="32" cy="43.5" rx="3.3" ry="2.2" fill="#5B7F2E"/><path d="M27.5 47q4.5 4 9 0" stroke="#5B7F2E" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="13.5" cy="43" r="3.2" fill="#FFB3A7" opacity=".85"/><circle cx="50.5" cy="43" r="3.2" fill="#FFB3A7" opacity=".85"/></svg>
+      <img class="machaImg" src="macha-face.png" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -576,7 +577,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><svg id="machaRead" aria-hidden="true"></svg><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -1464,7 +1465,7 @@ function showTab(name){
   else { if (!rp){ renderPassageList(); loadPassage(pickPassageId()); } setWMode("story"); requestAnimationFrame(size); }
 }
 $("tabWrite").onclick=()=>showTab("write"); $("tabRead").onclick=()=>{ showTab("read"); autoRead(); };
-try{ $("machaRead").outerHTML = document.querySelector("#writeTab .coach svg").outerHTML; }catch(e){}
+
 
 // ---------- passages
 function renderPassageList(){
@@ -2626,7 +2627,7 @@ if (gq.get("preview")==="1") lsSet("as.preview",1);
 if (gq.get("preview")==="0"){ try{ localStorage.removeItem("as.preview"); }catch(e){} }
 const gateActive = DEMO || (STANDALONE && (GATE.on || !!lsGet("as.preview",0)));
 const gate={ free:null };
-const MACHA_SVG=(()=>{ try{ return document.querySelector("#writeTab .coach svg").outerHTML; }catch(e){ return ""; } })();
+const MACHA_SVG=(()=>{ try{ return document.querySelector("#writeTab .coach .machaImg").outerHTML; }catch(e){ return ""; } })();
 function gAccess(){ return lsGet("pq.access",null); }
 // none | full (founding family) | trial | pass | trial-ended | pass-ended
 function gState(){ const a=gAccess(); if (!a) return "none"; if (a.k==="family") return "full"; return Date.now()<(a.until||0) ? a.k : a.k+"-ended"; }
