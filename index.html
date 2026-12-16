@@ -453,7 +453,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <img class="machaImg brandFace" src="macha-face.png?v=20261216g" alt="" aria-hidden="true">
+    <img class="machaImg brandFace" src="macha-face.png?v=20261216h" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -518,7 +518,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <img class="machaImg" src="macha-face.png?v=20261216g" alt="" aria-hidden="true">
+      <img class="machaImg" src="macha-face.png?v=20261216h" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -579,7 +579,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261216g" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261216h" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -1483,9 +1483,9 @@ const ART_URL="https://animal-sensei-voice.junyo1019.workers.dev/img2?";
 function artURL(id){ const a=ART[id]; if (!a) return "";
   return ART_URL+"s="+(ART_SEED[id]||1)+"&p="+encodeURIComponent(ART_STYLE+a+(/panda/.test(a)?ART_PANDA:"")+ART_END); }
 /* Jun's own hand-drawn Macha face, laid over each panda's head: [left, right, top, bottom] of the head in % of the picture */
-const ART_FACES={"umi":[[31.0,49.4,56.9,79.4],[52.9,75.4,14.7,44.4]],"eki":[[20.4,46.7,34.1,62.5],[51.9,80.4,20.9,61.6]],"g6":[[22.7,50.4,23.8,52.8]],"g2b":[[21.7,47.7,24.4,53.8]],"g2c":[[7.7,28.1,31.6,54.4]],"g2d":[[21.0,47.1,32.8,60.0]],"g2e":[[27.5,61.3,20.0,61.6]],"g2f":[[20.8,45.0,24.1,53.8],[60.2,79.6,42.2,64.7]],"g2g":[[24.4,52.9,23.1,53.8]],"g2h":[[41.9,72.7,2.8,36.3]],"g4b":[[32.3,60.4,39.4,70.0]],"g4d":[[53.3,79.2,37.2,63.1]],"g4g":[[24.4,47.9,38.8,70.0],[47.9,73.8,29.7,60.0]],"g4h":[[36.7,68.8,16.3,53.8]],"g2i":[[17.1,43.1,41.9,70.6]],"g2j":[[16.7,38.3,33.4,56.9]],"g2k":[[35.8,59.8,28.4,55.9]],"g2l":[[17.1,38.8,35.6,59.7]],"g2m":[[20.8,48.8,24.1,56.9]],"g2n":[[20.0,38.8,35.6,58.8],[58.1,75.8,3.1,28.8],[69.6,82.5,67.8,84.4]],"g2o":[[17.7,39.0,38.1,63.8],[54.2,63.3,63.8,77.8],[66.7,77.1,62.5,76.9],[79.6,91.0,66.3,81.9]],"g4i":[[16.5,36.7,38.1,63.8],[42.5,60.8,41.9,65.3],[64.4,84.6,38.8,65.3]],"g4j":[[21.7,46.7,9.7,40.9],[55.0,67.5,26.9,45.6],[74.4,90.0,39.4,58.1]],"g4k":[[10.8,30.4,35.6,59.7],[31.7,48.3,36.9,59.7],[51.3,62.3,65.3,78.4],[69.2,85.2,16.9,39.4]],"g4l":[[33.3,59.8,40.9,67.5]],"g4m":[[19.6,49.8,10.6,45.6]],"g4n":[[9.8,26.5,46.3,67.5],[26.5,42.1,38.4,58.8],[49.4,68.1,18.1,46.3]],"g4o":[[19.6,56.0,8.8,52.5]]};
+const ART_FACES={"umi":[[31.0,49.4,56.9,79.4],[52.9,75.4,14.7,44.4]],"eki":[[20.4,46.7,34.1,62.5],[51.9,80.4,20.9,61.6]],"g6":[[22.7,50.4,23.8,52.8]],"g2b":[[21.7,47.7,24.4,53.8]],"g2c":[[7.7,28.1,31.6,54.4]],"g2d":[[21.0,47.1,32.8,60.0]],"g2e":[[27.5,61.3,20.0,61.6]],"g2f":[[20.8,45.0,24.1,53.8],[60.2,79.6,42.2,64.7]],"g2g":[[24.4,52.9,23.1,53.8]],"g2h":[[41.9,72.7,2.8,36.3]],"g4b":[[32.3,60.4,39.4,70.0]],"g4d":[[53.3,79.2,37.2,63.1]],"g4g":[[24.4,47.9,38.8,70.0],[47.9,73.8,29.7,60.0]],"g4h":[[36.7,68.8,16.3,53.8]],"g2i":[[17.1,43.1,41.9,70.6],[58.0,67.5,0.5,13.0]],"g2j":[[16.7,38.3,33.4,56.9]],"g2k":[[35.8,59.8,28.4,55.9]],"g2l":[[17.1,38.8,35.6,59.7]],"g2m":[[20.8,48.8,24.1,56.9]],"g2n":[[20.0,38.8,35.6,58.8],[58.1,75.8,3.1,28.8],[69.6,82.5,67.8,84.4]],"g2o":[[17.7,39.0,38.1,63.8],[54.2,63.3,63.8,77.8],[66.7,77.1,62.5,76.9],[79.6,91.0,66.3,81.9]],"g4i":[[16.5,36.7,38.1,63.8],[42.5,60.8,41.9,65.3],[64.4,84.6,38.8,65.3]],"g4j":[[21.7,46.7,9.7,40.9],[55.0,67.5,26.9,45.6],[74.4,90.0,39.4,58.1]],"g4k":[[10.8,30.4,35.6,59.7],[31.7,48.3,36.9,59.7],[51.3,62.3,65.3,78.4],[69.2,85.2,16.9,39.4]],"g4l":[[33.3,59.8,40.9,67.5]],"g4m":[[19.6,49.8,10.6,45.6]],"g4n":[[9.8,26.5,46.3,67.5],[26.5,42.1,38.4,58.8],[49.4,68.1,18.1,46.3]],"g4o":[[19.6,56.0,8.8,52.5]]};
 function placeFaces(id){ const box=$("artFaces"); if (!box) return; box.innerHTML="";
-  for (const [x0,x1,y0,y1] of (ART_FACES[id]||[])){ const AR=1.09, bw=x1-x0, bh=(y1-y0)*2/3, w=Math.max(bw,bh*AR)*1.1, h=w/AR*1.5;
+  for (const [x0,x1,y0,y1] of (ART_FACES[id]||[])){ const AR=1.09, bw=x1-x0, bh=(y1-y0)*2/3, w=Math.max(bw,bh*AR)*1.04, h=w/AR*1.5;
     const f=document.createElement("img"); f.src="macha-face-tight.png?v="+APP_VER; f.alt="";
     f.style.cssText=`left:${((x0+x1)/2-w/2).toFixed(2)}%;top:${((y0+y1)/2-h/2).toFixed(2)}%;width:${w.toFixed(2)}%`; box.appendChild(f); } }
 /* Panda bodies in Jun's hand-drawn style: big black fills become matcha green with uneven, hatched pencil colour; thin ink lines stay */
@@ -1989,7 +1989,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: VOICEVOX:猫使ビィ (credit required by its terms). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261216g"; const VOICE_DIR="voice/";
+const APP_VER="20261216h"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
