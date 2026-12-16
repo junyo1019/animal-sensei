@@ -453,7 +453,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <img class="machaImg brandFace" src="macha-face.png?v=20261216f" alt="" aria-hidden="true">
+    <img class="machaImg brandFace" src="macha-face.png?v=20261216g" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -518,7 +518,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <img class="machaImg" src="macha-face.png?v=20261216f" alt="" aria-hidden="true">
+      <img class="machaImg" src="macha-face.png?v=20261216g" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -579,7 +579,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261216f" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261216g" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -1488,8 +1488,27 @@ function placeFaces(id){ const box=$("artFaces"); if (!box) return; box.innerHTM
   for (const [x0,x1,y0,y1] of (ART_FACES[id]||[])){ const AR=1.09, bw=x1-x0, bh=(y1-y0)*2/3, w=Math.max(bw,bh*AR)*1.1, h=w/AR*1.5;
     const f=document.createElement("img"); f.src="macha-face-tight.png?v="+APP_VER; f.alt="";
     f.style.cssText=`left:${((x0+x1)/2-w/2).toFixed(2)}%;top:${((y0+y1)/2-h/2).toFixed(2)}%;width:${w.toFixed(2)}%`; box.appendChild(f); } }
+/* Panda bodies in Jun's hand-drawn style: big black fills become matcha green with uneven, hatched pencil colour; thin ink lines stay */
+function junBody(img){ const W=768, H=768, c=document.createElement("canvas"); c.width=W; c.height=H; const g=c.getContext("2d"); g.drawImage(img,0,0,W,H);
+  const D=g.getImageData(0,0,W,H), p=D.data, n=W*H, d=new Float32Array(n), t=new Float32Array(n), b=new Float32Array(n), R=5;
+  for (let i=0;i<n;i++){ const r=p[4*i],gg=p[4*i+1],bb=p[4*i+2], mx=Math.max(r,gg,bb), mn=Math.min(r,gg,bb), l=0.3*r+0.59*gg+0.11*bb;
+    d[i]=(mx>0 && (mx-mn)/mx>0.32) ? 0 : Math.min(1,Math.max(0,(120-l)/45)); }
+  for (let y=0;y<H;y++){ let a=0; for (let x=-R;x<W;x++){ if (x+R<W) a+=d[y*W+x+R]; if (x-R-1>=0) a-=d[y*W+x-R-1]; if (x>=0) t[y*W+x]=a/(2*R+1); } }
+  for (let x=0;x<W;x++){ let a=0; for (let y=-R;y<H;y++){ if (y+R<H) a+=t[(y+R)*W+x]; if (y-R-1>=0) a-=t[(y-R-1)*W+x]; if (y>=0) b[y*W+x]=a/(2*R+1); } }
+  const hash=(x,y)=>{ const s=Math.sin(x*127.1+y*311.7)*43758.5453; return s-Math.floor(s); };
+  const vn=(x,y)=>{ const xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi, a=hash(xi,yi), b2=hash(xi+1,yi), c2=hash(xi,yi+1), d2=hash(xi+1,yi+1), u=xf*xf*(3-2*xf), v=yf*yf*(3-2*yf); return a+(b2-a)*u+(c2-a)*v+(a-b2-c2+d2)*u*v; };
+  for (let y=0;y<H;y++) for (let x=0;x<W;x++){ const i=y*W+x, m=Math.min(1,Math.max(0,(b[i]-0.55)/0.2))*d[i]; if (m<=0) continue;
+    const hatch=0.5+0.5*Math.sin((x+y)*0.9+vn(x/9,y/9)*6), blot=vn(x/38,y/38), k=Math.min(1,Math.max(0.35, 0.62+0.28*blot+0.16*hatch - (hash(x,y)<0.025?0.35:0)));
+    const nr=244+(110-244)*k, ng=246+(150-246)*k, nb=238+(52-238)*k, o=4*i;
+    p[o]=p[o]+(nr-p[o])*m; p[o+1]=p[o+1]+(ng-p[o+1])*m; p[o+2]=p[o+2]+(nb-p[o+2])*m; }
+  g.putImageData(D,0,0); return c.toDataURL("image/jpeg",0.9); }
 function showArt(id){ const im=$("storyArt"), wrap=$("artWrap"); if (!im||!wrap) return; const u=artURL(id); if (!u){ wrap.hidden=true; return; }
-  wrap.hidden=true; im.onload=()=>{ placeFaces(id); wrap.hidden=false; }; im.onerror=()=>{ wrap.hidden=true; }; im.src=u; }
+  wrap.hidden=true; const pd=(ART_FACES[id]||[]).length>0;
+  im.onerror=()=>{ if (pd && im.crossOrigin){ im.removeAttribute("crossorigin"); im.onload=()=>{ placeFaces(id); wrap.hidden=false; }; im.src=u; return; } wrap.hidden=true; };
+  if (!pd){ im.removeAttribute("crossorigin"); im.onload=()=>{ placeFaces(id); wrap.hidden=false; }; im.src=u; return; }
+  im.crossOrigin="anonymous";
+  im.onload=()=>{ let out=null; try{ out=junBody(im); }catch(e){} im.onload=()=>{ placeFaces(id); wrap.hidden=false; }; if (out) im.src=out; else im.onload(); };
+  im.src=u; }
 
 // ==================== Japan Trip: one prefecture a day, from Okinawa to Hokkaido ====================
 // Finishing the day's reading moves Macha to the next prefecture (once a day). 47 stops; then a new lap starts.
@@ -1970,7 +1989,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: VOICEVOX:猫使ビィ (credit required by its terms). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261216f"; const VOICE_DIR="voice/";
+const APP_VER="20261216g"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
