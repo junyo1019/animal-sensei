@@ -585,6 +585,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
         <button class="chip go" id="doneRead" type="button" hidden>✅ Done</button>
         <button class="chip" id="parentMode" type="button" aria-pressed="false">👨‍👩‍👧 Parent Check</button>
       </div>
+      <div class="voiceCredit" style="font-size:11px;opacity:.6;margin:2px 0 4px">Macha's voice: VOICEVOX:猫使ビィ</div>
       <div class="legend" id="legend"><b class="g">Green</b>read it! <b class="r">Red</b>tap it, I'll help <b class="b">Blue</b>perfect run</div>
       <div class="mic" id="micStatus"></div>
       <div class="dict" id="dictBox" hidden>
@@ -1958,6 +1959,9 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // ---- Macha's story voice: natural neural speech from Animal Sensei's own voice service (MeloTTS on Cloudflare Workers AI; MIT license, no credit line needed).
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
+// Macha's voice: VOICEVOX:猫使ビィ (credit required by its terms). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
+const VOICE_DIR="voice/";
+async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
   const W=Math.round(sr*0.04)&~1, Hs=W>>1, Ha=Hs/r, D=Math.round(sr*0.008), N=x.length, outLen=Math.ceil(N*r)+W, y=new Float32Array(outLen), win=new Float32Array(W);
@@ -1971,7 +1975,7 @@ function stretchSamples(x, sr, r){   // returns x made r times longer without ch
 // reading speed: how many times longer each sentence lasts than the recording (1 = as recorded). The pitch does not change.
 const SPEEDS=[[1.45,"🐢 Medium"],[1.8,"🐌 Slow"],[1,"🐇 Fast"]];
 function voiceBuffer(ctx, clip){   // the clip stretched for the chosen speed (and for the kid voice), made once and kept
-  const f=cv.speed*(cv.kid?KID_RATE:1), key=f.toFixed(3); if (Math.abs(f-1)<0.01) return clip.raw; if (clip.v[key]) return clip.v[key];
+  const f=clip.nat ? cv.speed/SPEEDS[0][0] : cv.speed*(cv.kid?KID_RATE:1), key=f.toFixed(3);   /* nat: Macha's own recorded voice (猫使ビィ) is already a child's voice and already at the chosen pace: no pitch change, Medium = as recorded */ if (Math.abs(f-1)<0.01) return clip.raw; if (clip.v[key]) return clip.v[key];
   const sr=clip.raw.sampleRate, y=stretchSamples(clip.raw.getChannelData(0), sr, f); const out=ctx.createBuffer(1, y.length, sr); out.getChannelData(0).set(y); clip.v={[key]:out}; return out; }
 const VOICE_BOOST=2.2;   /* how much louder than "full level" Macha speaks (the limiter keeps it clean) */
 const cv={ kid:true /* Macha always reads in the kid voice */, speed:(()=>{ const v=store.get("pq.readSpeed",SPEEDS[0][0]); return SPEEDS.some(x=>x[0]===v)?v:SPEEDS[0][0]; })(), ctx:null, clips:new Map(), src:null, done:null, token:0, ok:!!(window.AudioContext||window.webkitAudioContext),
@@ -1980,13 +1984,15 @@ const cv={ kid:true /* Macha always reads in the kid voice */, speed:(()=>{ cons
     if (!this.ok) return; try{ if (this.ctx && this.ctx.state!=="running"){ this.stop(); const old=this.ctx; this.ctx=null; try{ old.close(); }catch(e){} } }catch(e){} this.unlock(); },
   get(text){   // one download per sentence, kept for this visit
     if (!this.clips.has(text)){ const p=(async()=>{ const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),12000);
-        try{ const r=await fetch(VOICE_URL+"?t="+encodeURIComponent(text),{signal:ctl.signal}); if (!r.ok) throw new Error("voice "+r.status); const ab=await r.arrayBuffer(); if (!this.ctx) this.unlock();
+        try{ let nat=false, r=null;
+          try{ r=await fetch(VOICE_DIR+(await voiceKey(text))+".mp3",{signal:ctl.signal}); nat=r.ok; }catch(e){ if (ctl.signal.aborted) throw e; }   /* Macha's recorded voice first (VOICEVOX:猫使ビィ), made ahead for every story sentence */
+          if (!nat) r=await fetch(VOICE_URL+"?t="+encodeURIComponent(text),{signal:ctl.signal}); if (!r.ok) throw new Error("voice "+r.status); const ab=await r.arrayBuffer(); if (!this.ctx) this.unlock();
           const raw=await new Promise((res,rej)=>{ const t2=setTimeout(()=>rej(new Error("decode timeout")),6000); this.ctx.decodeAudioData(ab,b=>{ clearTimeout(t2); res(b); },e=>{ clearTimeout(t2); rej(e); }); });
-          return {raw, v:{}}; } finally{ clearTimeout(to); } })();
+          return {raw, v:{}, nat}; } finally{ clearTimeout(to); } })();
       p.catch(()=>this.clips.delete(text)); this.clips.set(text,p); }
     return this.clips.get(text); },
   stop(){ this.token++; if (this.src){ try{ this.src.onended=null; this.src.stop(); }catch(e){} this.src=null; } if (this.done){ const d=this.done; this.done=null; d(); } },
-  playBuffer(clip){ return new Promise(res=>{ const n=this.ctx.createBufferSource(); let b=clip.raw, rate=1; try{ b=voiceBuffer(this.ctx, clip); rate=this.kid?KID_RATE:1; }catch(e){ b=clip.raw; rate=1; } n.buffer=b; n.playbackRate.value=rate;
+  playBuffer(clip){ return new Promise(res=>{ const n=this.ctx.createBufferSource(); let b=clip.raw, rate=1; try{ b=voiceBuffer(this.ctx, clip); rate=(this.kid && !clip.nat)?KID_RATE:1; }catch(e){ b=clip.raw; rate=1; } n.buffer=b; n.playbackRate.value=rate;
       /* louder voice: lift each clip to full level, add a boost, and hold the peaks with a limiter so it does not crackle */
       try{ let pk=clip.pk; if (!pk){ const d=clip.raw.getChannelData(0); pk=0.01; for (let i=0;i<d.length;i+=3){ const v=d[i]<0?-d[i]:d[i]; if (v>pk) pk=v; } clip.pk=pk; }
         const g=this.ctx.createGain(); g.gain.value=Math.min(6, (0.95/pk)*VOICE_BOOST);
