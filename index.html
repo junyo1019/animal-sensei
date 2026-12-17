@@ -228,6 +228,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .storyart{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .artFaces{position:absolute;inset:0;overflow:hidden;border-radius:20px;pointer-events:none}.artFaces img{position:absolute;display:block;height:auto}
 .storyart[hidden]{display:none}
+.scard{position:relative}.snum{position:absolute;left:6px;top:6px;z-index:2;min-width:30px;height:30px;padding:0 7px;border-radius:15px;background:#1B2440;color:#fff;font-family:var(--display);font-weight:700;font-size:17px;line-height:30px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.scard:not(:has(.th)) .t{padding-left:34px}
+.artWrap .snum{left:12px;top:12px;min-width:40px;height:40px;border-radius:20px;font-size:23px;line-height:40px}
 .scard .th{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--line);display:block}
 .passage .w.h.miss{cursor:pointer}
 #startRead.locked{opacity:.55;filter:grayscale(.6)}
@@ -453,7 +456,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <img class="machaImg brandFace" src="macha-face.png?v=20261217b" alt="" aria-hidden="true">
+    <img class="machaImg brandFace" src="macha-face.png?v=20261217c" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -518,7 +521,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <img class="machaImg" src="macha-face.png?v=20261217b" alt="" aria-hidden="true">
+      <img class="machaImg" src="macha-face.png?v=20261217c" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -575,11 +578,11 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
   <section class="reader">
     <div class="rmain">
       <div class="progress"><div class="bar" id="rbar"></div></div>
-      <div class="artWrap" id="artWrap" hidden><img class="storyart" id="storyArt" alt=""><div class="artFaces" id="artFaces" aria-hidden="true"></div></div>
+      <div class="artWrap" id="artWrap" hidden><span class="snum" id="artNum"></span><img class="storyart" id="storyArt" alt=""><div class="artFaces" id="artFaces" aria-hidden="true"></div></div>
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261217b" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261217c" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -1503,7 +1506,7 @@ function junBody(img){ const W=768, H=768, c=document.createElement("canvas"); c
     const nr=244+(110-244)*k, ng=246+(150-246)*k, nb=238+(52-238)*k, o=4*i;
     p[o]=p[o]+(nr-p[o])*m; p[o+1]=p[o+1]+(ng-p[o+1])*m; p[o+2]=p[o+2]+(nb-p[o+2])*m; }
   g.putImageData(D,0,0); return c.toDataURL("image/jpeg",0.9); }
-function showArt(id){ const im=$("storyArt"), wrap=$("artWrap"); if (!im||!wrap) return; const u=artURL(id); if (!u){ wrap.hidden=true; return; }
+function showArt(id){ const im=$("storyArt"), wrap=$("artWrap"); if (!im||!wrap) return; try{ const n=visiblePassages().findIndex(p=>p.id===id); $("artNum").textContent=n>=0?String(n+1):""; $("artNum").hidden=n<0; }catch(e){} const u=artURL(id); if (!u){ wrap.hidden=true; return; }
   wrap.hidden=true; const pd=(ART_FACES[id]||[]).length>0;
   im.onerror=()=>{ if (pd && im.crossOrigin){ im.removeAttribute("crossorigin"); im.onload=()=>{ placeFaces(id); wrap.hidden=false; }; im.src=u; return; } wrap.hidden=true; };
   if (!pd){ im.removeAttribute("crossorigin"); im.onload=()=>{ placeFaces(id); wrap.hidden=false; }; im.src=u; return; }
@@ -1795,13 +1798,14 @@ function storyStatus(p){
 function renderCards(){
   try{ renderKqCard(); }catch(e){} try{ renderTripCard(); }catch(e){}
   const box=$("storyCards"); if (!box) return; const list=visiblePassages(); box.innerHTML=""; let done=0;
-  for (const p of list){ const s=storyStatus(p); if (s.st==="done") done++;
+  list.forEach((p,idx)=>{ const s=storyStatus(p); if (s.st==="done") done++;
     const b=document.createElement("button"); b.type="button"; b.className="scard"; b.dataset.st=s.st; b.dataset.id=p.id; if (rp && rp.id===p.id) b.setAttribute("aria-current","true");
     const left=[!s.read&&"📖",!s.qs&&"❓",!s.wrote&&"✏️"].filter(Boolean).join(" ");
     const badge = s.st==="done" ? "✔ DONE"+(s.date?" · "+niceDate(s.date).replace(/, \d+$/,""):"") : s.st==="part" ? "Left: "+left : "NEW";
     b.innerHTML=`${artURL(p.id)?`<img class="th" loading="lazy" alt="" src="${artURL(p.id)}" onerror="this.remove()">`:""}<span class="t">${esc(p.title.replace(/\s*\(Grade \d\)\s*$/,""))}${s.blue?" 💙":""}</span><span class="st"><span class="${s.read?"y":""}">📖</span><span class="${s.qs?"y":""}">❓</span><span class="${s.wrote?"y":""}">✏️</span></span><span class="bd">${badge}</span>`;
+    b.insertAdjacentHTML("afterbegin",`<span class="snum">${idx+1}</span>`);
     b.onclick=()=>{ autoArmed=true; loadPassage(p.id); };
-    box.appendChild(b); }
+    box.appendChild(b); });
   const cur=box.querySelector('[aria-current="true"]'); if (cur) try{ const l=cur.offsetLeft-box.offsetLeft; if (l<box.scrollLeft || l+cur.offsetWidth>box.scrollLeft+box.clientWidth) box.scrollLeft=Math.max(0,l-12); }catch(e){}
   const pr=$("storyProg"); if (pr) pr.innerHTML=`<span>${done} of ${list.length} stories DONE</span><span class="bar"><i style="width:${list.length?Math.round(done/list.length*100):0}%"></i></span>`;
   const nx=$("nextStory"); if (nx) nx.hidden=!list.some(p=>storyStatus(p).st!=="done");
@@ -1990,7 +1994,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: VOICEVOX:猫使ビィ (credit required by its terms). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261217b"; const VOICE_DIR="voice/";
+const APP_VER="20261217c"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
