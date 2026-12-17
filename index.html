@@ -117,14 +117,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .model .say .qtext{font-family:var(--model);font-size:22px;line-height:1.6;color:var(--ink);display:block;text-align:left}
 .model .ch.q{font-size:clamp(64px,10vw,96px)}
 .clock{position:sticky;top:6px;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.08);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;background:var(--paper);border-radius:22px;padding:10px 16px;margin:0 0 12px;border:3px solid transparent}
-.clock.on{border-color:var(--sea)}
-.clock.low{border-color:var(--warn)}
-.clock.low .big{color:var(--warn)}
+.clock{--tc:#2563EB}.clock.on{border-color:var(--tc)}
+.clock.low{--tc:#EA7A00;border-color:var(--tc)}
+.clock.low .big{color:var(--tc)}
 .clock.over{border-color:#B3261E}.clock.over .big{color:#B3261E;animation:blink 1s steps(2,start) infinite}
 @keyframes blink{to{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.clock.over .big{animation:none}}
-.clock .big{font-family:var(--display);font-weight:700;font-size:clamp(48px,7vw,76px);line-height:1;letter-spacing:.04em;color:var(--sea);font-variant-numeric:tabular-nums;min-width:4.2ch}
-.clock .lbl{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.08em}
+.clock .big{font-family:var(--display);font-weight:700;font-size:clamp(48px,7vw,76px);line-height:1;letter-spacing:.04em;color:var(--ink);font-variant-numeric:tabular-nums;min-width:4.2ch;font-weight:800}
+.clock .lbl{font-size:13px;font-weight:800;color:var(--ink);opacity:.75;letter-spacing:.08em}
 .clock .steps{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .clock .st{display:flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:14px;background:var(--bg);font-size:13px;font-weight:800;color:var(--muted);min-width:76px}
 .clock .st b{font-family:var(--display);font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -134,14 +134,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .clock .ctl button{padding:10px 14px;border-radius:14px;background:var(--bg);font-size:14px;font-weight:800}
 .clock .ctl .snd{font-size:18px;padding:8px 10px}
 .clock .ctl .go{background:var(--sun);color:var(--sun-ink);font-family:var(--display);font-size:16px;font-weight:700}
-.clock .bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--bg);overflow:hidden}
-.clock .bar i{display:block;height:100%;width:0;background:var(--sea);transition:width 1s linear}
+.clock .bar{grid-column:1/-1;height:12px;border-radius:6px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.clock .bar i{display:block;height:100%;width:0;background:var(--tc);transition:width 1s linear}
 .clock .face{display:flex;align-items:center;gap:12px}
 .clock .pie{width:clamp(52px,7vw,72px);height:clamp(52px,7vw,72px);flex:none}
-.clock .pie .pbg{fill:var(--bg)}
-.clock .pie .pfill{fill:none;stroke:var(--sea);stroke-width:17;transition:stroke-dasharray 1s linear}
-.clock .pie .pring{fill:none;stroke:var(--line);stroke-width:1.5}
-.clock.low .pie .pfill{stroke:var(--warn)}.clock.over .pie .pfill{stroke:#B3261E}
+.clock .pie .pbg{fill:color-mix(in srgb,var(--ink) 12%,transparent)}
+.clock .pie .pfill{fill:none;stroke:var(--tc);stroke-width:17;transition:stroke-dasharray 1s linear}
+.clock .pie .pring{fill:none;stroke:var(--ink);stroke-width:2}
+.clock.over{--tc:#D32F2F}
 .clock.paused .pie{opacity:.45}
 .clock .barwrap{grid-column:1/-1;position:relative;padding:11px 12px 3px 0}
 .clock .barwrap .bar{grid-column:auto}
@@ -453,7 +453,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <img class="machaImg brandFace" src="macha-face.png?v=20261216h" alt="" aria-hidden="true">
+    <img class="machaImg brandFace" src="macha-face.png?v=20261217a" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -518,7 +518,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <img class="machaImg" src="macha-face.png?v=20261216h" alt="" aria-hidden="true">
+      <img class="machaImg" src="macha-face.png?v=20261217a" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -579,7 +579,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261216h" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261217a" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -1989,7 +1989,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: VOICEVOX:猫使ビィ (credit required by its terms). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261216h"; const VOICE_DIR="voice/";
+const APP_VER="20261217a"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
