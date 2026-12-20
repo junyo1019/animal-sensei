@@ -115,9 +115,12 @@ async function mic(){if(stream)return true;
  const t=stream.getAudioTracks()[0];dev=t&&t.label||"";$("mic").textContent="マイク："+(dev||"OK")+" ・ "+rate+"Hz";await listMics();return true}
 function startRec(t){target=t;chunks=[];heard=0;quiet=0;recOn=true;$(t==="prompt"?"model":"rec").classList.add("on");hint();
  $("msg").textContent=t==="prompt"?"👨 おうちの人が、ゆっくり、はっきり言ってください。":(mane()?"どうぞ！ 同じように言ってね。":"ゆっくり、はっきり読んでね。")}
+function loud(t,done){let pk=0;for(let i=0;i<t.pcm.length;i++){const a=Math.abs(t.pcm[i]);if(a>pk)pk=a}
+ const b=ctx.createBuffer(1,t.pcm.length,t.rate);b.getChannelData(0).set(t.pcm);const o=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=Math.min(30,0.9/Math.max(pk,1e-4));
+ o.buffer=b;o.connect(g);g.connect(ctx.destination);if(done)o.onended=done;o.start()}
 async function playPrompt(){const s=list[k];if(!s)return false;try{aud&&aud.pause()}catch(e){}
  if(mode==="short"){const t=await get("p:"+s.id);if(!t)return false;$("msg").textContent="👂 お手本をよく聞いてね。";
-  return new Promise(r=>{const b=ctx.createBuffer(1,t.pcm.length,t.rate);b.getChannelData(0).set(t.pcm);const o=ctx.createBufferSource();o.buffer=b;o.connect(ctx.destination);o.onended=()=>r(true);o.start()})}
+  return new Promise(r=>loud(t,()=>r(true)))}
  if(!s.voice)return false;return new Promise(r=>{aud=new Audio(s.voice);aud.playbackRate=0.75;try{aud.preservesPitch=true;aud.webkitPreservesPitch=true}catch(e){}aud.onended=()=>r(true);aud.onerror=()=>r(false);$("msg").textContent="🐼 マチャがゆっくり読むよ。よく聞いてね。";aud.play().catch(()=>r(false))})}
 async function stopRec(){const t=target;recOn=false;$("rec").classList.remove("on");$("model").classList.remove("on");
  const n=chunks.reduce((a,c)=>a+c.length,0);if(n<rate*.6){hint();$("msg").textContent="短すぎました。もう一度録ってね。";return}
@@ -130,7 +133,7 @@ async function toggle(){if(recOn){if(target==="child")stopRec();return}
  startRec("child")}
 async function toggleModel(){if(recOn){if(target==="prompt")stopRec();return}if(!await mic())return;if(ctx.state==="suspended")await ctx.resume();startRec("prompt")}
 async function play(){const s=list[k];const t=await get(s.id);if(!t)return;if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});
- const b=ctx.createBuffer(1,t.pcm.length,t.rate);b.getChannelData(0).set(t.pcm);const o=ctx.createBufferSource();o.buffer=b;o.connect(ctx.destination);o.start()}
+ if(ctx.state==="suspended")await ctx.resume();loud(t)}
 async function save(){const files=[],rows=["id|text|kana"],prow=["id|text|kana"];
  for(const s of list){const t=await get(s.id);if(t){files.push({name:`wavs/${s.id}.wav`,data:wav(t.pcm,t.rate)});rows.push(`${s.id}|${s.text}|${s.kana}`)}
   const q=await get("p:"+s.id);if(q){files.push({name:`prompts/${s.id}.wav`,data:wav(q.pcm,q.rate)});prow.push(`${s.id}|${s.text}|${s.kana}`)}}
