@@ -25,6 +25,8 @@ rt{font-size:.45em;color:var(--mut)}
 .meter.hot i{background:var(--red)}
 .msg{min-height:1.6em;color:var(--mut)}
 .ctl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px;margin-top:12px}
+.hd{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.mm{display:flex;gap:6px;align-items:center;font-weight:800}.mm input{width:22px;height:22px;accent-color:var(--g)}
+#listen{background:#fff3c4;border-color:#d9a400}
 #micSel{min-height:40px;font-size:15px;max-width:280px}
 #rec{background:var(--g);color:#fff;font-size:22px;min-height:76px;border-color:var(--g)}
 #rec.on{background:var(--red);border-color:var(--red)}
@@ -37,17 +39,18 @@ rt{font-size:.45em;color:var(--mut)}
 @media(max-width:600px){.ctl{grid-template-columns:1fr 1fr}#rec{grid-column:1/-1;order:-1}}
 </style></head><body>
 <header><h1>マチャの声 録音スタジオ</h1>
-<label>日にち <select id="day"></select></label></header>
+<span class="hd"><label class="mm"><input type="checkbox" id="mane" checked> まねっこ（聞いてまねする）</label> <label>日にち <select id="day"></select></label></span></header>
 <main>
 <div class="top"><span id="pos"></span><span><span id="mic">マイク：「録音」をおすとつながります</span> <select id="micSel" hidden aria-label="マイクをえらぶ"></select></span></div>
 <div class="card"><div class="grp" id="grp"></div><p class="sent" id="sent">よみこみ中…</p></div>
 <div class="meter" id="meter"><i></i></div>
-<div class="msg" id="msg">「録音」をおして、1つの文を読んだら「止める」をおしてね。</div>
+<div class="msg" id="msg"></div>
 <div class="ctl">
 <button id="prev">◀ まえ</button>
 <button id="rec">● 録音</button>
 <button id="next">つぎ ▶</button>
-<button id="play" disabled>▶ 聞く</button>
+<button id="play" disabled>▶ 自分の声を聞く</button>
+<button id="listen" hidden>🐼 マチャをもう一回聞く</button>
 </div>
 <div class="dots" id="dots"></div>
 <div class="save"><p id="saveInfo">この日の文を全部録ったら、保存してください。ファイル（zip）ができるので、Googleドライブとパソコンに入れておきます。</p><button id="save">この日の分を保存</button></div>
@@ -81,7 +84,11 @@ function show(){const s=list[k];if(!s)return;$("grp").textContent=s.group;$("sen
  $("pos").textContent=`${day}日目 ・ ${k+1} / ${list.length}`;$("prev").disabled=k===0;$("next").disabled=k===list.length-1;$("play").disabled=!have.has(s.id);
  $("dots").innerHTML=list.map((x,i)=>`<b data-i="${i}" class="${have.has(x.id)?"ok":""} ${i===k?"cur":""}">${i+1}</b>`).join("");
  const done=list.filter(x=>have.has(x.id)).length;$("saveInfo").textContent=done===list.length?"この日の文は全部録れました！「この日の分を保存」をおして、できたzipをGoogleドライブとパソコンに入れてください。":`この日は ${done} / ${list.length} 文 録れています。全部録ったら保存してください。`}
-function setDay(d){day=d;list=S.filter(s=>s.day===d);k=Math.max(0,list.findIndex(s=>!have.has(s.id)));show()}
+let mane=true,aud=null,heard=0,quiet=0;
+try{mane=localStorage.getItem("macha-mane")!=="0"}catch(e){}
+function hint(){$("msg").textContent=mane?"「● 聞いてまねする」をおすと、マチャが読みます。そのあと、同じように言ってね。言いおわると自動で止まります。":"「録音」をおして、1つの文を読んだら「止める」をおしてね。";
+ $("rec").textContent=recOn?"■ 止める":(mane?"● 聞いてまねする":"● 録音");$("listen").hidden=!mane}
+function setDay(d){hint();day=d;list=S.filter(s=>s.day===d);k=Math.max(0,list.findIndex(s=>!have.has(s.id)));show()}
 // ---- mic
 let want="";try{want=localStorage.getItem("macha-mic")||""}catch(e){}
 const cons=id=>({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1,...(id?{deviceId:{exact:id}}:{})}});
@@ -95,14 +102,18 @@ async function mic(){if(stream)return true;
  if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});rate=ctx.sampleRate;src=ctx.createMediaStreamSource(stream);
  node=ctx.createScriptProcessor(4096,1,1);src.connect(node);node.connect(ctx.destination);
  node.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);let pk=0;for(let i=0;i<d.length;i++){const a=Math.abs(d[i]);if(a>pk)pk=a}
-  $("meter").firstChild.style.width=Math.min(100,pk*100)+"%";$("meter").classList.toggle("hot",pk>.95);if(recOn){chunks.push(new Float32Array(d));if(pk>.98)$("msg").textContent="声が大きすぎます。マイクから少しはなれて、もう一度録ってね。"}};
+  $("meter").firstChild.style.width=Math.min(100,pk*100)+"%";$("meter").classList.toggle("hot",pk>.95);if(recOn){chunks.push(new Float32Array(d));if(mane){const sec=d.length/rate;if(pk>.06)heard+=sec,quiet=0;else if(heard>.4)quiet+=sec;if(heard>.4&&quiet>1.4){setTimeout(()=>{if(recOn)toggle()},0)}}if(pk>.98)$("msg").textContent="声が大きすぎます。マイクから少しはなれて、もう一度録ってね。"}};
  const t=stream.getAudioTracks()[0];dev=t&&t.label||"";$("mic").textContent="マイク："+(dev||"OK")+" ・ "+rate+"Hz";await listMics();return true}
-async function toggle(){if(!recOn){if(!await mic())return;if(ctx.state==="suspended")await ctx.resume();chunks=[];recOn=true;$("rec").classList.add("on");$("rec").textContent="■ 止める";$("msg").textContent="ゆっくり、はっきり読んでね。";return}
- recOn=false;$("rec").classList.remove("on");$("rec").textContent="● 録音";
+function startRec(){chunks=[];heard=0;quiet=0;recOn=true;$("rec").classList.add("on");$("rec").textContent="■ 止める";$("msg").textContent=mane?"どうぞ！ マチャと同じように言ってね。":"ゆっくり、はっきり読んでね。"}
+function playPrompt(){return new Promise(r=>{const s=list[k];if(!s||!s.voice)return r(false);try{aud&&aud.pause()}catch(e){}aud=new Audio(s.voice);aud.playbackRate=0.9;aud.onended=()=>r(true);aud.onerror=()=>r(false);$("msg").textContent="🐼 マチャが読むよ。よく聞いてね。";aud.play().catch(()=>r(false))})}
+async function toggle(){if(!recOn){if(!await mic())return;if(ctx.state==="suspended")await ctx.resume();
+ if(mane&&list[k]&&list[k].voice){$("rec").disabled=true;const ok=await playPrompt();$("rec").disabled=false;if(!ok){$("msg").textContent="マチャの声が出ませんでした。もう一度おしてね。";return}await new Promise(r=>setTimeout(r,250))}
+ startRec();return}
+ recOn=false;$("rec").classList.remove("on");hint();
  const n=chunks.reduce((a,c)=>a+c.length,0);if(n<rate*.6){$("msg").textContent="短すぎました。もう一度録ってね。";return}
  const all=new Float32Array(n);let p=0;for(const c of chunks){all.set(c,p);p+=c.length}
  const s=list[k];await put(s.id,{pcm:all,rate,dev,at:new Date().toString()});have.add(s.id);
- $("msg").textContent="録れました！「聞く」でたしかめて、よければ「つぎ」へ。";show()}
+ $("msg").textContent="録れました！「自分の声を聞く」でたしかめて、よければ「つぎ」へ。";show()}
 async function play(){const s=list[k];const t=await get(s.id);if(!t)return;if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});
  const b=ctx.createBuffer(1,t.pcm.length,t.rate);b.getChannelData(0).set(t.pcm);const o=ctx.createBufferSource();o.buffer=b;o.connect(ctx.destination);o.start()}
 async function save(){const files=[],rows=["id|text|kana"];
@@ -113,9 +124,9 @@ async function save(){const files=[],rows=["id|text|kana"];
  const d=new Date(),ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
  const a=document.createElement("a");a.href=URL.createObjectURL(zip(files));a.download=`macha-voice-day${String(day).padStart(2,"0")}-${ds}.zip`;document.body.appendChild(a);a.click();a.remove();
  $("msg").textContent="保存しました。ファイルアプリの「ダウンロード」に入っています。"}
-$("rec").onclick=toggle;$("play").onclick=play;$("save").onclick=save;
-$("prev").onclick=()=>{if(k>0){k--;show()}};$("next").onclick=()=>{if(k<list.length-1){k++;show()}};
-$("dots").onclick=e=>{const b=e.target.closest("b");if(b){k=+b.dataset.i;show()}};
+$("rec").onclick=toggle;$("listen").onclick=async()=>{if(recOn)return;await playPrompt();hint()};$("mane").checked=mane;$("mane").onchange=e=>{mane=e.target.checked;try{localStorage.setItem("macha-mane",mane?"1":"0")}catch(x){}hint()};$("play").onclick=play;$("save").onclick=save;
+$("prev").onclick=()=>{if(k>0&&!recOn){k--;show();hint()}};$("next").onclick=()=>{if(k<list.length-1&&!recOn){k++;show();hint()}};
+$("dots").onclick=e=>{const b=e.target.closest("b");if(b&&!recOn){k=+b.dataset.i;show();hint()}};
 $("day").onchange=e=>setDay(+e.target.value);
 $("micSel").onchange=async e=>{if(recOn)return;want=e.target.value;try{localStorage.setItem("macha-mic",want)}catch(x){}stopMic();await mic()};
 try{navigator.mediaDevices.addEventListener("devicechange",async()=>{if(!stream||recOn)return;const ds=await listMics();const ext=ds.find(d=>/shure|mv5|usb/i.test(d.label));const cur=stream.getAudioTracks()[0].getSettings().deviceId;if(ext&&ext.deviceId!==cur&&!localStorage.getItem("macha-mic")){want=ext.deviceId;stopMic();await mic()}})}catch(e){}
