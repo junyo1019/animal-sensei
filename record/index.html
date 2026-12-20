@@ -25,6 +25,7 @@ rt{font-size:.45em;color:var(--mut)}
 .meter.hot i{background:var(--red)}
 .msg{min-height:1.6em;color:var(--mut)}
 .ctl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px;margin-top:12px}
+#micSel{min-height:40px;font-size:15px;max-width:280px}
 #rec{background:var(--g);color:#fff;font-size:22px;min-height:76px;border-color:var(--g)}
 #rec.on{background:var(--red);border-color:var(--red)}
 .dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:18px}
@@ -38,7 +39,7 @@ rt{font-size:.45em;color:var(--mut)}
 <header><h1>マチャの声 録音スタジオ</h1>
 <label>日にち <select id="day"></select></label></header>
 <main>
-<div class="top"><span id="pos"></span><span id="mic">マイク：まだ</span></div>
+<div class="top"><span id="pos"></span><span><span id="mic">マイク：「録音」をおすとつながります</span> <select id="micSel" hidden aria-label="マイクをえらぶ"></select></span></div>
 <div class="card"><div class="grp" id="grp"></div><p class="sent" id="sent">よみこみ中…</p></div>
 <div class="meter" id="meter"><i></i></div>
 <div class="msg" id="msg">「録音」をおして、1つの文を読んだら「止める」をおしてね。</div>
@@ -50,7 +51,7 @@ rt{font-size:.45em;color:var(--mut)}
 </div>
 <div class="dots" id="dots"></div>
 <div class="save"><p id="saveInfo">この日の文を全部録ったら、保存してください。ファイル（zip）ができるので、Googleドライブとパソコンに入れておきます。</p><button id="save">この日の分を保存</button></div>
-<p class="small">録音は高音質（48kHz・24bit・WAV、加工なし）でこのiPad / iPhoneの中に一時的に残ります。保存したzipの中に、文ごとの音声と、読んだ文の一覧（metadata.csv）が入ります。</p>
+<p class="small">録音は高音質（48kHz・24bit・WAV、加工なし）でこの端末（iPad・iPhone・Mac）の中に一時的に残ります。保存したzipの中に、文ごとの音声と、読んだ文の一覧（metadata.csv）が入ります。</p>
 </main>
 <script>
 {
@@ -82,13 +83,20 @@ function show(){const s=list[k];if(!s)return;$("grp").textContent=s.group;$("sen
  const done=list.filter(x=>have.has(x.id)).length;$("saveInfo").textContent=done===list.length?"この日の文は全部録れました！「この日の分を保存」をおして、できたzipをGoogleドライブとパソコンに入れてください。":`この日は ${done} / ${list.length} 文 録れています。全部録ったら保存してください。`}
 function setDay(d){day=d;list=S.filter(s=>s.day===d);k=Math.max(0,list.findIndex(s=>!have.has(s.id)));show()}
 // ---- mic
+let want="";try{want=localStorage.getItem("macha-mic")||""}catch(e){}
+const cons=id=>({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1,...(id?{deviceId:{exact:id}}:{})}});
+async function listMics(){try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="audioinput"&&d.deviceId!=="default"&&d.deviceId!=="communications");
+ const cur=stream&&stream.getAudioTracks()[0]&&stream.getAudioTracks()[0].getSettings().deviceId;
+ $("micSel").innerHTML=ds.map(d=>`<option value="${esc(d.deviceId)}">${esc(d.label||"マイク")}</option>`).join("");$("micSel").hidden=ds.length<2;if(cur)$("micSel").value=cur;return ds}catch(e){return[]}}
+function stopMic(){try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}try{src&&src.disconnect();node&&node.disconnect()}catch(e){}stream=null}
 async function mic(){if(stream)return true;
- try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}catch(e){$("msg").textContent="マイクが使えません。ブラウザの設定でマイクを許可してください。";return false}
- ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});rate=ctx.sampleRate;src=ctx.createMediaStreamSource(stream);
+ try{stream=await navigator.mediaDevices.getUserMedia(cons(want))}catch(e){try{stream=await navigator.mediaDevices.getUserMedia(cons(""))}catch(e2){$("msg").textContent="マイクが使えません。ブラウザの設定でマイクを許可してください。";return false}}
+ if(!want){const ds=await listMics();const ext=ds.find(d=>/shure|mv5|usb/i.test(d.label));const cur=stream.getAudioTracks()[0].getSettings().deviceId;if(ext&&ext.deviceId!==cur){stopMic();want=ext.deviceId;try{stream=await navigator.mediaDevices.getUserMedia(cons(want))}catch(e){stream=await navigator.mediaDevices.getUserMedia(cons(""))}}}
+ if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});rate=ctx.sampleRate;src=ctx.createMediaStreamSource(stream);
  node=ctx.createScriptProcessor(4096,1,1);src.connect(node);node.connect(ctx.destination);
  node.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);let pk=0;for(let i=0;i<d.length;i++){const a=Math.abs(d[i]);if(a>pk)pk=a}
   $("meter").firstChild.style.width=Math.min(100,pk*100)+"%";$("meter").classList.toggle("hot",pk>.95);if(recOn){chunks.push(new Float32Array(d));if(pk>.98)$("msg").textContent="声が大きすぎます。マイクから少しはなれて、もう一度録ってね。"}};
- const t=stream.getAudioTracks()[0];dev=t&&t.label||"";$("mic").textContent="マイク："+(dev||"OK")+" ・ "+rate+"Hz";return true}
+ const t=stream.getAudioTracks()[0];dev=t&&t.label||"";$("mic").textContent="マイク："+(dev||"OK")+" ・ "+rate+"Hz";await listMics();return true}
 async function toggle(){if(!recOn){if(!await mic())return;if(ctx.state==="suspended")await ctx.resume();chunks=[];recOn=true;$("rec").classList.add("on");$("rec").textContent="■ 止める";$("msg").textContent="ゆっくり、はっきり読んでね。";return}
  recOn=false;$("rec").classList.remove("on");$("rec").textContent="● 録音";
  const n=chunks.reduce((a,c)=>a+c.length,0);if(n<rate*.6){$("msg").textContent="短すぎました。もう一度録ってね。";return}
@@ -109,6 +117,8 @@ $("rec").onclick=toggle;$("play").onclick=play;$("save").onclick=save;
 $("prev").onclick=()=>{if(k>0){k--;show()}};$("next").onclick=()=>{if(k<list.length-1){k++;show()}};
 $("dots").onclick=e=>{const b=e.target.closest("b");if(b){k=+b.dataset.i;show()}};
 $("day").onchange=e=>setDay(+e.target.value);
+$("micSel").onchange=async e=>{if(recOn)return;want=e.target.value;try{localStorage.setItem("macha-mic",want)}catch(x){}stopMic();await mic()};
+try{navigator.mediaDevices.addEventListener("devicechange",async()=>{if(!stream||recOn)return;const ds=await listMics();const ext=ds.find(d=>/shure|mv5|usb/i.test(d.label));const cur=stream.getAudioTracks()[0].getSettings().deviceId;if(ext&&ext.deviceId!==cur&&!localStorage.getItem("macha-mic")){want=ext.deviceId;stopMic();await mic()}})}catch(e){}
 (async()=>{db=await open();try{(await keys()||[]).forEach(x=>have.add(x))}catch(e){}
  try{S=await (await fetch("sentences.json",{cache:"no-store"})).json()}catch(e){$("sent").textContent="文が読みこめませんでした。";return}
  days=[...new Set(S.map(s=>s.day))];$("day").innerHTML=days.map(d=>{const g=[...new Set(S.filter(s=>s.day===d).map(s=>s.group))].join("・");return`<option value="${d}">${d}日目 ${esc(g)}</option>`}).join("");
