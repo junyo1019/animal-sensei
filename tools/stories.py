@@ -9,7 +9,8 @@ def grade(k):
     g = (KD.get(k) or {}).get('grade')
     return g if g and g <= 6 else 9
 KANJI = re.compile(r'[一-鿿々]')
-FIX={'日本':'にほん','明日':'あした','四人':'よにん','四年生':'よねんせい','二日目':'ふつかめ','十周':'じっしゅう','今日':'きょう'}
+NOGRADE = set('々')
+FIX={'日本':'にほん','明日':'あした','四人':'よにん','四年生':'よねんせい','二日目':'ふつかめ','十周':'じっしゅう','今日':'きょう','市場':'いちば','米':'こめ','一本':'いっぽん','四時':'よじ','十日':'とおか','高さ':'たかさ','上':'うえ'}
 def kata2hira(s): return ''.join(chr(ord(c)-96) if 'ァ' <= c <= 'ヶ' else c for c in s)
 def reading(s): return ''.join(FIX.get(m.surface()) or kata2hira(m.reading_form()) for m in TOK.tokenize(s))
 def ruby(s):
@@ -58,7 +59,7 @@ def check(st):
     others = [q["q"] for q in st["qs"]] + [o for q in st["qs"] for o in q["opts"]] + [st["write"]["q"], st["write"]["model"]]
     for s in [text] + others:
         for k in set(KANJI.findall(s)):
-            if grade(k) > lv: issues.append(f"above grade: {k}(G{grade(k)}) in {s[:20]}")
+            if k not in NOGRADE and grade(k) > lv: issues.append(f"above grade: {k}(G{grade(k)}) in {s[:20]}")
     return text, others, issues
 if __name__ == '__main__':
     out = []
