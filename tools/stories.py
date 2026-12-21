@@ -9,7 +9,7 @@ def grade(k):
     g = (KD.get(k) or {}).get('grade')
     return g if g and g <= 6 else 9
 KANJI = re.compile(r'[一-鿿々]')
-FIX={'日本':'にほん','明日':'あした'}
+FIX={'日本':'にほん','明日':'あした','四人':'よにん','四年生':'よねんせい','二日目':'ふつかめ','十周':'じっしゅう','今日':'きょう'}
 def kata2hira(s): return ''.join(chr(ord(c)-96) if 'ァ' <= c <= 'ヶ' else c for c in s)
 def reading(s): return ''.join(FIX.get(m.surface()) or kata2hira(m.reading_form()) for m in TOK.tokenize(s))
 def ruby(s):
