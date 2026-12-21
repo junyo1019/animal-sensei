@@ -1389,7 +1389,10 @@ const rstore = {
 };
 function allPassages(){ return PASSAGES.concat(store.get("pq.custom", [])); }
 function visiblePassages(){ const g=gradeOf(); const v=allPassages().filter(p=>PASSAGES.includes(p) ? p.level===g : true); return v.length?v:allPassages(); }
-function pickPassageId(){ const v=visiblePassages(), last=rstore.get("lastP",null); return (v.find(p=>p.id===last)||v[0]).id; }
+function pickPassageId(){ const v=visiblePassages(), last=rstore.get("lastP",null); const i=v.findIndex(p=>p.id===last); if (i<0) return v[0].id;
+  /* one new story a day: once the last story is finished on an earlier day, open the next one not yet done */
+  try{ const s=storyStatus(v[i]); if (s.st==="done" && s.date && s.date!==today()){ const order=v.slice(i+1).concat(v.slice(0,i)); const nx=order.find(p=>storyStatus(p).st!=="done"); if (nx) return nx.id; } }catch(e){}
+  return v[i].id; }
 function today(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function daysFrom(dateStr, n){ const d=new Date(dateStr+"T12:00:00"); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 
@@ -1901,12 +1904,12 @@ function loadPassage(id){ try{ showArt(id); }catch(e){}
     prevEl=el;
   }
   const sessions = rstore.get("sess."+rp.id, []);
-  const day = Math.min(sessions.length+1, 3);
+  const day = sessions.length ? 2 : 1;   /* one story a day: read, then questions, then writing, all today */
   setStartLabel();
-  $("plan").textContent = `Day ${day} of 3 · ` + (day===1?"Macha reads, then you read":day===2?"Read again, then answer questions":"Read, then write about it");
+  $("plan").textContent = "Today's story · ① Macha reads, then you read → ② 3 questions → ③ write";
   const qaNow=rstore.get("qa."+rp.id,{}), wrNow=rstore.get("wr."+rp.id,null);
-  const showQ = day>=2 || Object.keys(qaNow).length>0;                                                   /* questions already started: keep them open */
-  const showW = day>=3 || !!qaNow.wrote || !!(wrNow && ((Array.isArray(wrNow.s) && wrNow.s.length) || (Array.isArray(wrNow.cells) && wrNow.cells.length))) || (showQ && allAnswered());   /* the written answer never disappears */
+  const showQ = sessions.length>0 || Object.keys(qaNow).length>0;                                                   /* questions already started: keep them open */
+  const showW = !!qaNow.wrote || !!(wrNow && ((Array.isArray(wrNow.s) && wrNow.s.length) || (Array.isArray(wrNow.cells) && wrNow.cells.length))) || (showQ && allAnswered());   /* the written answer never disappears */
   $("qs").hidden = !showQ; $("qsLock").hidden = showQ; $("writeQ").hidden = !showW;
   if (showQ) renderQuestions();
   if (showW){ $("wfeedback").hidden=true; wbLoad(); wreadSetup(); }
@@ -2410,7 +2413,7 @@ function align(heard){
   return {acc: Math.round(100*ok/toks.length), missed};
 }
 
-// ---------- questions (day 2) and writing (day 3)
+// ---------- questions and writing (same day, after reading)
 // ---- questions: the child reads each question out loud; when it has turned green the answers can be chosen
 function qTokens(text){   /* the question as words, with the same shape as the story's words, so the same reading check can be used */
   const src=RUBY[text]||text, out=[]; let m; const re=/\{([^|{}]+)\|([^|{}]+)\}|([ぁ-ゖ][ぁ-ゖー]+)|([ァ-ヶ][ァ-ヶー]*)|([一-鿿々]+)|([\s\S])/g;
