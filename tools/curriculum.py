@@ -61,12 +61,24 @@ G4X = set("茨媛岡潟岐熊香佐埼崎滋鹿縄井沖栃奈梨阪阜")
 def kanji_of(g):
     ks = [k for k, v in KD.items() if (4 if k in G4X else v.get('grade')) == g]
     return sorted(ks, key=lambda k: KD[k].get('freq') or 9999)
-CAST = ['ハル(ロサンゼルス)','ミア(ロンドン)','ソウタ(ドバイ)','エマ(シドニー)','リン(上海)','カイ(ベンガルール)','ユイ(シンガポール)','レン(ベルリン)']
+# Macha is the only protagonist; each story is set in one of these places (readers live abroad).
+PLACES = ['ロサンゼルス(アメリカ)','ロンドン(イギリス)','ドバイ(UAE)','シドニー(オーストラリア)','シャンハイ(中国)','ベンガルール(インド)','シンガポール','ベルリン(ドイツ)','日本(一時帰国・おじいちゃんの家)','ニューヨーク(アメリカ)','パリ(フランス)','バンコク(タイ)']
+# Items taken from the other two textbook series (Tokyo Shoseki 新編 新しい国語, Kyoiku Shuppan ひろがる言葉), R6
+EXTRA = {
+1: [(5,'ものの 音を 表す ことば(ぽつぽつ・ざあざあ)','詩'),(11,'回文・だじゃれ','生活')],
+2: [(2,'音や ようすを 表す ことば(ぎおん語・ぎたい語)','物語'),(12,'人が する ことを 表す ことば','生活'),(9,'二つの 漢字で できた ことば','生活')],
+3: [(6,'人物や ものの ようすを 表す ことば','物語'),(12,'気持ちを 表す ことば','物語'),(2,'十二支と 月の よび名','生活'),(12,'いろいろな つたえ方(手話・点字・ピクトグラム)','説明'),(9,'送りがな','生活')],
+4: [(1,'日本語の 数え方','生活'),(11,'ぎおん語・ぎたい語の 感じ','生活'),(7,'落語','古典'),(3,'げきの 台本(せりふ・ト書き)','物語')],
+5: [(1,'ロボットとの 未来(二つの 文章を くらべる)','説明'),(2,'もしもの 技術(反対意見を 考えた 意見文)','説明'),(12,'日本語と 外国語(語順)','生活'),(9,'歴史的かなづかい(文語詩)','古典')],
+6: [(5,'主語と 述語の ねじれ','生活'),(10,'情報の 信頼性と 著作権','説明'),(6,'世代に よる 言葉の ちがい','生活'),(11,'哲学対話(うれしさって 何?)','生活'),(1,'宇宙や 地球の 未来','説明'),(12,'随筆','日記')],
+}
+for _g, _items in EXTRA.items(): U[_g] = U[_g] + _items
 def add_kanji_and_modern(g, plan):
     ks = kanji_of(g); weeks = [x for x in plan if x['month'] != 8]
     per = -(-len(ks) // len(weeks)); i = 0
     for x in plan:
-        x['cast'] = [CAST[(x['week']*3 + i) % len(CAST)] for i in range(6)]
+        x['protagonist'] = 'マチャ'
+        x['places'] = [PLACES[(x['week']*5 + i) % len(PLACES)] for i in range(6)]
         x['modern'] = [MODERN[(x['week']*2 + g) % len(MODERN)], MODERN[(x['week']*2 + g + 7) % len(MODERN)]]
         if x['month'] == 8: x['kanji'] = []; continue
         x['kanji'] = ks[i:i+per]; i += per
