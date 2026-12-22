@@ -1,7 +1,7 @@
 // Animal Sensei: Macha's story voice. Turns one Japanese sentence into natural speech (MeloTTS on Cloudflare Workers AI, MIT license).
 // Each sentence is made once and then kept in Workers KV (binding AUDIO), so every later play is instant.
 // Bindings: AI (Workers AI), AUDIO (KV namespace animal-sensei-audio). Secret OPENAI_KEY for /img3 (optional IMG3_DAILY limit). Only answers the Animal Sensei page.
-const A = "https://junyo1019.github.io";
+const ALLOWED = ["https://animalsenseischool.com", "https://junyo1019.github.io"];   // the app's addresses
 async function key(t) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -18,9 +18,10 @@ async function clip(e, t) {
 }
 export default {
   async fetch(q, e) {
-    const o = q.headers.get("Origin") || "", H = { "access-control-allow-origin": A, vary: "Origin" }, u = new URL(q.url);
+    const o = q.headers.get("Origin") || "", r0 = q.headers.get("Referer") || "";
+    const A = ALLOWED.find((x) => o === x || r0 === x || r0.startsWith(x + "/")), H = { "access-control-allow-origin": A || ALLOWED[0], vary: "Origin" }, u = new URL(q.url);
     if (q.method === "OPTIONS") return new Response(null, { headers: H });
-    const fromApp = o === A || (q.headers.get("Referer") || "").startsWith(A);   // <img> requests carry no Origin, only a Referer
+    const fromApp = !!A;   // <img> requests carry no Origin, only a Referer
     if (!fromApp) return Response.json({ ok: 1, service: "Animal Sensei voice" }, { headers: H });
     try {
       if (u.pathname === "/img") {   // a story picture: made once from its description (FLUX.1 schnell, Apache 2.0), then kept in KV

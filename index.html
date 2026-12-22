@@ -459,7 +459,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <img class="machaImg brandFace" src="macha-face.png?v=20261222s" alt="" aria-hidden="true">
+    <img class="machaImg brandFace" src="macha-face.png?v=20261222t" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -524,7 +524,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <img class="machaImg" src="macha-face.png?v=20261222s" alt="" aria-hidden="true">
+      <img class="machaImg" src="macha-face.png?v=20261222t" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -585,7 +585,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261222s" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261222t" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -1282,6 +1282,26 @@ $("copyLink").onclick=async ()=>{
   const t=$("linkText"); try{ await navigator.clipboard.writeText(t.value); $("copyLink").textContent="Copied!"; }catch(e){ t.focus(); t.select(); $("copyLink").textContent="Select & copy"; }
   setTimeout(()=>{ $("copyLink").textContent="Copy link"; },2000);
 };
+// ---- moving to the new address. Records live in this browser per address, so the old address hands them over (see move/index.html).
+// on:true only after the new address works. The old address keeps working; it just shows a bar at the top.
+const MOVE={ on:false, from:"junyo1019.github.io", to:"https://animalsenseischool.com" };
+{ const here=location.hostname===new URL(MOVE.to).hostname ? MOVE.to+"/" : "";   // the share link always shows the address in use
+  if (here){ $("appLink").href=here; $("linkText").value=here; } }
+if (MOVE.on && STANDALONE && !DEMO && location.hostname===MOVE.from){
+  const bar=document.createElement("div"); bar.id="moveBar"; bar.lang="ja";
+  bar.style.cssText="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:12px 16px;background:#FFF4CF;color:#1F2A33;font:600 16px/1.5 system-ui,sans-serif;text-align:center";
+  const t=document.createElement("span"), b=document.createElement("button"); b.type="button"; b.className="chip go";
+  const moved=()=>{ t.textContent="記録は新しいアドレスに移りました。これからは animalsenseischool.com を使ってください。"; b.textContent="新しいアドレスをひらく"; };
+  t.textContent="アドレスが animalsenseischool.com に変わりました。"; b.textContent="記録を持って移る"; if (lsGet("as.movedTo",0)) moved();
+  b.onclick=()=>{ if (lsGet("as.movedTo",0)){ window.open(MOVE.to+"/","_blank"); return; }
+    try{ sync.push(); }catch(e){}
+    const w=window.open(MOVE.to+"/move/#"+encodeURIComponent(sync.code||""),"_blank"); if (!w) return;
+    const on=e=>{ if (e.origin!==MOVE.to || e.source!==w || !e.data) return;
+      if (e.data.type==="as-move-ready"){ const items={}; for (let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if (/^(pq|as)/.test(k) && k!=="as.movedTo") items[k]=localStorage.getItem(k); } w.postMessage({type:"as-move",items},MOVE.to); }
+      else if (e.data.type==="as-moved"){ lsSet("as.movedTo",Date.now()); moved(); removeEventListener("message",on); } };
+    addEventListener("message",on); };
+  bar.append(t,b); document.body.prepend(bar);
+}
 // ---- boot
 function boot(){
   for (const f of [renderWho, syncGrade, renderStars, renderStamp, renderGrid, ()=>show(0), size]){ try{ f(); }catch(e){} }   /* some of these need things set up later; they run again below */
@@ -2915,6 +2935,8 @@ const rstore = {
   get(k,d){ return store.get("pq.r."+who+"."+k, d); },
   set(k,v){ store.set("pq.r."+who+"."+k, v); },
 };
+// the two oldest stories come after the first three weeks (15 stories), so every new family starts with Jun's pictures
+for (const [id,after] of [["umi","g2h"],["eki","g4h"]]){ const i=PASSAGES.findIndex(p=>p.id===id); if (i<0) continue; const [p]=PASSAGES.splice(i,1); const j=PASSAGES.findIndex(x=>x.id===after); PASSAGES.splice(j<0?PASSAGES.length:j+1,0,p); }
 function allPassages(){ return PASSAGES.concat(store.get("pq.custom", [])); }
 function visiblePassages(){ const g=gradeOf(); const v=allPassages().filter(p=>PASSAGES.includes(p) ? p.level===g : true); return v.length?v:allPassages(); }
 function pickPassageId(){ const v=visiblePassages(), last=rstore.get("lastP",null); const i=v.findIndex(p=>p.id===last); if (i<0) return v[0].id;
@@ -3558,7 +3580,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: VOICEVOX:猫使ビィ (credit required by its terms). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261222s"; const VOICE_DIR="voice/";
+const APP_VER="20261222t"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
@@ -4221,7 +4243,7 @@ try{ renderSync(); sync.start(); }catch(e){ console.error("sync init", e); }
 const GATE={ on:false, line:"https://line.me/R/ti/p/%40262ihitq", promoEnd:"2027-01-31",
   levels:[1,2,3,4,5,6],   // levels on sale
   free:{1:"g1",2:"g2e",3:"g3",4:"g4h",5:"g5",6:"g6"},   // the free 5-minute lesson of each level
-  pay:{ promo:{m1:"",m3:""}, regular:{m1:"",m3:""} },   // PayPal payment links, one per price. Empty = families apply on LINE
+  pay:{ promo:{m1:"https://www.paypal.com/ncp/payment/FRBR8GJ5LFFF4",m3:"https://www.paypal.com/ncp/payment/AE3EEL32KY64Q"}, regular:{m1:"",m3:""} },   // PayPal payment links, one per price. Empty = families apply on LINE
   price:{ promo:{m1:18,m3:32}, regular:{m1:36,m3:64} },
   trial:/*GATE_TRIAL*/["cf75e69f907511985582044a8814e63a4624c8933a7730e15f615681031018a8"], pass:/*GATE_PASS*/{"c0eead51003fabdc36e55856481423b0a300a2b22e907e2bb4a579241f95734b":31,"536641dea7fdce9fe8f39a50b18028c6ca56c95ae39cea97a25275efb39cc27c":31,"d306b5983505fb7e576ec7e4a1d5a81548fd5ebe869d6b4f5479748a36b649c0":31,"48f3d70724491e8e20b1307fa17b952d459f74b681026a3986a692a644bb6fa2":31,"90322ab53b0cce0ff504392323eb989d4c281205b380fd9c4c2ec95dfa5026f5":31,"37f8d525cfddc0416056f71b02a345c1eada4e51f1e301ee007b82763562646f":31,"cb27cf3ec42fd13a367862f4f87d07d897a17e7a2d58e124eaebb73fd135f0ad":31,"636830c8e2e90b5d002f53892bb5af41041d04e5d37a7a369a4d458432f81677":31,"59917dda43c711d50ec189cf84f75d8be4ce8843f0634b2e7d4aca4c44726d8a":31,"5aa76bc36c6cd1c6b0965eef047d2b0c4f6d4fde5a01c075b4ea7976e4d26738":31,"6cef06b21b3fddac2434fb02d1be550d1329edbb6cd306e737b5c76a8c4b1d50":92,"80407d581f98c366f443b21fc16d13a6697441c5c9380a8f79d6a2081bb99a6a":92,"2c6857587dd71fe2317bcd2b901f8e90d334a2ee17cc60b2d2d19e3863aed424":92,"3b08f4c9c3d7ea26ce73d33dc6bc86146034c76a9b25c1547f64a03f03f22959":92,"f1156d1994fc4dac26ca236a03cc5526286cc8aa6ac88ba4ac575eef1387b565":92,"4448ca4b64a5292c31c66127cc80d7f20f23e304f1e59990224bd50a20914272":92,"7d55558b75605606c57ae71f1de010d4d47b703105846eff80803f4e5f1f3e7e":92,"7676ab69954dd995e6834753e62fb2faba9bb667ecb1ed16949b8f1567dfb12c":92,"fcb5d35607de28936ab928e80c6b988a342ccb5670a8624bfda3122e8ade44fa":92,"417cd5b1652a4209798e9f21ff70128687a54dc83cbb2a51eb75460a820d53f4":92,"6f2a712060772ac4daab2def7ade678cb1fb1d1dce6f649704738ace29295064":183,"026420d1764d204c288ea3ee2de05253a9cb2055d805a154bc7f9d6e8256b45a":183,"553d061873ec694842ed005f55828690db3e621cff0e30e2f1f3052f232ed4bf":183,"90f041859babb5ccca2f3af553bc1c10dcf9c72aaa1e2066fe078d3abbb54f63":183,"73020b38d6db64680cf51fd9765b91f4fc71b0304e197caeaf470bc5613c5a84":183} };
 const gq=new URLSearchParams(location.search);
@@ -4343,7 +4365,7 @@ function gPlans(blocking, fromCTA){
   ${promo?`<div class="gsale"><span>🎉 オープン記念</span><b>${off1}%オフ</b><span>${gSale()?"2027年1月31日まで":"最初の1年間は記念価格のまま"}</span></div>`:""}
   <div class="gpass">
     <div>${promo?`<span class="tag">${off1}%オフ</span>`:""}<div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?(gSale()?`2月1日からは $${R.m1}`:`通常 $${R.m1}`):"1回払い"}</div>${gPayBtn(L.m1,"1か月")}</div>
-    <div class="best"><span class="tag">${off3}%オフ · いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?`1か月 $${R.m1} × 3回分とくらべて · `:""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div>${gPayBtn(L.m3,"3か月")}</div>
+    <div class="best"><span class="tag">${off3}%オフ · いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?(gSale()?`2月1日からは $${R.m3}<br>`:`通常 $${R.m3}<br>`)+`1か月 $${R.m1} × 3回分とくらべて · `:""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div>${gPayBtn(L.m3,"3か月")}</div>
   </div>
   <ul class="gl"><li>ボタンや説明はすべて英語。英語の方が得意な子どもが、自分で進められます。</li><li>1日の長さは20分が基本。25分も選べます。</li><li>新しいお話が毎週増えます。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li>${gSale()?"<li>1月31日までに始めたご家庭は、最初の1年間ずっとこの価格で続けられます。</li>":""}</ul>
   ${gTerms()}
