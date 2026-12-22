@@ -3,13 +3,14 @@ import json, re, sys
 from sudachipy import dictionary
 TOK = dictionary.Dictionary().tokenizer()
 KD = json.load(open(__import__('os').environ.get('KANJI_JSON', '/tmp/kd/kanji.json')))  # davidluzgouveia/kanji-data kanji.json
-G4_2020 = set("茨媛岡潟岐熊香佐埼崎滋鹿縄井沖栃奈梨阪阜")
+G4_2020 = set("茨媛岡潟岐熊香佐埼崎滋鹿縄井沖栃奈梨阪阜賀群徳富城")
 def grade(k):
     if k in G4_2020: return 4
     g = (KD.get(k) or {}).get('grade')
     return g if g and g <= 6 else 9
 KANJI = re.compile(r'[一-鿿々]')
-FIX={'日本':'にほん','明日':'あした','四人':'よにん','四年生':'よねんせい','二日目':'ふつかめ','十周':'じっしゅう','今日':'きょう'}
+NOGRADE = set('々')
+FIX={'日本':'にほん','明日':'あした','四人':'よにん','四年生':'よねんせい','二日目':'ふつかめ','十周':'じっしゅう','今日':'きょう','市場':'いちば','米':'こめ','一本':'いっぽん','四時':'よじ','十日':'とおか','高さ':'たかさ','上':'うえ'}
 def kata2hira(s): return ''.join(chr(ord(c)-96) if 'ァ' <= c <= 'ヶ' else c for c in s)
 def reading(s): return ''.join(FIX.get(m.surface()) or kata2hira(m.reading_form()) for m in TOK.tokenize(s))
 def ruby(s):
@@ -56,9 +57,9 @@ def check(st):
             r = reading(t[0])
             if r != t[1]: issues.append(f"reading? {t[0]} given {t[1]} sudachi {r}")
     others = [q["q"] for q in st["qs"]] + [o for q in st["qs"] for o in q["opts"]] + [st["write"]["q"], st["write"]["model"]]
-    for s in [text] + others:
+    for s in [text, st["title"]] + others:
         for k in set(KANJI.findall(s)):
-            if grade(k) > lv: issues.append(f"above grade: {k}(G{grade(k)}) in {s[:20]}")
+            if k not in NOGRADE and grade(k) > lv: issues.append(f"above grade: {k}(G{grade(k)}) in {s[:20]}")
     return text, others, issues
 if __name__ == '__main__':
     out = []

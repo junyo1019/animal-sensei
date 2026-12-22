@@ -57,7 +57,7 @@ def build(g):
     return plan
 MODERN = ['YouTube・動画','スマホ・タブレット','ロボット','宇宙・ロケット','自動運転の 車','AI(話す アシスタント)','インターネット・調べもの','ビデオ電話','オンライン授業','ドローン','電気自動車','ほんやくアプリ','そうじロボット','ゲーム','キャッシュレス(カード・スマホで はらう)','はいたつロボット','宇宙ステーション','3Dプリンター','気候と エネルギー(太陽光)','プログラミング']
 KD = json.load(open(__import__('os').environ.get('KANJI_JSON', '/tmp/kd/kanji.json')))  # davidluzgouveia/kanji-data kanji.json
-G4X = set("茨媛岡潟岐熊香佐埼崎滋鹿縄井沖栃奈梨阪阜")
+G4X = set("茨媛岡潟岐熊香佐埼崎滋鹿縄井沖栃奈梨阪阜賀群徳富城")
 def kanji_of(g):
     ks = [k for k, v in KD.items() if (4 if k in G4X else v.get('grade')) == g]
     return sorted(ks, key=lambda k: KD[k].get('freq') or 9999)
