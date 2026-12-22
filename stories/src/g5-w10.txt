@@ -1,7 +1,7 @@
-@ g5w10a | AIの けい語 | 5
-マチャは、{家|いえ|home}の AIアシスタントに {話|はな|talk}しかけました。「{明日|あした|tomorrow}の {天気|てんき|weather}、{教|おし|tell}えて。」 AIは {答|こた|answered}えました。「{明日|あした|tomorrow}は {晴|は|sunny}れの {予報|よほう|forecast}で ございます。お{出|で|going out}かけの {際|さい|when}は、ぼうしを お{持|も|bring}ちに なると よいでしょう。」 マチャは わらって しまいました。「ずいぶん ていねいだね。」 お{父|とう|father}さんが {言|い|said}いました。「AIは {相手|あいて|the other person}が だれでも、けい{語|ご|polite language}で {話|はな|speak}すように {作|つく|made}られて いるんだよ。でも {人|ひと|people}どうしなら、{相手|あいて|the other person}との {関係|かんけい|relationship}で {言葉|ことば|words}を {使|つか|use}い{分|わ|differently}けるんだ。」
-Q マチャは AIに 何を 聞きましたか。 | 時間 | *明日の 天気 | 料理の 作り方 | Look at 「」.
-Q AIは どんな 言葉で 話しましたか。 | 友だちの 言葉 | *けい語 | 英語 | Find the word けい語.
+@ g5w10a | スピーカーの けい語 | 5
+マチャは、{家|いえ|home}の {話|はな|talking}す スピーカーに {話|はな|talk}しかけました。「{明日|あした|tomorrow}の {天気|てんき|weather}、{教|おし|tell}えて。」 スピーカーは {答|こた|answered}えました。「{明日|あした|tomorrow}は {晴|は|sunny}れの {予報|よほう|forecast}で ございます。お{出|で|going out}かけの {際|さい|when}は、ぼうしを お{持|も|bring}ちに なると よいでしょう。」 マチャは わらって しまいました。「ずいぶん ていねいだね。」 お{父|とう|father}さんが {言|い|said}いました。「スピーカーは {相手|あいて|the other person}が だれでも、けい{語|ご|polite language}で {話|はな|speak}すように {作|つく|made}られて いるんだよ。でも {人|ひと|people}どうしなら、{相手|あいて|the other person}との {関係|かんけい|relationship}で {言葉|ことば|words}を {使|つか|use}い{分|わ|differently}けるんだ。」
+Q マチャは スピーカーに 何を 聞きましたか。 | 時間 | *明日の 天気 | 料理の 作り方 | Look at 「」.
+Q スピーカーは どんな 言葉で 話しましたか。 | 友だちの 言葉 | *けい語 | 英語 | Find the word けい語.
 Q 人どうしは 何で 言葉を 使い分けますか。 | 天気 | *相手との 関係 | 時間 | Look at the last sentence.
 W 先生に 「明日の 宿題を 教えて」と ていねいに 言うと どう なりますか。 | 明日の 宿題を 教えて いただけますか。
 
