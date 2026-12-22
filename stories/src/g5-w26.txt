@@ -11,7 +11,7 @@ Q 五人は 何を 思い出しましたか。 | 歌 | *語順の 授業 | 地�
 Q ならべかえた 信号は 何と なりましたか。 | マチャ、こんにちは | *マチャ、むかえを 選ぶか | マチャ、さようなら | Look at the last sentence.
 W 自分の 言葉で、だれかに 質問を 一つ 書きましょう。 | 「明日、いっしょに 図書館へ 行きませんか。」
 @ g5w26c | 自動運転で 喜びの 町へ | 5
-{土曜日|どようび|Saturday}、マチャは {家族|かぞく|family}と {自動運転|じどううんてん|self-driving}の {車|くるま|car}で、おじいちゃんの {町|まち|town}へ {行きました|いきました|went}。{山|やま|mountains}に {囲まれた|かこまれた|surrounded}、{豊か|ゆたか|rich}な {自然|しぜん|nature}の {町|まち|town}です。おじいちゃんは マチャを {見る|みる|seeing}と、{満面|まんめん|whole face}の {笑み|えみ|smile}で {喜びました|よろこびました|was delighted}。マチャは、{伝記|でんき|biography}の {本|ほん|book}を {見せました|みせました|showed}。おじいちゃんは、{少し|すこし|a little} {照れて|てれて|embarrassed} {言いました|いいました|said}。「ミナミが こんな {本|ほん|book}を {書いて|かいて|wrote} いたとは。」
+{土曜日|どようび|Saturday}、マチャは {家族|かぞく|family}と {自動運転|じどううんてん|self-driving}の {車|くるま|car}で、おじいちゃんの {町|まち|town}へ {行きました|いきました|went}。{山|やま|mountains}に {囲まれた|かこまれた|surrounded}、{豊か|ゆたか|rich}な {自然|しぜん|nature}の {町|まち|town}です。おじいちゃんは マチャを {見る|みる|seeing}と、{満面|まんめん|whole face}の {笑み|えみ|smile}で {喜びました|よろこびました|was delighted}。マチャは、{伝記|でんき|biography}の {本|ほん|book}を {見せました|みせました|showed}。おじいちゃんは、{少し|すこし|a little} {照れて|てれて|embarrassed} {言いました|いいました|said}。「ミナミが こんな {本|ほん|book}を {書いて|かいて|wrote} いたとは。」{帰り|かえり|return}の {車|くるま|car}の {中|なか|inside}、{画面|がめん|screen}に いっしゅんだけ、{見た|みた|seen} ことの ない {文字|もじ|letters}が ならびました。マチャには、なぜか それが 「おかえり」と {読めました|よめました|could read}。{家族|かぞく|family}は だれも {気|き|notice}づいて いませんでした。
 Q おじいちゃんの 町は どんな 町ですか。 | 海の 近くの 町 | *山に 囲まれた、豊かな 自然の 町 | 大きな ビルの 町 | Look at the second sentence.
 Q おじいちゃんは マチャを 見て どう しましたか。 | おこった | *満面の 笑みで 喜んだ | ないた | Look at the third sentence.
 Q マチャは 何を 見せましたか。 | 信号の 記録 | *伝記の 本 | 写真 | Look at the fourth sentence.
