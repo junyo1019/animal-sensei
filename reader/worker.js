@@ -3,7 +3,7 @@
 // Step 2: a text model judges whether that answer can be understood and answers the question.
 // Runs on Cloudflare Workers AI (free daily allowance). Nothing is stored here.
 
-const ALLOWED = ["https://junyo1019.github.io"];
+const ALLOWED = ["https://animalsenseischool.com", "https://junyo1019.github.io"];
 const VISION = {
   scout: "@cf/meta/llama-4-scout-17b-16e-instruct",
   gemma: "@cf/google/gemma-3-12b-it",

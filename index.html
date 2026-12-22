@@ -1282,6 +1282,26 @@ $("copyLink").onclick=async ()=>{
   const t=$("linkText"); try{ await navigator.clipboard.writeText(t.value); $("copyLink").textContent="Copied!"; }catch(e){ t.focus(); t.select(); $("copyLink").textContent="Select & copy"; }
   setTimeout(()=>{ $("copyLink").textContent="Copy link"; },2000);
 };
+// ---- moving to the new address. Records live in this browser per address, so the old address hands them over (see move/index.html).
+// on:true only after the new address works. The old address keeps working; it just shows a bar at the top.
+const MOVE={ on:false, from:"junyo1019.github.io", to:"https://animalsenseischool.com" };
+{ const here=location.hostname===new URL(MOVE.to).hostname ? MOVE.to+"/" : "";   // the share link always shows the address in use
+  if (here){ $("appLink").href=here; $("linkText").value=here; } }
+if (MOVE.on && STANDALONE && !DEMO && location.hostname===MOVE.from){
+  const bar=document.createElement("div"); bar.id="moveBar"; bar.lang="ja";
+  bar.style.cssText="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:12px 16px;background:#FFF4CF;color:#1F2A33;font:600 16px/1.5 system-ui,sans-serif;text-align:center";
+  const t=document.createElement("span"), b=document.createElement("button"); b.type="button"; b.className="chip go";
+  const moved=()=>{ t.textContent="記録は新しいアドレスに移りました。これからは animalsenseischool.com を使ってください。"; b.textContent="新しいアドレスをひらく"; };
+  t.textContent="アドレスが animalsenseischool.com に変わりました。"; b.textContent="記録を持って移る"; if (lsGet("as.movedTo",0)) moved();
+  b.onclick=()=>{ if (lsGet("as.movedTo",0)){ window.open(MOVE.to+"/","_blank"); return; }
+    try{ sync.push(); }catch(e){}
+    const w=window.open(MOVE.to+"/move/#"+encodeURIComponent(sync.code||""),"_blank"); if (!w) return;
+    const on=e=>{ if (e.origin!==MOVE.to || e.source!==w || !e.data) return;
+      if (e.data.type==="as-move-ready"){ const items={}; for (let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if (/^(pq|as)/.test(k) && k!=="as.movedTo") items[k]=localStorage.getItem(k); } w.postMessage({type:"as-move",items},MOVE.to); }
+      else if (e.data.type==="as-moved"){ lsSet("as.movedTo",Date.now()); moved(); removeEventListener("message",on); } };
+    addEventListener("message",on); };
+  bar.append(t,b); document.body.prepend(bar);
+}
 // ---- boot
 function boot(){
   for (const f of [renderWho, syncGrade, renderStars, renderStamp, renderGrid, ()=>show(0), size]){ try{ f(); }catch(e){} }   /* some of these need things set up later; they run again below */
