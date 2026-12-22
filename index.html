@@ -1907,6 +1907,8 @@ const rstore = {
   get(k,d){ return store.get("pq.r."+who+"."+k, d); },
   set(k,v){ store.set("pq.r."+who+"."+k, v); },
 };
+// the two oldest stories come after the first three weeks (15 stories), so every new family starts with Jun's pictures
+for (const [id,after] of [["umi","g2h"],["eki","g4h"]]){ const i=PASSAGES.findIndex(p=>p.id===id); if (i<0) continue; const [p]=PASSAGES.splice(i,1); const j=PASSAGES.findIndex(x=>x.id===after); PASSAGES.splice(j<0?PASSAGES.length:j+1,0,p); }
 function allPassages(){ return PASSAGES.concat(store.get("pq.custom", [])); }
 function visiblePassages(){ const g=gradeOf(); const v=allPassages().filter(p=>PASSAGES.includes(p) ? p.level===g : true); return v.length?v:allPassages(); }
 function pickPassageId(){ const v=visiblePassages(), last=rstore.get("lastP",null); const i=v.findIndex(p=>p.id===last); if (i<0) return v[0].id;
