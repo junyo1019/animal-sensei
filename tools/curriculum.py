@@ -61,8 +61,10 @@ G4X = set("茨媛岡潟岐熊香佐埼崎滋鹿縄井沖栃奈梨阪阜賀群徳
 def kanji_of(g):
     ks = [k for k, v in KD.items() if (4 if k in G4X else v.get('grade')) == g]
     return sorted(ks, key=lambda k: KD[k].get('freq') or 9999)
-# Macha is the only protagonist; each story is set in one of these places (readers live abroad).
-PLACES = ['ロサンゼルス(アメリカ)','ロンドン(イギリス)','ドバイ(UAE)','シドニー(オーストラリア)','シャンハイ(中国)','ベンガルール(インド)','シンガポール','ベルリン(ドイツ)','日本(一時帰国・おじいちゃんの家)','ニューヨーク(アメリカ)','パリ(フランス)','バンコク(タイ)']
+# Macha is the only protagonist. Jun (2026-12-22): no city or country names in any story (title, body,
+# questions, choices, writing prompt). Use generic settings instead; only 日本語/日本人 stay, and
+# prefecture names only where they are the learning content (Grade 4 都道府県).
+PLACES = ['家・近所','学校・オンライン授業','町の お店・市場','公園・自然(海・山・森・さばく)','おじいちゃん・おばあちゃんの 家(一時帰国)','旅先(ホテル・くうこう・乗り物)','科学館・博物館・図書館','イベント・おまつり']
 # Items taken from the other two textbook series (Tokyo Shoseki 新編 新しい国語, Kyoiku Shuppan ひろがる言葉), R6
 EXTRA = {
 1: [(5,'ものの 音を 表す ことば(ぽつぽつ・ざあざあ)','詩'),(11,'回文・だじゃれ','生活')],

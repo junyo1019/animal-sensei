@@ -1,41 +1,41 @@
 @ g6w06a | 主張と 事例 | 6
-マチャは シンガポールの {日本人学校|にほんじんがっこう|Japanese school}を {訪|おとず|visited}れ、{意見文|いけんぶん|opinion essay}の {授業|じゅぎょう|class}に {参加|さんか|joined}しました。{先生|せんせい|teacher}は {言|い|said}いました。「{意見文|いけんぶん|opinion essays}では、まず {自分|じぶん|your}の {主張|しゅちょう|claim}を はっきり {書|か|write}きます。{次|つぎ|next}に、その {主張|しゅちょう|claim}を {支|ささ|support}える {事例|じれい|examples}を {挙|あ|give}げます。{事例|じれい|examples}が {具体的|ぐたいてき|concrete}で あるほど、{読|よ|readers}む {人|ひと|people}は なっとくします。」 マチャの {主張|しゅちょう|claim}は 「{町|まち|cities}に もっと {緑|みどり|greenery}を {増|ふ|increase}やすべきだ」です。{事例|じれい|example}として、シンガポールの ビルの かべや {屋上|おくじょう|rooftops}が {植物|しょくぶつ|plants}で おおわれ、{周|まわ|surrounding}りの {気温|きおん|temperature}が {下|さ|lowered}がって いる ことを {挙|あ|cited}げました。
+マチャは {日本語学校|にほんごがっこう|Japanese school}を {訪|おとず|visited}れ、{意見文|いけんぶん|opinion essay}の {授業|じゅぎょう|class}に {参加|さんか|joined}しました。{先生|せんせい|teacher}は {言|い|said}いました。「{意見文|いけんぶん|opinion essays}では、まず {自分|じぶん|your}の {主張|しゅちょう|claim}を はっきり {書|か|write}きます。{次|つぎ|next}に、その {主張|しゅちょう|claim}を {支|ささ|support}える {事例|じれい|examples}を {挙|あ|give}げます。{事例|じれい|examples}が {具体的|ぐたいてき|concrete}で あるほど、{読|よ|readers}む {人|ひと|people}は なっとくします。」 マチャの {主張|しゅちょう|claim}は 「{町|まち|cities}に もっと {緑|みどり|greenery}を {増|ふ|increase}やすべきだ」です。{事例|じれい|example}として、ビルの かべや {屋上|おくじょう|rooftops}が {植物|しょくぶつ|plants}で おおわれ、{周|まわ|surrounding}りの {気温|きおん|temperature}が {下|さ|lowered}がって いる ことを {挙|あ|cited}げました。
 Q 意見文で まず 書く ことは 何ですか。 | 事例 | *自分の 主張 | まとめ | Find the word まず.
 Q 事例が どう であるほど 読む 人は なっとくしますか。 | 長い | *具体的 | 古い | Find the word 具体的.
 Q マチャが 挙げた 事例は 何ですか。 | 公園が 多い | *ビルの かべや 屋上が 植物で おおわれ、気温が 下がって いる | 雨が 多い | Find the word 事例として.
 W 「学校に 〜が ほしい」と いう 主張と、それを 支える 事例を 書きましょう。 | 学校に 図書室の 本を ふやして ほしいです。人気の 本は いつも かし出し中だからです。
 
-@ g6w06b | ベルリンの 太陽光の 町 | 6
-マチャは ドイツの ベルリンの {近|ちか|near}くの {地域|ちいき|area}を {訪|おとず|visited}れました。この {地域|ちいき|area}では、{家|いえ|houses}の {屋根|やね|roofs}の ほとんどに {太陽光|たいようこう|solar}パネルが のって います。{町|まち|town}の {人|ひと|person}は {言|い|said}いました。「{使|つか|use}う {電気|でんき|electricity}より {作|つく|make}る {電気|でんき|electricity}の {方|ほう|more}が {多|おお|more}いので、あまった {分|ぶん|surplus}は {電力|でんりょく|power}{会社|がいしゃ|company}に {売|う|sell}って います。」 {一方|いっぽう|on the other hand}で、{冬|ふゆ|winter}の ドイツは {日|ひ|daylight}が {短|みじか|short}く、{発電|はつでん|power generation}が {減|へ|drops}って しまいます。そこで、{風|ふう|wind}{力|りょく|power}{発電|はつでん|generation}と {組み合|くみあ|combine}わせて いるそうです。マチャは、{一|ひと|one}つの {方法|ほうほう|method}だけに たよらない ことが、{気候|きこう|climate}{変動|へんどう|change}に {立ち向|たちむ|face}かう かぎだと {思|おも|thought}いました。
+@ g6w06b | 太陽光の 町 | 6
+マチャは {町|まち|city}の {近|ちか|near}くの {地域|ちいき|area}を {訪|おとず|visited}れました。この {地域|ちいき|area}では、{家|いえ|houses}の {屋根|やね|roofs}の ほとんどに {太陽光|たいようこう|solar}パネルが のって います。{町|まち|town}の {人|ひと|person}は {言|い|said}いました。「{使|つか|use}う {電気|でんき|electricity}より {作|つく|make}る {電気|でんき|electricity}の {方|ほう|more}が {多|おお|more}いので、あまった {分|ぶん|surplus}は {電力|でんりょく|power}{会社|がいしゃ|company}に {売|う|sell}って います。」 {一方|いっぽう|on the other hand}で、{冬|ふゆ|winter}の この {国|くに|country}は {日|ひ|daylight}が {短|みじか|short}く、{発電|はつでん|power generation}が {減|へ|drops}って しまいます。そこで、{風|ふう|wind}{力|りょく|power}{発電|はつでん|generation}と {組み合|くみあ|combine}わせて いるそうです。マチャは、{一|ひと|one}つの {方法|ほうほう|method}だけに たよらない ことが、{気候|きこう|climate}{変動|へんどう|change}に {立ち向|たちむ|face}かう かぎだと {思|おも|thought}いました。
 Q この 地域の 家の 屋根には 何が のって いますか。 | 花 | *太陽光パネル | アンテナ | Find the word 屋根.
 Q あまった 電気は どう して いますか。 | すてる | *電力会社に 売る | となりの 家に あげる | Find the word あまった.
 Q 冬の 発電が 減るのは なぜですか。 | 雪が 多いから | *日が 短いから | 風が 強いから | Find the word 冬.
 W あなたの 住む 地域で 使える 自然の エネルギーを 書きましょう。 | 私の 地域は 風が 強いので、風力発電が 使えると 思います。
 
 @ g6w06c | おじいちゃんの 町の 警察官 | 6
-マチャは {日本|にほん|Japan}の おじいちゃんの {町|まち|town}の {交番|こうばん|police box}を {訪|おとず|visited}れました。{警察官|けいさつかん|police officer}の ヤマダさんは、{毎日|まいにち|every day} {自転車|じてんしゃ|bicycle}で {地域|ちいき|area}を {回|まわ|patrol}って います。マチャは {敬語|けいご|polite}で たずねました。「この {町|まち|town}を {守|まも|protect}る ために、{一番|いちばん|most} {大切|たいせつ|important}に して いらっしゃる ことは {何|なん|what}ですか。」 ヤマダさんは {答|こた|answered}えました。「{顔|かお|faces}を {覚|おぼ|remember}える ことだね。{一人|ひとり|alone}で くらす お{年|とし|elderly}よりの {家|いえ|homes}には、ときどき {声|こえ|word}を かけに {行|い|go}くんだ。」 {事件|じけん|crimes}を {解決|かいけつ|solve}するだけでなく、{事件|じけん|crimes}が おきない {町|まち|town}を {作|つく|make}る。それも {警察|けいさつ|police}の {大切|たいせつ|important}な {仕事|しごと|work}なのです。
+マチャは おじいちゃんの {町|まち|town}の {交番|こうばん|police box}を {訪|おとず|visited}れました。{警察官|けいさつかん|police officer}の ヤマダさんは、{毎日|まいにち|every day} {自転車|じてんしゃ|bicycle}で {地域|ちいき|area}を {回|まわ|patrol}って います。マチャは {敬語|けいご|polite}で たずねました。「この {町|まち|town}を {守|まも|protect}る ために、{一番|いちばん|most} {大切|たいせつ|important}に して いらっしゃる ことは {何|なん|what}ですか。」 ヤマダさんは {答|こた|answered}えました。「{顔|かお|faces}を {覚|おぼ|remember}える ことだね。{一人|ひとり|alone}で くらす お{年|とし|elderly}よりの {家|いえ|homes}には、ときどき {声|こえ|word}を かけに {行|い|go}くんだ。」 {事件|じけん|crimes}を {解決|かいけつ|solve}するだけでなく、{事件|じけん|crimes}が おきない {町|まち|town}を {作|つく|make}る。それも {警察|けいさつ|police}の {大切|たいせつ|important}な {仕事|しごと|work}なのです。
 Q ヤマダさんは 何で 地域を 回って いますか。 | パトカー | *自転車 | 歩いて | Find the word 回って.
 Q ヤマダさんが 一番 大切に して いる ことは 何ですか。 | 早く 走る こと | *顔を 覚える こと | 大きな 声を 出す こと | Find the word 答えました.
 Q ヤマダさんの 仕事で、事件の 解決の ほかに 大切な ことは 何ですか。 | 道を そうじする | *事件が おきない 町を 作る | 学校で 教える | Look at the last part.
 W あなたの 町を 安全に する ために、できる ことを 書きましょう。 | 近所の 人に 会ったら、大きな 声で あいさつします。
 
-@ g6w06d | ニューヨークの AIと 宿題 | 6
-マチャは アメリカの ニューヨークの {学校|がっこう|school}で、{討論|とうろん|debate}を {見学|けんがく|observed}しました。{主張|しゅちょう|claim}は 「{宿題|しゅくだい|homework}に AIを {使|つか|use}っても よい」です。{賛成|さんせい|for}の {生徒|せいと|student}は {事例|じれい|example}を {挙|あ|gave}げました。「{分|わ|understand}からない ことを AIに {聞|き|ask}くと、{説明|せつめい|explanation}を {何度|なんど|many times}でも して くれます。」 {反対|はんたい|against}の {生徒|せいと|student}も {事例|じれい|example}を {挙|あ|gave}げました。「AIの {答|こた|answers}えを うつすだけでは、{自分|じぶん|your own}の {頭|あたま|head}で {考|かんが|think}える {力|ちから|ability}が つきません。{実際|じっさい|actually}に、AIの {答|こた|answers}えが まちがって いた ことも あります。」 {先生|せんせい|teacher}は まとめました。「AIは {先生|せんせい|teacher}にも、{答|こた|answers}えの {本|ほん|book}にも なる。どう {使|つか|use}うかは、{使|つか|users}う {人|ひと|people}しだいです。」
+@ g6w06d | AIと 宿題 | 6
+マチャは {学校|がっこう|school}で、{討論|とうろん|debate}を {見学|けんがく|observed}しました。{主張|しゅちょう|claim}は 「{宿題|しゅくだい|homework}に AIを {使|つか|use}っても よい」です。{賛成|さんせい|for}の {生徒|せいと|student}は {事例|じれい|example}を {挙|あ|gave}げました。「{分|わ|understand}からない ことを AIに {聞|き|ask}くと、{説明|せつめい|explanation}を {何度|なんど|many times}でも して くれます。」 {反対|はんたい|against}の {生徒|せいと|student}も {事例|じれい|example}を {挙|あ|gave}げました。「AIの {答|こた|answers}えを うつすだけでは、{自分|じぶん|your own}の {頭|あたま|head}で {考|かんが|think}える {力|ちから|ability}が つきません。{実際|じっさい|actually}に、AIの {答|こた|answers}えが まちがって いた ことも あります。」 {先生|せんせい|teacher}は まとめました。「AIは {先生|せんせい|teacher}にも、{答|こた|answers}えの {本|ほん|book}にも なる。どう {使|つか|use}うかは、{使|つか|users}う {人|ひと|people}しだいです。」
 Q 賛成の 生徒の 事例は 何ですか。 | AIは 安い | *分からない ことを 何度でも 説明して くれる | AIは 速い | Find the word 賛成.
 Q 反対の 生徒は、AIの 答えを うつすと 何が つかないと 言いましたか。 | 字の 力 | *自分の 頭で 考える 力 | 体力 | Find the word 反対.
 Q 先生の まとめは 何ですか。 | AIは 使っては いけない | *どう 使うかは 使う 人しだい | AIは いつも 正しい | Find the word まとめました.
 W 宿題に AIを 使う ことに ついて、あなたの 主張と 事例を 書きましょう。 | 私は、AIは 調べものだけに 使うべきだと 思います。答えを うつすと、テストで こまるからです。
 
-@ g6w06e | パリの 映画館 | 6
-マチャは フランスの パリで、{古|ふる|old}い {映画館|えいがかん|movie theater}に {入|はい|went in}りました。{百年|ひゃくねん|a hundred years}{以上|いじょう|more than}{前|まえ|ago}に、{世界|せかい|world}で はじめて {映画|えいが|movie}が {上映|じょうえい|screened}されたのは、パリだと {言|い|said}われて います。{今日|きょう|today}は、{日本|にほん|Japanese}の アニメ{映画|えいが|movie}が {上映|じょうえい|screening}されて いました。フランスの {子|こ|children}どもたちが、じまくを {見|み|reading}ながら {笑|わら|laughing}ったり {泣|な|crying}いたり して います。{映画|えいが|movie}が {終|お|ended}わると、{大|おお|big}きな はくしゅが おきました。マチャは、{言葉|ことば|languages}が ちがっても、{物語|ものがたり|stories}は {国|こっ|national}きょうを こえるのだと {思|おも|thought}いました。
-Q 世界で はじめて 映画が 上映されたのは どこだと 言われて いますか。 | ロンドン | *パリ | ニューヨーク | Find the word はじめて.
-Q 今日は どんな 映画が 上映されて いましたか。 | フランスの 映画 | *日本の アニメ映画 | アメリカの 映画 | Find the word 今日は.
+@ g6w06e | 映画館 | 6
+マチャは {古|ふる|old}い {映画館|えいがかん|movie theater}に {入|はい|went in}りました。この {映画館|えいがかん|movie theater}は、{百年|ひゃくねん|a hundred years}{以上|いじょう|more than}{前|まえ|ago}から {映画|えいが|movies}を {上映|じょうえい|screened}して いるそうです。{今日|きょう|today}は、アニメ{映画|えいが|movie}が {上映|じょうえい|screening}されて いました。{子|こ|children}どもたちが、じまくを {見|み|reading}ながら {笑|わら|laughing}ったり {泣|な|crying}いたり して います。{映画|えいが|movie}が {終|お|ended}わると、{大|おお|big}きな はくしゅが おきました。マチャは、{言葉|ことば|languages}が ちがっても、{物語|ものがたり|stories}は {国|こっ|national}きょうを こえるのだと {思|おも|thought}いました。
+Q この 映画館は いつから 映画を 上映して いますか。 | 十年前 | *百年以上前 | 去年 | Find the word 百年.
+Q 今日は どんな 映画が 上映されて いましたか。 | 白黒の 古い 映画 | *アニメ映画 | 動物の 記録映画 | Find the word 今日は.
 Q マチャは 何を 思いましたか。 | 映画は 高い | *物語は 国きょうを こえる | アニメは 子ども向け | Look at the last sentence.
-W あなたが ほかの 国の 友だちに すすめたい 日本の 映画や アニメを 書きましょう。 | 私は 「となりの トトロ」を すすめたいです。
+W あなたが ほかの 国の 友だちに すすめたい 映画や アニメを 書きましょう。 | 私は 「となりの トトロ」を すすめたいです。
 
-@ g6w06f | バンコクの 気候と くらし | 6
-マチャは タイの バンコクで、{現地|げんち|local}の {小学校|しょうがっこう|elementary school}を {訪|おとず|visited}れました。{教室|きょうしつ|classroom}の かべには、{子|こ|children}どもたちの {意見文|いけんぶん|opinion essays}が はって あります。{一|ひと|one}つの {主張|しゅちょう|claim}が {目|め|eye}に とまりました。「{学校|がっこう|school}の {休|やす|vacation}みの {時期|じき|timing}を {変|か|change}えるべきだ。」 {事例|じれい|example}として、{四月|しがつ|April}は {一年|いちねん|year}で {一番|いちばん|most} {暑|あつ|hot}く、{教室|きょうしつ|classrooms}の {温度|おんど|temperature}が {三十五度|さんじゅうごど|35 degrees}を こえる {日|ひ|days}も ある ことが {書|か|written}かれて いました。だから タイの {学校|がっこう|schools}は、{四月|しがつ|April}を {休|やす|vacation}みに して いるのだそうです。{気候|きこう|climate}に {合|あ|fit}わせて {学校|がっこう|school}の {予定|よてい|schedule}を {決|き|decide}める。マチャは、{地域|ちいき|region}に よって {当たり前|あたりまえ|normal}が ちがう ことを {学|まな|learned}びました。
+@ g6w06f | 気候と くらし | 6
+マチャは {現地|げんち|local}の {小学校|しょうがっこう|elementary school}を {訪|おとず|visited}れました。{教室|きょうしつ|classroom}の かべには、{子|こ|children}どもたちの {意見文|いけんぶん|opinion essays}が はって あります。{一|ひと|one}つの {主張|しゅちょう|claim}が {目|め|eye}に とまりました。「{学校|がっこう|school}の {休|やす|vacation}みの {時期|じき|timing}を {変|か|change}えるべきだ。」 {事例|じれい|example}として、{四月|しがつ|April}は {一年|いちねん|year}で {一番|いちばん|most} {暑|あつ|hot}く、{教室|きょうしつ|classrooms}の {温度|おんど|temperature}が {三十五度|さんじゅうごど|35 degrees}を こえる {日|ひ|days}も ある ことが {書|か|written}かれて いました。だから {学校|がっこう|schools}は、{四月|しがつ|April}を {休|やす|vacation}みに して いるのだそうです。{気候|きこう|climate}に {合|あ|fit}わせて {学校|がっこう|school}の {予定|よてい|schedule}を {決|き|decide}める。マチャは、{地域|ちいき|region}に よって {当たり前|あたりまえ|normal}が ちがう ことを {学|まな|learned}びました。
 Q かべに はって あったのは 何ですか。 | 絵 | *子どもたちの 意見文 | 地図 | Find the word かべ.
-Q タイで 一番 暑い 月は いつですか。 | 一月 | *四月 | 八月 | Find the word 一番.
-Q マチャは 何を 学びましたか。 | タイは 雨が 多い | *地域に よって 当たり前が ちがう | 夏休みは 長い | Look at the last sentence.
-W あなたの 住んで いる 地域の 「当たり前」で、日本と ちがう ことを 書きましょう。 | 私の 住む 地域では、学校が 八月の 中ごろから 始まります。
+Q この 地域で 一番 暑い 月は いつですか。 | 一月 | *四月 | 八月 | Find the word 一番.
+Q マチャは 何を 学びましたか。 | この 地域は 雨が 多い | *地域に よって 当たり前が ちがう | 夏休みは 長い | Look at the last sentence.
+W あなたの 住んで いる 地域の 「当たり前」で、ほかの 地域と ちがう ことを 書きましょう。 | 私の 住む 地域では、学校が 八月の 中ごろから 始まります。

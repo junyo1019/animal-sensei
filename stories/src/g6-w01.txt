@@ -1,19 +1,19 @@
 @ g6w01a | オンライン授業の 転校生 | 6
-マチャは {六年生|ろくねんせい|sixth grader}に なりました。{今年|ことし|this year}は インドの ベンガルールから、{日本|にほん|Japan}の {学校|がっこう|school}の オンライン{授業|じゅぎょう|class}に {参加|さんか|join}します。{初日|しょにち|first day}、{画面|がめん|screen}に {映|うつ|showing}った クラスの {顔|かお|faces}は、どれも かたい {表情|ひょうじょう|expressions}でした。{先生|せんせい|teacher}に {言|い|told}われて、マチャは {自|じ|self}こしょうかいを しました。ところが、{話|はな|talking}して いる とちゅうで、{通信|つうしん|connection}が {切|き|cut}れて しまいました。{再|ふたた|again}び つながった とき、マチャの {顔|かお|face}は {画面|がめん|screen}の {中|なか|in}で {止|と|frozen}まった ままでした。その {顔|かお|face}が あまりに おかしくて、クラス{中|じゅう|whole}が {笑|わら|laughed}いました。マチャも つられて {笑|わら|laughed}いました。その {日|ひ|day}から、{画面|がめん|screen}の {向|む|other side}こうの クラスメートとの きょりが、ぐっと {縮|ちぢ|shrank}まったのです。
-Q マチャは どこから 授業に 参加しますか。 | 日本 | *インドの ベンガルール | パリ | Look at the second sentence.
+マチャは {六年生|ろくねんせい|sixth grader}に なりました。{今年|ことし|this year}は {旅先|たびさき|travel destination}の ホテルから、{学校|がっこう|school}の オンライン{授業|じゅぎょう|class}に {参加|さんか|join}します。{初日|しょにち|first day}、{画面|がめん|screen}に {映|うつ|showing}った クラスの {顔|かお|faces}は、どれも かたい {表情|ひょうじょう|expressions}でした。{先生|せんせい|teacher}に {言|い|told}われて、マチャは {自|じ|self}こしょうかいを しました。ところが、{話|はな|talking}して いる とちゅうで、{通信|つうしん|connection}が {切|き|cut}れて しまいました。{再|ふたた|again}び つながった とき、マチャの {顔|かお|face}は {画面|がめん|screen}の {中|なか|in}で {止|と|frozen}まった ままでした。その {顔|かお|face}が あまりに おかしくて、クラス{中|じゅう|whole}が {笑|わら|laughed}いました。マチャも つられて {笑|わら|laughed}いました。その {日|ひ|day}から、{画面|がめん|screen}の {向|む|other side}こうの クラスメートとの きょりが、ぐっと {縮|ちぢ|shrank}まったのです。
+Q マチャは どこから 授業に 参加しますか。 | 学校の 教室 | *旅先の ホテル | 図書館 | Look at the second sentence.
 Q 話して いる とちゅうで 何が おきましたか。 | 雨が ふった | *通信が 切れた | 先生が 来た | Find the word とちゅう.
 Q この 話の 山場は どこですか。 | 自こしょうかいを 始めた ところ | *止まった 顔を 見て みんなが 笑った ところ | 六年生に なった ところ | Think about where the feelings change most.
 W 失敗が きっかけで、だれかと なかよく なった 経験を 書きましょう。 | 転んだ とき、助けて くれた 子と、それから 友だちに なりました。
 
 @ g6w01b | はいたつロボットを 助けた 日 | 6
-マチャは シンガポールの {団地|だんち|housing estate}で、{小型|こがた|small}の はいたつロボットを {見|み|saw}かけました。{歩道|ほどう|sidewalk}を ゆっくり {進|すす|moving}み、{信号|しんごう|traffic light}の {前|まえ|front}で きちんと {止|と|stops}まります。ところが、{角|かど|corner}を {曲|ま|turning}がった ところで、だんさに タイヤが はまって {動|うご|move}けなく なりました。{通|とお|passing}りかかった {小|ちい|little}さな {女|おんな|girl}の {子|こ|child}と マチャは、{顔|かお|faces}を {見合|みあ|looked at each other}わせました。{二人|ふたり|the two}で そっと {持|も|lifting}ち{上|あ|up}げると、ロボットは 「ありがとう ございます」と {声|こえ|voice}を {出|だ|made}して、また {進|すす|moving}み{始|はじ|started}めました。{荷物|にもつ|package}は、その {子|こ|child}の おばあさんへの {薬|くすり|medicine}でした。{知|し|unknown}らない {者|もの|people}どうしが、ロボットの おかげで つながった {出来事|できごと|event}でした。
+マチャは {団地|だんち|housing estate}で、{小型|こがた|small}の はいたつロボットを {見|み|saw}かけました。{歩道|ほどう|sidewalk}を ゆっくり {進|すす|moving}み、{信号|しんごう|traffic light}の {前|まえ|front}で きちんと {止|と|stops}まります。ところが、{角|かど|corner}を {曲|ま|turning}がった ところで、だんさに タイヤが はまって {動|うご|move}けなく なりました。{通|とお|passing}りかかった {小|ちい|little}さな {女|おんな|girl}の {子|こ|child}と マチャは、{顔|かお|faces}を {見合|みあ|looked at each other}わせました。{二人|ふたり|the two}で そっと {持|も|lifting}ち{上|あ|up}げると、ロボットは 「ありがとう ございます」と {声|こえ|voice}を {出|だ|made}して、また {進|すす|moving}み{始|はじ|started}めました。{荷物|にもつ|package}は、その {子|こ|child}の おばあさんへの {薬|くすり|medicine}でした。{知|し|unknown}らない {者|もの|people}どうしが、ロボットの おかげで つながった {出来事|できごと|event}でした。
 Q ロボットは なぜ 動けなく なりましたか。 | 電池が 切れた | *だんさに タイヤが はまった | 雨が ふった | Find the word だんさ.
 Q 荷物は 何でしたか。 | おかし | *おばあさんへの 薬 | 本 | Find the word 荷物.
 Q マチャと 女の 子は どんな 関係に なりましたか。 | けんかした | *ロボットの おかげで つながった | 前から 友だち | Look at the last sentence.
 W 知らない 人と 協力した 経験を 書きましょう。 | 電車で、知らない 人と いっしょに ベビーカーを 運びました。
 
 @ g6w01c | 二つの 派 | 6
-マチャは ドイツの ベルリンの {日本人|にほんじん|Japanese}{学校|がっこう|school}で、{学級会|がっきゅうかい|class meeting}に {出|で|attended}ました。{議題|ぎだい|topic}は 「{文化祭|ぶんかさい|school festival}の {出|だ|put on}し{物|もの|show}」です。{劇|げき|play}を やりたい {派|は|group}と、{屋台|やたい|food stall}を やりたい {派|は|group}に {分|わ|split}かれて、{話し合|はなしあ|discussion}いは なかなか まとまりません。
+マチャは {日本語|にほんご|Japanese}{学校|がっこう|school}で、{学級会|がっきゅうかい|class meeting}に {出|で|attended}ました。{議題|ぎだい|topic}は 「{文化祭|ぶんかさい|school festival}の {出|だ|put on}し{物|もの|show}」です。{劇|げき|play}を やりたい {派|は|group}と、{屋台|やたい|food stall}を やりたい {派|は|group}に {分|わ|split}かれて、{話し合|はなしあ|discussion}いは なかなか まとまりません。
 マチャは {手|て|hand}を {挙|あ|raised}げて {言|い|said}いました。「{劇|げき|play}の {中|なか|in}に {屋台|やたい|food stall}の {場面|ばめん|scene}を {入|い|put}れたら どう？」 {教室|きょうしつ|classroom}が しんと しました。そして、{両方|りょうほう|both}の {派|は|groups}から はくしゅが おこりました。{反対|はんたい|opposing}の {意見|いけん|opinions}にも、どこかに {重|かさ|overlap}なる ところが ある。マチャは そう {学|まな|learned}びました。
 Q 学級会の 議題は 何でしたか。 | 遠足の 行き先 | *文化祭の 出し物 | 給食の メニュー | Find the word 議題.
 Q 二つの 派は 何を やりたかったのですか。 | 歌と おどり | *劇と 屋台 | 絵と 書道 | Find the word 派.
@@ -21,22 +21,22 @@ Q マチャの 案は 何でしたか。 | 劇を やめる | *劇の 中に 屋
 W 意見が 分かれた とき、あなたは どう しますか。 | わたしは みんなの 意見を 聞いて、いい ところを 合わせます。
 
 @ g6w01d | 十八さいの 一票 | 6
-マチャは {日本|にほん|Japan}に {一時帰国|いちじきこく|visit home}して います。{今日|きょう|today}は {選挙|せんきょ|election}の {日|ひ|day}です。{十八|じゅうはち|eighteen}さいに なった いとこの アオイさんが、{初|はじ|first time}めて {投票|とうひょう|vote}に {行|い|go}くと いうので、マチャも ついて {行|い|went}きました。{会場|かいじょう|venue}の {小学校|しょうがっこう|elementary school}で、アオイさんは しばらく {用紙|ようし|ballot}を {見|み|looking}つめて いました。「どの {政党|せいとう|political party}の {考|かんが|ideas}えが、{自分|じぶん|my}の {考|かんが|ideas}えに {近|ちか|close}いか、{一週間|いっしゅうかん|one week} {調|しら|researched}べたんだ。」 {帰|かえ|way back}り{道|みち|road}、アオイさんは {言|い|said}いました。「{選挙権|せんきょけん|right to vote}は、{昔|むかし|long ago}の {人|ひと|people}たちが ずっと {求|もと|asking}め{続|つづ|kept}けて、やっと {手|て|hand}に {入|い|got}れた {権利|けんり|right}なんだよ。」 マチャは、{六年後|ろくねんご|six years later}の {自分|じぶん|himself}を {想像|そうぞう|imagined}しました。
+マチャは {一時帰国|いちじきこく|visit home}して います。{今日|きょう|today}は {選挙|せんきょ|election}の {日|ひ|day}です。{十八|じゅうはち|eighteen}さいに なった いとこの アオイさんが、{初|はじ|first time}めて {投票|とうひょう|vote}に {行|い|go}くと いうので、マチャも ついて {行|い|went}きました。{会場|かいじょう|venue}の {小学校|しょうがっこう|elementary school}で、アオイさんは しばらく {用紙|ようし|ballot}を {見|み|looking}つめて いました。「どの {政党|せいとう|political party}の {考|かんが|ideas}えが、{自分|じぶん|my}の {考|かんが|ideas}えに {近|ちか|close}いか、{一週間|いっしゅうかん|one week} {調|しら|researched}べたんだ。」 {帰|かえ|way back}り{道|みち|road}、アオイさんは {言|い|said}いました。「{選挙権|せんきょけん|right to vote}は、{昔|むかし|long ago}の {人|ひと|people}たちが ずっと {求|もと|asking}め{続|つづ|kept}けて、やっと {手|て|hand}に {入|い|got}れた {権利|けんり|right}なんだよ。」 マチャは、{六年後|ろくねんご|six years later}の {自分|じぶん|himself}を {想像|そうぞう|imagined}しました。
 Q アオイさんは 何さいに なりましたか。 | 十六さい | *十八さい | 二十さい | Find the word 十八.
 Q アオイさんは 投票の 前に 何を しましたか。 | 何も しなかった | *政党の 考えを 一週間 調べた | 友だちに 決めて もらった | Find the word 調べた.
 Q 選挙権は どんな 権利だと 言って いますか。 | 新しく できた 権利 | *昔の 人が 求め続けて 手に 入れた 権利 | 子どもだけの 権利 | Find the word 権利.
 W あなたが 十八さいに なったら、何を 大切に して 投票したいですか。 | わたしは 子どもが 安心して くらせる 町に する 人を えらびたいです。
 
-@ g6w01e | ニューヨークの 小さな 経済 | 6
-マチャは アメリカの ニューヨークで、{近所|きんじょ|neighborhood}の {子|こ|kids}どもたちが {開|ひら|run}く レモネード{屋|や|stand}を {手伝|てつだ|helped}いました。{材料費|ざいりょうひ|ingredient cost}は {十|じゅう|ten}ドル。コップ {一|いっ|one}{個|こ|cup} {一|いち|one}ドルで {売|う|sell}ります。{最初|さいしょ|at first}の {一時間|いちじかん|one hour}は、{三|さん|three}{個|こ|cups}しか {売|う|sold}れませんでした。そこで マチャは {提案|ていあん|suggested}しました。「スマホで はらえる ように しよう。」 {近|ちか|nearby}くの {人|ひと|people}は {現金|げんきん|cash}を {持|も|carry}って いない ことが {多|おお|often}いからです。QRコードを {用意|ようい|prepared}すると、{次々|つぎつぎ|one after another}に {売|う|sold}れて、{夕方|ゆうがた|evening}には {四十|よんじゅう|forty}{個|こ|cups}に なりました。「お{金|かね|money}の {決済|けっさい|payment}の {方法|ほうほう|method}を {変|か|change}えただけで、こんなに ちがうんだね。」 {小|ちい|small}さな お{店|みせ|shop}にも、{経済|けいざい|economy}の しくみが つまって いました。
+@ g6w01e | 小さな 経済 | 6
+マチャは {近所|きんじょ|neighborhood}の {子|こ|kids}どもたちが {開|ひら|run}く レモネード{屋|や|stand}を {手伝|てつだ|helped}いました。{材料費|ざいりょうひ|ingredient cost}は {十|じゅう|ten}ドル。コップ {一|いっ|one}{個|こ|cup} {一|いち|one}ドルで {売|う|sell}ります。{最初|さいしょ|at first}の {一時間|いちじかん|one hour}は、{三|さん|three}{個|こ|cups}しか {売|う|sold}れませんでした。そこで マチャは {提案|ていあん|suggested}しました。「スマホで はらえる ように しよう。」 {近|ちか|nearby}くの {人|ひと|people}は {現金|げんきん|cash}を {持|も|carry}って いない ことが {多|おお|often}いからです。QRコードを {用意|ようい|prepared}すると、{次々|つぎつぎ|one after another}に {売|う|sold}れて、{夕方|ゆうがた|evening}には {四十|よんじゅう|forty}{個|こ|cups}に なりました。「お{金|かね|money}の {決済|けっさい|payment}の {方法|ほうほう|method}を {変|か|change}えただけで、こんなに ちがうんだね。」 {小|ちい|small}さな お{店|みせ|shop}にも、{経済|けいざい|economy}の しくみが つまって いました。
 Q レモネードは 一個 いくらでしたか。 | 十ドル | *一ドル | 五ドル | Find the word ドル.
 Q 最初の 一時間で 売れたのは 何個ですか。 | 一個 | *三個 | 十個 | Find the word 最初.
 Q 売れる ように なったのは なぜですか。 | 値段を 下げたから | *スマホで はらえる ように したから | 歌を 歌ったから | Find the word 提案.
 W あなたが お店を 開くなら、どんな くふうを しますか。 | わたしは かわいい 絵の かんばんを 作って、目立つ ように します。
 
-@ g6w01f | パリで 書く 物語 | 6
-マチャは フランスの パリの カフェで、{一週間|いっしゅうかん|one week}の {出来事|できごと|events}を {短|みじか|short}い {物語|ものがたり|story}に まとめる ことに しました。{先生|せんせい|teacher}に {習|なら|learned}った {物語|ものがたり|story}の {構成|こうせい|structure}を {思|おも|remembered}い{出|だ|out}します。「{始|はじ|beginning}まり」で {登場人物|とうじょうじんぶつ|characters}と {場所|ばしょ|setting}を {示|しめ|show}し、「{出来事|できごと|events}」で {問題|もんだい|problem}が おこり、「{山場|やまば|climax}」で {気持|きも|feelings}ちが {大|おお|greatly}きく {動|うご|move}き、「{結|むす|ending}び」で {変|か|change}わった ことを {書|か|write}く。マチャは、{学級会|がっきゅうかい|class meeting}の {話|はなし|story}を えらびました。{対立|たいりつ|conflict}して いた {二|ふた|two}つの {派|は|groups}が、{一|ひと|one}つの {案|あん|idea}で まとまる {場面|ばめん|scene}を {山場|やまば|climax}に しよう。{人物|じんぶつ|characters}の {関係|かんけい|relationships}が {変|か|change}わる ところに こそ、{物語|ものがたり|story}の おもしろさが あるのです。
-Q マチャは どこで 物語を 書きましたか。 | 図書館 | *パリの カフェ | ホテル | Look at the first sentence.
+@ g6w01f | カフェで 書く 物語 | 6
+マチャは カフェで、{一週間|いっしゅうかん|one week}の {出来事|できごと|events}を {短|みじか|short}い {物語|ものがたり|story}に まとめる ことに しました。{先生|せんせい|teacher}に {習|なら|learned}った {物語|ものがたり|story}の {構成|こうせい|structure}を {思|おも|remembered}い{出|だ|out}します。「{始|はじ|beginning}まり」で {登場人物|とうじょうじんぶつ|characters}と {場所|ばしょ|setting}を {示|しめ|show}し、「{出来事|できごと|events}」で {問題|もんだい|problem}が おこり、「{山場|やまば|climax}」で {気持|きも|feelings}ちが {大|おお|greatly}きく {動|うご|move}き、「{結|むす|ending}び」で {変|か|change}わった ことを {書|か|write}く。マチャは、{学級会|がっきゅうかい|class meeting}の {話|はなし|story}を えらびました。{対立|たいりつ|conflict}して いた {二|ふた|two}つの {派|は|groups}が、{一|ひと|one}つの {案|あん|idea}で まとまる {場面|ばめん|scene}を {山場|やまば|climax}に しよう。{人物|じんぶつ|characters}の {関係|かんけい|relationships}が {変|か|change}わる ところに こそ、{物語|ものがたり|story}の おもしろさが あるのです。
+Q マチャは どこで 物語を 書きましたか。 | 図書館 | *カフェ | ホテル | Look at the first sentence.
 Q 物語の 構成で、気持ちが 大きく 動く ところを 何と いいますか。 | 始まり | *山場 | 結び | Find the word 山場.
 Q マチャは どの 話を えらびましたか。 | ロボットの 話 | *学級会の 話 | レモネードの 話 | Find the word えらびました.
 W あなたの 一週間の 出来事を、「始まり・出来事・山場・結び」の どれか 一つに 分けて 書きましょう。 | 山場: リレーで 前の 子を ぬいた とき、むねが あつく なりました。
