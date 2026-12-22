@@ -1829,11 +1829,14 @@ const ART=/*ART*/{"umi": "a cute little panda child with a small green scarf and
 const ART_STYLE="hand-drawn children's picture book illustration, thin slightly wobbly black ink pen outlines drawn by hand, light transparent watercolor washes that do not fill every shape, lots of plain white paper left empty, very simple background with only a few objects, small simple rounded animal characters with tiny dot eyes, soft pink rosy cheeks and gentle smiles, soft limited colors, warm nostalgic classic 1960s Japanese picture book feeling, naive and charming, flat, no shading, no gradients, not glossy, not 3D, ", ART_PANDA=". every panda is a giant panda with black ears, black patches around the eyes, black arms and black legs, white face and white belly", ART_END=". no humans, no text, no letters, no signature";
 const ART_SEED={"umi": 2, "eki": 2, "g1": 2, "g3": 2, "g5": 2, "g6": 3, "g2b": 2, "g2c": 2, "g2d": 2, "g2e": 2, "g2f": 2, "g2g": 2, "g2h": 1, "g4b": 2, "g4c": 2, "g4d": 2, "g4e": 3, "g4f": 2, "g4g": 1, "g4h": 1};   /* which of the drawn candidates was chosen for each story */
 const ART_URL="https://animal-sensei-voice.junyo1019.workers.dev/img2?";
-function artURL(id){ const a=ART[id]; if (!a) return "";
+/* Pictures Jun made (Macha and the four friends), kept in art/ (big) and art/th/ (small, for the story list); these win over drawn ones */
+const JUN_ART=new Set(["g2b","g2c","g2d","g2w06d","g2w06e","g2w06f","g2w07a","g2w07b","g2w07c","g2w07d","g2w07e","g2w07f","g2w08a","g2w08b","g2w08c","g2w08d","g2w08e","g2w08f"]);
+function artThumb(id){ return JUN_ART.has(id) ? "art/th/"+id+".jpg?v="+APP_VER : artURL(id); }
+function artURL(id){ if (JUN_ART.has(id)) return "art/"+id+".jpg?v="+APP_VER; const a=ART[id]; if (!a) return "";
   return ART_URL+"s="+(ART_SEED[id]||1)+"&p="+encodeURIComponent(ART_STYLE+a+(/panda/.test(a)?ART_PANDA:"")+ART_END); }
 /* Jun's own hand-drawn Macha face, laid over each panda's head: [left, right, top, bottom] of the head in % of the picture */
 const ART_FACES={"umi":[[31.0,49.4,56.9,79.4],[52.9,75.4,14.7,44.4]],"eki":[[20.4,46.7,34.1,62.5],[51.9,80.4,20.9,61.6]],"g6":[[22.7,50.4,23.8,52.8]],"g2b":[[21.7,47.7,24.4,53.8]],"g2c":[[7.7,28.1,31.6,54.4]],"g2d":[[21.0,47.1,32.8,60.0]],"g2e":[[27.5,61.3,20.0,61.6]],"g2f":[[20.8,45.0,24.1,53.8],[60.2,79.6,42.2,64.7]],"g2g":[[24.4,52.9,23.1,53.8]],"g2h":[[41.9,72.7,2.8,36.3]],"g4b":[[32.3,60.4,39.4,70.0]],"g4d":[[53.3,79.2,37.2,63.1]],"g4g":[[24.4,47.9,38.8,70.0],[47.9,73.8,29.7,60.0]],"g4h":[[36.7,68.8,16.3,53.8]],"g2i":[[17.1,43.1,41.9,70.6],[58.0,67.5,0.5,13.0]],"g2j":[[16.7,38.3,33.4,56.9]],"g2k":[[35.8,59.8,28.4,55.9]],"g2l":[[17.1,38.8,35.6,59.7]],"g2m":[[20.8,48.8,24.1,56.9]],"g2n":[[20.0,38.8,35.6,58.8],[58.1,75.8,3.1,28.8],[69.6,82.5,67.8,84.4]],"g2o":[[17.7,39.0,38.1,63.8],[54.2,63.3,63.8,77.8],[66.7,77.1,62.5,76.9],[79.6,91.0,66.3,81.9]],"g4i":[[16.5,36.7,38.1,63.8],[42.5,60.8,41.9,65.3],[64.4,84.6,38.8,65.3]],"g4j":[[21.7,46.7,9.7,40.9],[55.0,67.5,26.9,45.6],[74.4,90.0,39.4,58.1]],"g4k":[[10.8,30.4,35.6,59.7],[31.7,48.3,36.9,59.7],[51.3,62.3,65.3,78.4],[69.2,85.2,16.9,39.4]],"g4l":[[33.3,59.8,40.9,67.5]],"g4m":[[19.6,49.8,10.6,45.6]],"g4n":[[9.8,26.5,46.3,67.5],[26.5,42.1,38.4,58.8],[49.4,68.1,18.1,46.3]],"g4o":[[19.6,56.0,8.8,52.5]]};
-function placeFaces(id){ const box=$("artFaces"); if (!box) return; box.innerHTML="";
+function placeFaces(id){ const box=$("artFaces"); if (!box) return; box.innerHTML=""; if (JUN_ART.has(id)) return;
   for (const [x0,x1,y0,y1] of (ART_FACES[id]||[])){ const AR=1.09, bw=x1-x0, bh=(y1-y0)*2/3, w=Math.max(bw,bh*AR)*1.04, h=w/AR*1.5;
     const f=document.createElement("img"); f.src="macha-face-tight.png?v="+APP_VER; f.alt="";
     f.style.cssText=`left:${((x0+x1)/2-w/2).toFixed(2)}%;top:${((y0+y1)/2-h/2).toFixed(2)}%;width:${w.toFixed(2)}%`; box.appendChild(f); } }
@@ -1852,7 +1855,7 @@ function junBody(img){ const W=768, H=768, c=document.createElement("canvas"); c
     p[o]=p[o]+(nr-p[o])*m; p[o+1]=p[o+1]+(ng-p[o+1])*m; p[o+2]=p[o+2]+(nb-p[o+2])*m; }
   g.putImageData(D,0,0); return c.toDataURL("image/jpeg",0.9); }
 function showArt(id){ const im=$("storyArt"), wrap=$("artWrap"); if (!im||!wrap) return; try{ const n=visiblePassages().findIndex(p=>p.id===id); $("artNum").textContent=n>=0?String(n+1):""; $("artNum").hidden=n<0; }catch(e){} const u=artURL(id); if (!u){ wrap.hidden=true; return; }
-  wrap.hidden=true; const pd=(ART_FACES[id]||[]).length>0;
+  wrap.hidden=true; const pd=!JUN_ART.has(id) && (ART_FACES[id]||[]).length>0;
   im.onerror=()=>{ if (pd && im.crossOrigin){ im.removeAttribute("crossorigin"); im.onload=()=>{ placeFaces(id); wrap.hidden=false; }; im.src=u; return; } wrap.hidden=true; };
   if (!pd){ im.removeAttribute("crossorigin"); im.onload=()=>{ placeFaces(id); wrap.hidden=false; }; im.src=u; return; }
   im.crossOrigin="anonymous";
@@ -2147,7 +2150,7 @@ function renderCards(){
     const b=document.createElement("button"); b.type="button"; b.className="scard"; b.dataset.st=s.st; b.dataset.id=p.id; if (rp && rp.id===p.id) b.setAttribute("aria-current","true");
     const left=[!s.read&&"📖",!s.qs&&"❓",!s.wrote&&"✏️"].filter(Boolean).join(" ");
     const badge = s.st==="done" ? "✔ DONE"+(s.date?" · "+niceDate(s.date).replace(/, \d+$/,""):"") : s.st==="part" ? "Left: "+left : "NEW";
-    b.innerHTML=`${artURL(p.id)?`<img class="th" loading="lazy" alt="" src="${artURL(p.id)}" onerror="this.remove()">`:""}<span class="t">${esc(p.title.replace(/\s*\(Grade \d\)\s*$/,""))}${s.blue?" 💙":""}</span><span class="st"><span class="${s.read?"y":""}">📖</span><span class="${s.qs?"y":""}">❓</span><span class="${s.wrote?"y":""}">✏️</span></span><span class="bd">${badge}</span>`;
+    b.innerHTML=`${artURL(p.id)?`<img class="th" loading="lazy" alt="" src="${artThumb(p.id)}" onerror="this.remove()">`:""}<span class="t">${esc(p.title.replace(/\s*\(Grade \d\)\s*$/,""))}${s.blue?" 💙":""}</span><span class="st"><span class="${s.read?"y":""}">📖</span><span class="${s.qs?"y":""}">❓</span><span class="${s.wrote?"y":""}">✏️</span></span><span class="bd">${badge}</span>`;
     b.insertAdjacentHTML("afterbegin",`<span class="snum">${idx+1}</span>`);
     b.onclick=()=>{ autoArmed=true; loadPassage(p.id); };
     box.appendChild(b); });
