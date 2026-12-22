@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#EEF5EC"><link rel="apple-touch-icon" href="macha-icon.png?v=2"><link rel="icon" type="image/png" href="favicon.png?v=2"><style>:root{color-scheme:light}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#EEF5EC"><link rel="apple-touch-icon" href="macha-icon.png?v=3"><link rel="icon" type="image/png" href="favicon.png?v=3"><style>:root{color-scheme:light}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Animal Sensei</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&family=Klee+One:wght@600&display=swap">
@@ -459,7 +459,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <img class="machaImg brandFace" src="macha-face.png?v=20261222w" alt="" aria-hidden="true">
+    <img class="machaImg brandFace" src="macha-face.png?v=20261222x" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -524,7 +524,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <img class="machaImg" src="macha-face.png?v=20261222w" alt="" aria-hidden="true">
+      <img class="machaImg" src="macha-face.png?v=20261222x" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -585,7 +585,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261222w" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261222x" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -3069,7 +3069,7 @@ const ART_STYLE="hand-drawn children's picture book illustration, thin slightly 
 const ART_SEED={"umi": 2, "eki": 2, "g1": 2, "g3": 2, "g5": 2, "g6": 3, "g2b": 2, "g2c": 2, "g2d": 2, "g2e": 2, "g2f": 2, "g2g": 2, "g2h": 1, "g4b": 2, "g4c": 2, "g4d": 2, "g4e": 3, "g4f": 2, "g4g": 1, "g4h": 1};   /* which of the drawn candidates was chosen for each story */
 const ART_URL="https://animal-sensei-voice.junyo1019.workers.dev/img2?";
 /* Pictures Jun made (Macha and the four friends), kept in art/ (big) and art/th/ (small, for the story list); these win over drawn ones */
-const JUN_ART=new Set(["g1", "g1p", "g1w01a", "g1w01b", "g1w01c", "g1w01d", "g1w01e", "g1w01f", "g1w02a", "g1w02b", "g1w02c", "g1w02d", "g1w02e", "g1w02f", "g1w03a", "g1w03b", "g1w03c", "g1w03d", "g1w03e", "g1w03f", "g2b", "g2c", "g2d", "g2e", "g2f", "g2g", "g2h", "g2i", "g2j", "g2k", "g2l", "g2m", "g2n", "g2o", "g2p", "g2p0", "g2q", "g2r", "g2s", "g2t", "g2u", "g2v", "g2w", "g2w05a", "g2w05b", "g2w05c", "g2w05d", "g2w05e", "g2w05f", "g2w06a", "g2w06b", "g2w06c", "g2w06d", "g2w06e", "g2w06f", "g2w07a", "g2w07b", "g2w07c", "g2w07d", "g2w07e", "g2w07f", "g2w08a", "g2w08b", "g2w08c", "g2w08d", "g2w08e", "g2w08f", "g2x", "g3", "g3p", "g3w01a", "g3w01b", "g3w01c", "g3w01d", "g3w01e", "g3w01f", "g3w02a", "g3w02b", "g3w02c", "g3w02d", "g3w02e", "g3w02f", "g3w03a", "g3w03b", "g3w03c", "g3w03d", "g3w03e", "g3w03f", "g4b", "g4c", "g4d", "g4e", "g4f", "g4g", "g4h", "g4i", "g4j", "g4k", "g4l", "g4m", "g4n", "g4o", "g4p", "g4p0", "g4q", "g4r", "g4s", "g4t", "g4u", "g4v", "g4w", "g4w05a", "g4w05b", "g4w05c", "g4w05d", "g4w05e", "g4w05f", "g4w06a", "g4w06b", "g4w06c", "g4w06d", "g4w06e", "g4w06f", "g4w07a", "g4w07b", "g4w07c", "g4w07d", "g4w07e", "g4w07f", "g4w08a", "g4w08b", "g4w08c", "g4w08d", "g4w08e", "g4w08f", "g4x", "g5", "g5p", "g5w01a", "g5w01b", "g5w01c", "g5w01d", "g5w01e", "g5w01f", "g5w02a", "g5w02b", "g5w02c", "g5w02d", "g5w02e", "g5w02f", "g5w03a", "g5w03b", "g5w03c", "g5w03d", "g5w03e", "g5w03f", "g6", "g6p", "g6w01a", "g6w01b", "g6w01c", "g6w01d", "g6w01e", "g6w01f", "g6w02a", "g6w02b", "g6w02c", "g6w02d", "g6w02e", "g6w02f", "g6w03a", "g6w03b", "g6w03c", "g6w03d", "g6w03e", "g6w03f"]);
+const JUN_ART=new Set(["eki", "g1", "g1p", "g1w01a", "g1w01b", "g1w01c", "g1w01d", "g1w01e", "g1w01f", "g1w02a", "g1w02b", "g1w02c", "g1w02d", "g1w02e", "g1w02f", "g1w03a", "g1w03b", "g1w03c", "g1w03d", "g1w03e", "g1w03f", "g2b", "g2c", "g2d", "g2e", "g2f", "g2g", "g2h", "g2i", "g2j", "g2k", "g2l", "g2m", "g2n", "g2o", "g2p", "g2p0", "g2q", "g2r", "g2s", "g2t", "g2u", "g2v", "g2w", "g2w05a", "g2w05b", "g2w05c", "g2w05d", "g2w05e", "g2w05f", "g2w06a", "g2w06b", "g2w06c", "g2w06d", "g2w06e", "g2w06f", "g2w07a", "g2w07b", "g2w07c", "g2w07d", "g2w07e", "g2w07f", "g2w08a", "g2w08b", "g2w08c", "g2w08d", "g2w08e", "g2w08f", "g2x", "g3", "g3p", "g3w01a", "g3w01b", "g3w01c", "g3w01d", "g3w01e", "g3w01f", "g3w02a", "g3w02b", "g3w02c", "g3w02d", "g3w02e", "g3w02f", "g3w03a", "g3w03b", "g3w03c", "g3w03d", "g3w03e", "g3w03f", "g4b", "g4c", "g4d", "g4e", "g4f", "g4g", "g4h", "g4i", "g4j", "g4k", "g4l", "g4m", "g4n", "g4o", "g4p", "g4p0", "g4q", "g4r", "g4s", "g4t", "g4u", "g4v", "g4w", "g4w05a", "g4w05b", "g4w05c", "g4w05d", "g4w05e", "g4w05f", "g4w06a", "g4w06b", "g4w06c", "g4w06d", "g4w06e", "g4w06f", "g4w07a", "g4w07b", "g4w07c", "g4w07d", "g4w07e", "g4w07f", "g4w08a", "g4w08b", "g4w08c", "g4w08d", "g4w08e", "g4w08f", "g4x", "g5", "g5p", "g5w01a", "g5w01b", "g5w01c", "g5w01d", "g5w01e", "g5w01f", "g5w02a", "g5w02b", "g5w02c", "g5w02d", "g5w02e", "g5w02f", "g5w03a", "g5w03b", "g5w03c", "g5w03d", "g5w03e", "g5w03f", "g6", "g6p", "g6w01a", "g6w01b", "g6w01c", "g6w01d", "g6w01e", "g6w01f", "g6w02a", "g6w02b", "g6w02c", "g6w02d", "g6w02e", "g6w02f", "g6w03a", "g6w03b", "g6w03c", "g6w03d", "g6w03e", "g6w03f", "umi"]);
 function artThumb(id){ return JUN_ART.has(id) ? "art/th/"+id+".jpg?v="+APP_VER : artURL(id); }
 function artURL(id){ if (JUN_ART.has(id)) return "art/"+id+".jpg?v="+APP_VER; const a=ART[id]; if (!a) return "";
   return ART_URL+"s="+(ART_SEED[id]||1)+"&p="+encodeURIComponent(ART_STYLE+a+(/panda/.test(a)?ART_PANDA:"")+ART_END); }
@@ -3581,7 +3581,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: a child's voice made from the family's own recordings (no outside voice, no credit needed). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261222w"; const VOICE_DIR="voice/";
+const APP_VER="20261222x"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
