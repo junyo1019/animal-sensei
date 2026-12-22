@@ -35,14 +35,22 @@ export default {
         }
         return new Response(a, { headers: { ...H, "content-type": "image/jpeg", "cache-control": "public, max-age=31536000, immutable" } });
       }
-      if (u.pathname === "/img2") {   // FLUX.2 klein 4B (Apache 2.0): better pictures, and r = key of an earlier picture to use as the model sheet
-        const P = u.searchParams, p = (P.get("p") || "").slice(0, 1500), w = P.get("w") || "1024", h = P.get("h") || "1024", s = P.get("s") || "1", rf = P.get("r") || "";
+      if (u.pathname === "/ref" && q.method === "POST") {   // keep a reference picture (e.g. Jun's hand-drawn Macha), at most 512x512 and 1 MB; answers its key for /img2 r=
+        const b = await q.arrayBuffer();
+        if (!b.byteLength || b.byteLength > 1048576) return Response.json({ error: "picture must be under 1 MB" }, { status: 400, headers: H });
+        const k = "ref:" + (await key(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256", b)))));
+        await e.AUDIO.put(k, b);
+        return Response.json({ key: k }, { headers: H });
+      }
+      if (u.pathname === "/img2") {   // FLUX.2 klein 4B (Apache 2.0): better pictures; r, r1, r2, r3 = keys of earlier pictures or /ref pictures to follow (up to 4)
+        const P = u.searchParams, p = (P.get("p") || "").slice(0, 1500), w = P.get("w") || "1024", h = P.get("h") || "1024", s = P.get("s") || "1";
+        const refs = ["r", "r1", "r2", "r3"].map((n) => P.get(n) || "").filter((v) => v.startsWith("i2:") || v.startsWith("ref:")), rf = refs.join(",");
         if (!p) return Response.json({ ok: 1 }, { headers: H });
         const k = "i2:" + (await key([p, w, h, s, rf].join("|")));
         let a = await e.AUDIO.get(k, { type: "arrayBuffer" });
         if (!a) {
           const f = new FormData(); f.append("prompt", p); f.append("width", w); f.append("height", h); f.append("seed", s);
-          if (rf.startsWith("i2:")) { const b = await e.AUDIO.get(rf, { type: "arrayBuffer" }); if (b) f.append("input_image_0", new Blob([b], { type: "image/jpeg" })); }
+          for (let i = 0; i < refs.length; i++) { const b = await e.AUDIO.get(refs[i], { type: "arrayBuffer" }); if (b) f.append("input_image_" + i, new Blob([b], { type: refs[i].startsWith("ref:") ? "image/png" : "image/jpeg" })); }
           const z = new Response(f);
           const r = await e.AI.run("@cf/black-forest-labs/flux-2-klein-4b", { multipart: { body: z.body, contentType: z.headers.get("content-type") } });
           a = Uint8Array.fromBase64(r.image).buffer; await e.AUDIO.put(k, a);
