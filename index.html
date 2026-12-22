@@ -416,9 +416,12 @@ textarea{width:100%;font:inherit;font-family:var(--model);font-size:18px;padding
 #gate .kz>b{display:block;font-size:24px;letter-spacing:.06em;margin-bottom:2px}
 #gate .kz p{margin:4px 0}
 #gate .kz .kzr{display:block;font-size:14px;font-weight:800;color:var(--muted);letter-spacing:.12em;margin-bottom:6px}
-#gate .glv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+#gate .glv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 6px}
 #gate .glv button{background:var(--sun);color:var(--sun-ink);border-radius:20px;padding:16px 12px;text-align:center;font-family:var(--display);font-size:24px;font-weight:700;line-height:1.25;min-height:96px}
 #gate .glv button span{display:block;font-family:var(--body);font-size:14px;font-weight:800;margin-top:4px}
+#gate .glv button:disabled{background:var(--bg);color:var(--muted);cursor:default}
+#gate .gsmall a{color:var(--sea)}
+#gate .gbtn.pay{background:#0070BA;font-size:16px;padding:12px 10px}
 #gate .gbtn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;background:#06C755;color:#fff;border-radius:999px;padding:15px 18px;font-size:18px;font-weight:800;margin:12px 0 4px}
 #gate .gbtn.off{background:var(--line);color:var(--muted)}
 #gate .gbtn.plain{background:var(--bg);color:var(--ink)}
@@ -443,7 +446,7 @@ textarea{width:100%;font:inherit;font-family:var(--model);font-size:18px;padding
 #gate .gsale{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#B3261E;color:#fff;border-radius:20px;padding:14px 16px;margin:14px 0 22px;font-size:17px;font-weight:800;text-align:center}
 #gate .gsale b{font-family:var(--display);font-size:44px;line-height:1;font-weight:700}
 #gate ul.gl{margin:8px 0;padding-left:1.2em;font-size:15px;line-height:1.8;font-weight:600}
-@media (max-width:520px){ #gate .gcard{padding:20px 16px} #gate h2{font-size:21px} #gate .glv,#gate .gpass{grid-template-columns:1fr} #gate .gnext img{width:96px;height:70px} }
+@media (max-width:520px){ #gate .gcard{padding:20px 16px} #gate h2{font-size:21px} #gate .glv{grid-template-columns:1fr 1fr} #gate .gpass{grid-template-columns:1fr} #gate .gnext img{width:96px;height:70px} }
 #gbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--sun);color:var(--sun-ink);padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;font-size:15px;font-weight:800}
 #gbar .sp{flex:1 1 auto}
 #gbar button{background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:800}
@@ -456,7 +459,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <img class="machaImg brandFace" src="macha-face.png?v=20261217c" alt="" aria-hidden="true">
+    <img class="machaImg brandFace" src="macha-face.png?v=20261222s" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -521,7 +524,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <img class="machaImg" src="macha-face.png?v=20261217c" alt="" aria-hidden="true">
+      <img class="machaImg" src="macha-face.png?v=20261222s" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -582,7 +585,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261217c" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261222s" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -653,6 +656,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 </div><!-- /readTab -->
 
 <footer class="voiceCredit" style="text-align:center;font-size:10px;opacity:.35;margin:28px 0 14px">Voice: VOICEVOX:猫使ビィ</footer>
+<p style="text-align:center;font-size:12px;margin:0 0 14px"><a href="policy/" target="_blank" rel="noopener" style="color:var(--muted)">利用の決まりと個人情報 · Terms &amp; Privacy</a></p>
 
 <div class="pop" id="pop" aria-hidden="true"><span>⭐️</span></div>
 <div class="stampBig" id="stampBig" aria-hidden="true"></div>
@@ -2076,7 +2080,7 @@ const ART_STYLE="hand-drawn children's picture book illustration, thin slightly 
 const ART_SEED={"umi": 2, "eki": 2, "g1": 2, "g3": 2, "g5": 2, "g6": 3, "g2b": 2, "g2c": 2, "g2d": 2, "g2e": 2, "g2f": 2, "g2g": 2, "g2h": 1, "g4b": 2, "g4c": 2, "g4d": 2, "g4e": 3, "g4f": 2, "g4g": 1, "g4h": 1};   /* which of the drawn candidates was chosen for each story */
 const ART_URL="https://animal-sensei-voice.junyo1019.workers.dev/img2?";
 /* Pictures Jun made (Macha and the four friends), kept in art/ (big) and art/th/ (small, for the story list); these win over drawn ones */
-const JUN_ART=new Set(["g2b", "g2c", "g2d", "g2e", "g2f", "g2g", "g2h", "g2i", "g2j", "g2k", "g2l", "g2m", "g2n", "g2o", "g2p", "g2q", "g2r", "g2s", "g2t", "g2u", "g2v", "g2w", "g2w05a", "g2w05b", "g2w05c", "g2w05d", "g2w05e", "g2w05f", "g2w06a", "g2w06b", "g2w06c", "g2w06d", "g2w06e", "g2w06f", "g2w07a", "g2w07b", "g2w07c", "g2w07d", "g2w07e", "g2w07f", "g2w08a", "g2w08b", "g2w08c", "g2w08d", "g2w08e", "g2w08f", "g2x", "g4b", "g4c", "g4d", "g4e", "g4f", "g4g", "g4h", "g4i", "g4j", "g4k", "g4l", "g4m", "g4n", "g4o", "g4p", "g4q", "g4r", "g4s", "g4t", "g4u", "g4v", "g4w", "g4w05a", "g4w05b", "g4w05c", "g4w05d", "g4w05e", "g4w05f", "g4w06a", "g4w06b", "g4w06c", "g4w06d", "g4w06e", "g4w06f", "g4w07a", "g4w07b", "g4w07c", "g4w07d", "g4w07e", "g4w07f", "g4w08a", "g4w08b", "g4w08c", "g4w08d", "g4w08e", "g4w08f", "g4x"]);
+const JUN_ART=new Set(["g1", "g1p", "g1w01a", "g1w01b", "g1w01c", "g1w01d", "g1w01e", "g1w01f", "g1w02a", "g1w02b", "g1w02c", "g1w02d", "g1w02e", "g1w02f", "g1w03a", "g1w03b", "g1w03c", "g1w03d", "g1w03e", "g1w03f", "g2b", "g2c", "g2d", "g2e", "g2f", "g2g", "g2h", "g2i", "g2j", "g2k", "g2l", "g2m", "g2n", "g2o", "g2p", "g2p0", "g2q", "g2r", "g2s", "g2t", "g2u", "g2v", "g2w", "g2w05a", "g2w05b", "g2w05c", "g2w05d", "g2w05e", "g2w05f", "g2w06a", "g2w06b", "g2w06c", "g2w06d", "g2w06e", "g2w06f", "g2w07a", "g2w07b", "g2w07c", "g2w07d", "g2w07e", "g2w07f", "g2w08a", "g2w08b", "g2w08c", "g2w08d", "g2w08e", "g2w08f", "g2x", "g3", "g3p", "g3w01a", "g3w01b", "g3w01c", "g3w01d", "g3w01e", "g3w01f", "g3w02a", "g3w02b", "g3w02c", "g3w02d", "g3w02e", "g3w02f", "g3w03a", "g3w03b", "g3w03c", "g3w03d", "g3w03e", "g3w03f", "g4b", "g4c", "g4d", "g4e", "g4f", "g4g", "g4h", "g4i", "g4j", "g4k", "g4l", "g4m", "g4n", "g4o", "g4p", "g4p0", "g4q", "g4r", "g4s", "g4t", "g4u", "g4v", "g4w", "g4w05a", "g4w05b", "g4w05c", "g4w05d", "g4w05e", "g4w05f", "g4w06a", "g4w06b", "g4w06c", "g4w06d", "g4w06e", "g4w06f", "g4w07a", "g4w07b", "g4w07c", "g4w07d", "g4w07e", "g4w07f", "g4w08a", "g4w08b", "g4w08c", "g4w08d", "g4w08e", "g4w08f", "g4x", "g5", "g5p", "g5w01a", "g5w01b", "g5w01c", "g5w01d", "g5w01e", "g5w01f", "g5w02a", "g5w02b", "g5w02c", "g5w02d", "g5w02e", "g5w02f", "g5w03a", "g5w03b", "g5w03c", "g5w03d", "g5w03e", "g5w03f", "g6", "g6p", "g6w01a", "g6w01b", "g6w01c", "g6w01d", "g6w01e", "g6w01f", "g6w02a", "g6w02b", "g6w02c", "g6w02d", "g6w02e", "g6w02f", "g6w03a", "g6w03b", "g6w03c", "g6w03d", "g6w03e", "g6w03f"]);
 function artThumb(id){ return JUN_ART.has(id) ? "art/th/"+id+".jpg?v="+APP_VER : artURL(id); }
 function artURL(id){ if (JUN_ART.has(id)) return "art/"+id+".jpg?v="+APP_VER; const a=ART[id]; if (!a) return "";
   return ART_URL+"s="+(ART_SEED[id]||1)+"&p="+encodeURIComponent(ART_STYLE+a+(/panda/.test(a)?ART_PANDA:"")+ART_END); }
@@ -2588,7 +2592,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: VOICEVOX:猫使ビィ (credit required by its terms). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261217c"; const VOICE_DIR="voice/";
+const APP_VER="20261222s"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
@@ -3248,7 +3252,10 @@ try{ renderSync(); sync.start(); }catch(e){ console.error("sync init", e); }
 // GATE.on=false keeps it switched off for everyone. To try it: open the page in a private tab with ?preview=1 at the end of the address.
 // Codes are never stored here, only their fingerprints. Pass lengths are in days.
 // =====================================================================
-const GATE={ on:false, line:"https://line.me/R/ti/p/%40262ihitq", promoEnd:"2027-01-31", free:{2:"g2e",4:"g4h"},
+const GATE={ on:false, line:"https://line.me/R/ti/p/%40262ihitq", promoEnd:"2027-01-31",
+  levels:[1,2,3,4,5,6],   // levels on sale
+  free:{1:"g1",2:"g2e",3:"g3",4:"g4h",5:"g5",6:"g6"},   // the free 5-minute lesson of each level
+  pay:{ promo:{m1:"",m3:""}, regular:{m1:"",m3:""} },   // PayPal payment links, one per price. Empty = families apply on LINE
   price:{ promo:{m1:18,m3:32}, regular:{m1:36,m3:64} },
   trial:/*GATE_TRIAL*/["cf75e69f907511985582044a8814e63a4624c8933a7730e15f615681031018a8"], pass:/*GATE_PASS*/{"c0eead51003fabdc36e55856481423b0a300a2b22e907e2bb4a579241f95734b":31,"536641dea7fdce9fe8f39a50b18028c6ca56c95ae39cea97a25275efb39cc27c":31,"d306b5983505fb7e576ec7e4a1d5a81548fd5ebe869d6b4f5479748a36b649c0":31,"48f3d70724491e8e20b1307fa17b952d459f74b681026a3986a692a644bb6fa2":31,"90322ab53b0cce0ff504392323eb989d4c281205b380fd9c4c2ec95dfa5026f5":31,"37f8d525cfddc0416056f71b02a345c1eada4e51f1e301ee007b82763562646f":31,"cb27cf3ec42fd13a367862f4f87d07d897a17e7a2d58e124eaebb73fd135f0ad":31,"636830c8e2e90b5d002f53892bb5af41041d04e5d37a7a369a4d458432f81677":31,"59917dda43c711d50ec189cf84f75d8be4ce8843f0634b2e7d4aca4c44726d8a":31,"5aa76bc36c6cd1c6b0965eef047d2b0c4f6d4fde5a01c075b4ea7976e4d26738":31,"6cef06b21b3fddac2434fb02d1be550d1329edbb6cd306e737b5c76a8c4b1d50":92,"80407d581f98c366f443b21fc16d13a6697441c5c9380a8f79d6a2081bb99a6a":92,"2c6857587dd71fe2317bcd2b901f8e90d334a2ee17cc60b2d2d19e3863aed424":92,"3b08f4c9c3d7ea26ce73d33dc6bc86146034c76a9b25c1547f64a03f03f22959":92,"f1156d1994fc4dac26ca236a03cc5526286cc8aa6ac88ba4ac575eef1387b565":92,"4448ca4b64a5292c31c66127cc80d7f20f23e304f1e59990224bd50a20914272":92,"7d55558b75605606c57ae71f1de010d4d47b703105846eff80803f4e5f1f3e7e":92,"7676ab69954dd995e6834753e62fb2faba9bb667ecb1ed16949b8f1567dfb12c":92,"fcb5d35607de28936ab928e80c6b988a342ccb5670a8624bfda3122e8ade44fa":92,"417cd5b1652a4209798e9f21ff70128687a54dc83cbb2a51eb75460a820d53f4":92,"6f2a712060772ac4daab2def7ade678cb1fb1d1dce6f649704738ace29295064":183,"026420d1764d204c288ea3ee2de05253a9cb2055d805a154bc7f9d6e8256b45a":183,"553d061873ec694842ed005f55828690db3e621cff0e30e2f1f3052f232ed4bf":183,"90f041859babb5ccca2f3af553bc1c10dcf9c72aaa1e2066fe078d3abbb54f63":183,"73020b38d6db64680cf51fd9765b91f4fc71b0304e197caeaf470bc5613c5a84":183} };
 const gq=new URLSearchParams(location.search);
@@ -3274,7 +3281,8 @@ async function gRedeem(raw){
   if (days){
     const used=lsGet("pq.codes",[]), id=h.slice(0,12); if (used.includes(id)) return "code-used";
     const a=gAccess(), base=(a && a.k==="pass" && a.until>Date.now()) ? a.until : Date.now();
-    used.push(id); store.set("pq.codes",used); store.set("pq.access",{k:"pass",until:base+days*86400000,t:Date.now(),days}); return "pass";
+    used.push(id); store.set("pq.codes",used); if (!lsGet("pq.founder",0) && Date.now()<new Date(GATE.promoEnd+"T23:59:59").getTime()+3*86400000) store.set("pq.founder",Date.now());   // 3 days' grace: a code sent on the last day may be typed in later
+    store.set("pq.access",{k:"pass",until:base+days*86400000,t:Date.now(),days}); return "pass";
   }
   return "bad";
 }
@@ -3299,7 +3307,14 @@ function gWireCode(){
     if (r==="trial"||r==="pass"){ gRoute(); gWelcomeIn(r); } else err.textContent=G_MSG[r]||G_MSG.bad; };
   const b=$("gCodeGo"); if (b) b.onclick=go; const i=$("gCodeIn"); if (i) i.onkeydown=e=>{ if (e.key==="Enter") go(); };
 }
-function gWelcomeIn(kind){ try{ rb(kind==="trial" ? "Welcome! Today you get my full 20-minute lesson. Tap ▶ Start 20 min!" : "Welcome to Animal Sensei! Let's read a little every day. 継続は力なり!"); }catch(e){} }
+function gWelcomeIn(kind){ try{ const nx=kind==="trial" ? gNextStory() : null; if (nx){ rstore.set("lastP",nx.id); renderPassageList(); loadPassage(nx.id); showQuiz(); } window.scrollTo(0,0); }catch(e){}   // the trial starts on a new story, not on the free one again
+  try{ rb(kind==="trial" ? "Welcome! Today you get my full 20-minute lesson. Tap ▶ Start 20 min!" : "Welcome to Animal Sensei! Let's read a little every day. 継続は力なり!"); }catch(e){} }
+
+function gStoryName(id){ const p=PASSAGES.find(x=>x.id===id); return p ? esc(p.title.replace(/\s*\(Grade \d\)\s*$/,"")) : ""; }
+function gLevelBtns(){ return [1,2,3,4,5,6].map(n=>GATE.levels.includes(n)
+  ? `<button type="button" data-lv="${n}">Level ${n}<span>小学${n}年生レベル<br>「${gStoryName(GATE.free[n])}」</span></button>`
+  : `<button type="button" disabled>Level ${n}<span>小学${n}年生レベル<br>もうすぐ Coming soon</span></button>`).join(""); }
+function gTerms(){ return `<p class="gsmall">お申し込みは保護者の方がお願いします。<a href="policy/" target="_blank" rel="noopener">利用の決まりと個人情報の扱い</a>をお読みのうえ、お進みください。 For parents: please read our <a href="policy/" target="_blank" rel="noopener">terms and privacy page</a> first.</p>`; }
 
 // 1) first visit
 function gWelcome(){
@@ -3310,11 +3325,12 @@ function gWelcome(){
   <ul class="gl"><li>毎日20分。好きな時間にできます。</li><li>20分なら、お子さまの隣で見てあげられます。</li><li>終わったら、好きなことをしよう。毎日の約束にしやすい長さです。</li><li>ボタンや説明はすべて英語です。英語の方が得意な子どもが、自分で進められます。</li></ul>
   <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日20分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari).</b> A Japanese proverb that means “to keep going is strength.” Small steps taken every day turn into real ability over time. That is why Animal Sensei is built around 20 minutes a day. Keep it up for a year or two, and the difference is big.</p></div>
   <p>まずは<b>5分の無料レッスン</b>から。登録はいりません。お子さまのレベルを選んでください。</p>
-  <div class="glv"><button type="button" data-lv="2">Level 2<span>小学2年生レベル<br>「おばあちゃんの 手紙」</span></button><button type="button" data-lv="4">Level 4<span>小学4年生レベル<br>「二つの ことば」</span></button></div>
-  <p class="gsmall">迷ったら Level 2 から。学年ではなく、今の日本語のレベルで選べます。<br>iPad かパソコンの Safari / Chrome がおすすめです。声に出して読むので、マイクを「許可」してください。</p>
+  <div class="glv">${gLevelBtns()}</div>
+  <p class="gsmall">迷ったら、ひとつ下の Level から。学年ではなく、今の日本語のレベルで選べます。<br>iPad かパソコンの Safari / Chrome がおすすめです。声に出して読むので、マイクを「許可」してください。</p>
+  ${gTerms()}
   <div class="glinks"><button type="button" id="gHave">コードをお持ちの方 ▸</button></div>
   <div id="gHaveBox" hidden><p class="gsmall">LINEで届いたコード、パスのコード、または家庭コード（MACHA-…）を入力してください。</p>${gCodeBox("コード / CODE")}</div>`);
-  $("gate").querySelectorAll(".glv button").forEach(b=>b.onclick=()=>gEnterFree(+b.dataset.lv));
+  $("gate").querySelectorAll(".glv button[data-lv]").forEach(b=>b.onclick=()=>gEnterFree(+b.dataset.lv));
   $("gHave").onclick=()=>{ $("gHaveBox").hidden=false; try{ $("gCodeIn").focus(); }catch(e){} }; gWireCode();
 }
 // 2) the free lesson: one story, Macha reads → the child reads aloud → 3 questions
@@ -3335,17 +3351,20 @@ function gCTA(){
   <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>今日の5分が最初の一歩です。毎日20分を1年、2年と続けた先に、「読める」「書ける」日本語があります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” Today was the first step.</p></div>
   <p><b>LINEで友だち追加</b>すると、20分のフルレッスンを<b>1日無料</b>で体験できるコードが届きます。</p>
   <ul class="gl"><li>読む、書く、カタカナ、漢字チェック。毎日20分で終わります。</li><li>先生の予約も送り迎えもいりません。好きな時間にできます。</li><li>20分なら、お子さまの隣で見てあげられます。</li><li>読むたびに日本の旅マップが進みます。</li></ul>
-  ${gPromo()?`<div class="gsale"><span>🎉 オープン記念</span><b>50%オフ</b><span>2027年1月31日まで</span></div>`:""}
+  ${gSale()?`<div class="gsale"><span>🎉 オープン記念</span><b>50%オフ</b><span>2027年1月31日まで</span></div>`:""}
   ${gLineBtn("LINEで友だち追加して、1日体験コードを受け取る")}
   <p class="gsmall">コードが届いたら、ここに入力してください。</p>${gCodeBox("PANDA-XXXX")}
   <div class="glinks"><button type="button" id="gPlansBtn">料金を見る ▸</button><button type="button" id="gBack">${done?"もう一度読む":"レッスンにもどる"} ▸</button></div>`);
   gWireCode(); $("gBack").onclick=()=>{ gHide(); }; $("gPlansBtn").onclick=()=>gPlans(false, true);
 }
 // 4) tomorrow's preview + passes. blocking=true when the trial or pass has ended
-function gPromo(){ return today()<=GATE.promoEnd; }
+function gSale(){ return today()<=GATE.promoEnd; }   // the opening sale itself
+function gFounder(){ const f=lsGet("pq.founder",0); return !!f && Date.now()<f+365*86400000; }   // joined during the sale: the same price for the first year
+function gPromo(){ return gSale() || gFounder(); }
 function gNextStory(){ const list=visiblePassages(); const nx=list.find(p=>storyStatus(p).st==="new" && !(rp && p.id===rp.id)) || list.find(p=>storyStatus(p).st!=="done" && !(rp && p.id===rp.id)); return nx||null; }
+function gPayBtn(url, name){ return url ? `<a class="gbtn pay" href="${url}" target="_blank" rel="noopener">${name}パスを PayPal で支払う</a>` : ""; }
 function gPlans(blocking, fromCTA){
-  const st=gState(), promo=gPromo(), P=promo?GATE.price.promo:GATE.price.regular, R=GATE.price.regular;
+  const st=gState(), promo=gPromo(), P=promo?GATE.price.promo:GATE.price.regular, R=GATE.price.regular, L=promo?GATE.pay.promo:GATE.pay.regular, online=!!(L.m1&&L.m3);
   let nx=null, stop=null; try{ nx=gNextStory(); }catch(e){} try{ const t=tripState(); stop=TRIP[t.n+1]||null; }catch(e){}
   const title = st==="pass-ended" ? "パスの期間が終わりました" : st==="trial-ended" ? "1日体験、おつかれさまでした！" : fromCTA ? "フルレッスンのパス" : "明日の予告 🎬";
   const u=nx?artURL(nx.id):"";
@@ -3355,14 +3374,16 @@ function gPlans(blocking, fromCTA){
   <h2>${title}</h2>
   ${preview}
   <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日20分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” A little every day adds up to a big difference in a year or two.</p></div>
-  ${promo?`<div class="gsale"><span>🎉 オープン記念</span><b>${off1}%オフ</b><span>2027年1月31日まで</span></div>`:""}
+  ${promo?`<div class="gsale"><span>🎉 オープン記念</span><b>${off1}%オフ</b><span>${gSale()?"2027年1月31日まで":"最初の1年間は記念価格のまま"}</span></div>`:""}
   <div class="gpass">
-    <div>${promo?`<span class="tag">${off1}%オフ</span>`:""}<div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?`通常 <s>$${R.m1}</s>`:"1回払い"}</div></div>
-    <div class="best"><span class="tag">${off3}%オフ · いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?`通常の3か月分 <s>$${R.m1*3}</s> · `:""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div></div>
+    <div>${promo?`<span class="tag">${off1}%オフ</span>`:""}<div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?(gSale()?`2月1日からは $${R.m1}`:`通常 $${R.m1}`):"1回払い"}</div>${gPayBtn(L.m1,"1か月")}</div>
+    <div class="best"><span class="tag">${off3}%オフ · いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?`1か月 $${R.m1} × 3回分とくらべて · `:""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div>${gPayBtn(L.m3,"3か月")}</div>
   </div>
-  <ul class="gl"><li>ボタンや説明はすべて英語。英語の方が得意な子どもが、自分で進められます。</li><li>1日の長さは20分が基本。25分も選べます。</li><li>新しいお話が毎週増えます。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li></ul>
-  ${gLineBtn("LINEで申し込む")}
-  <p class="gsmall">お支払いの確認後、LINEでパスのコードをお送りします。届いたコードをここに入力してください。</p>${gCodeBox("AS3-XXXX-XXXX")}
+  <ul class="gl"><li>ボタンや説明はすべて英語。英語の方が得意な子どもが、自分で進められます。</li><li>1日の長さは20分が基本。25分も選べます。</li><li>新しいお話が毎週増えます。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li>${gSale()?"<li>1月31日までに始めたご家庭は、最初の1年間ずっとこの価格で続けられます。</li>":""}</ul>
+  ${gTerms()}
+  ${online?`<p><b>お支払いのあと</b>、LINEで「支払いました」と、PayPalに登録しているお名前を送ってください。確認して、パスのコードをお送りします。</p>`:""}
+  ${gLineBtn(online?"支払ったことをLINEで知らせる":"LINEで申し込む")}
+  <p class="gsmall">${online?"":"お支払いの確認後、LINEでパスのコードをお送りします。"}届いたコードをここに入力してください。</p>${gCodeBox("AS3-XXXX-XXXX")}
   <div class="glinks">${blocking?"":`<button type="button" id="gClose">${fromCTA?"もどる":"今日はここまで。また明日！"} ▸</button>`}</div>`);
   gWireCode(); const c=$("gClose"); if (c) c.onclick=()=>{ if (fromCTA) gCTA(); else gHide(); };
 }
@@ -3374,14 +3395,14 @@ function gBar(){
   if (s==="pass"){ const left=Math.ceil((gAccess().until-Date.now())/86400000); if (left<=7){ bar.innerHTML=`<span>パスはあと ${left} 日です。継続は力なり！</span><span class="sp"></span><button type="button" id="gbarBtn">パスを続ける ▶</button>`; bar.hidden=false; $("gbarBtn").onclick=()=>gPlans(false); return; } }
   bar.hidden=true;
 }
-// families on a trial or a pass choose Level 2 or Level 4 (the levels that have a full set of stories)
+// families on a trial or a pass choose among the levels on sale
 function gLevels(){
-  const sel=$("gradeSel"); if (sel.dataset.lv) return; sel.dataset.lv="1"; sel.innerHTML=`<option value="2">Level 2</option><option value="4">Level 4</option>`;
-  let ch=false; profiles.forEach((p,i)=>{ const g=p.grade||[2,4][i]||2; if (g!==2 && g!==4){ p.grade=2; ch=true; } }); if (ch) store.set("pq.profiles",profiles); syncGrade();
+  const sel=$("gradeSel"), Ls=GATE.levels; if (sel.dataset.lv) return; sel.dataset.lv="1"; sel.innerHTML=Ls.map(n=>`<option value="${n}">Level ${n}</option>`).join("");
+  let ch=false; profiles.forEach((p,i)=>{ const g=p.grade||[2,4][i]||2; if (!Ls.includes(g)){ p.grade=Ls.filter(n=>n<g).pop()||Ls[0]; ch=true; } }); if (ch) store.set("pq.profiles",profiles); syncGrade();
 }
 function gRoute(){
   if (!gateActive) return; const s=gState(), wasFree=!!gate.free;
-  if (s==="none"){ if (wasFree) return; const g=lsGet("as.gate",null); if (g && g.free){ gEnterFree(g.free, true); if (g.done) gCTA(); } else if (gate.screen!=="welcome") gWelcome(); return; }
+  if (s==="none"){ if (wasFree) return; const g=lsGet("as.gate",null); if (g && GATE.levels.includes(g.free)){ gEnterFree(g.free, true); if (g.done) gCTA(); } else if (gate.screen!=="welcome") gWelcome(); return; }
   gate.free=null; document.body.classList.remove("gfree"); if (s!=="full") gLevels(); gBar(); try{ applyLen(); tick(); }catch(e){}
   if (wasFree){ try{ renderWho(); syncGrade(); renderStars(); renderStamp(); showTab("read"); }catch(e){} }
   if (s==="trial-ended" || s==="pass-ended"){ if (gate.screen!=="wall") gPlans(true); } else if (gate.screen!=="plans") gHide();
