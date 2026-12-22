@@ -3,7 +3,7 @@ import json, re, sys
 from sudachipy import dictionary
 TOK = dictionary.Dictionary().tokenizer()
 KD = json.load(open(__import__('os').environ.get('KANJI_JSON', '/tmp/kd/kanji.json')))  # davidluzgouveia/kanji-data kanji.json
-G4_2020 = set("茨媛岡潟岐熊香佐埼崎滋鹿縄井沖栃奈梨阪阜")
+G4_2020 = set("茨媛岡潟岐熊香佐埼崎滋鹿縄井沖栃奈梨阪阜賀群徳富城")
 def grade(k):
     if k in G4_2020: return 4
     g = (KD.get(k) or {}).get('grade')
