@@ -57,7 +57,7 @@ def check(st):
             r = reading(t[0])
             if r != t[1]: issues.append(f"reading? {t[0]} given {t[1]} sudachi {r}")
     others = [q["q"] for q in st["qs"]] + [o for q in st["qs"] for o in q["opts"]] + [st["write"]["q"], st["write"]["model"]]
-    for s in [text] + others:
+    for s in [text, st["title"]] + others:
         for k in set(KANJI.findall(s)):
             if k not in NOGRADE and grade(k) > lv: issues.append(f"above grade: {k}(G{grade(k)}) in {s[:20]}")
     return text, others, issues
