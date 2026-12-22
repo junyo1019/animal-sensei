@@ -459,7 +459,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <img class="machaImg brandFace" src="macha-face.png?v=20261222w" alt="" aria-hidden="true">
+    <img class="machaImg brandFace" src="macha-face.png?v=20261222x" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -524,7 +524,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <img class="machaImg" src="macha-face.png?v=20261222w" alt="" aria-hidden="true">
+      <img class="machaImg" src="macha-face.png?v=20261222x" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -585,7 +585,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261222w" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261222x" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -3581,7 +3581,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: a child's voice made from the family's own recordings (no outside voice, no credit needed). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261222w"; const VOICE_DIR="voice/";
+const APP_VER="20261222x"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
@@ -4241,7 +4241,7 @@ try{ renderSync(); sync.start(); }catch(e){ console.error("sync init", e); }
 // GATE.on=false keeps it switched off for everyone. To try it: open the page in a private tab with ?preview=1 at the end of the address.
 // Codes are never stored here, only their fingerprints. Pass lengths are in days.
 // =====================================================================
-const GATE={ on:false, line:"https://line.me/R/ti/p/%40262ihitq", promoEnd:"2027-01-31",
+const GATE={ on:true, line:"https://line.me/R/ti/p/%40262ihitq", promoEnd:"2027-01-31",
   levels:[1,2,3,4,5,6],   // levels on sale
   free:{1:"g1",2:"g2e",3:"g3",4:"g4h",5:"g5",6:"g6"},   // the free 5-minute lesson of each level
   pay:{ promo:{m1:"https://www.paypal.com/ncp/payment/FRBR8GJ5LFFF4",m3:"https://www.paypal.com/ncp/payment/AE3EEL32KY64Q"}, regular:{m1:"",m3:""} },   // PayPal payment links, one per price. Empty = families apply on LINE
