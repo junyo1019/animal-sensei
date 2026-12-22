@@ -3505,7 +3505,7 @@ function gPlans(blocking, fromCTA){
   ${promo?`<div class="gsale"><span>🎉 オープン記念</span><b>${off1}%オフ</b><span>${gSale()?"2027年1月31日まで":"最初の1年間は記念価格のまま"}</span></div>`:""}
   <div class="gpass">
     <div>${promo?`<span class="tag">${off1}%オフ</span>`:""}<div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?(gSale()?`2月1日からは $${R.m1}`:`通常 $${R.m1}`):"1回払い"}</div>${gPayBtn(L.m1,"1か月")}</div>
-    <div class="best"><span class="tag">${off3}%オフ · いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?`1か月 $${R.m1} × 3回分とくらべて · `:""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div>${gPayBtn(L.m3,"3か月")}</div>
+    <div class="best"><span class="tag">${off3}%オフ · いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?(gSale()?`2月1日からは $${R.m3}<br>`:`通常 $${R.m3}<br>`)+`1か月 $${R.m1} × 3回分とくらべて · `:""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div>${gPayBtn(L.m3,"3か月")}</div>
   </div>
   <ul class="gl"><li>ボタンや説明はすべて英語。英語の方が得意な子どもが、自分で進められます。</li><li>1日の長さは20分が基本。25分も選べます。</li><li>新しいお話が毎週増えます。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li>${gSale()?"<li>1月31日までに始めたご家庭は、最初の1年間ずっとこの価格で続けられます。</li>":""}</ul>
   ${gTerms()}
