@@ -1,6 +1,6 @@
 // Animal Sensei: Macha's story voice. Turns one Japanese sentence into natural speech (MeloTTS on Cloudflare Workers AI, MIT license).
 // Each sentence is made once and then kept in Workers KV (binding AUDIO), so every later play is instant.
-// Bindings: AI (Workers AI), AUDIO (KV namespace animal-sensei-audio). Only answers the Animal Sensei page.
+// Bindings: AI (Workers AI), AUDIO (KV namespace animal-sensei-audio). Secret OPENAI_KEY for /img3 (optional IMG3_DAILY limit). Only answers the Animal Sensei page.
 const A = "https://junyo1019.github.io";
 async function key(t) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
@@ -54,6 +54,26 @@ export default {
           const z = new Response(f);
           const r = await e.AI.run("@cf/black-forest-labs/flux-2-klein-4b", { multipart: { body: z.body, contentType: z.headers.get("content-type") } });
           a = Uint8Array.fromBase64(r.image).buffer; await e.AUDIO.put(k, a);
+        }
+        return new Response(a, { headers: { ...H, "content-type": "image/jpeg", "x-key": k, "access-control-expose-headers": "x-key", "cache-control": "public, max-age=31536000, immutable" } });
+      }
+      if (u.pathname === "/img3") {   // ChatGPT's picture AI (OpenAI image edits, needs secret OPENAI_KEY): r, r1, r2, r3 = /ref pictures to follow (Macha's sheet); q = low|medium|high; made once, then kept in KV
+        const P = u.searchParams, p = (P.get("p") || "").slice(0, 3000), sz = P.get("size") || "1536x1024", ql = P.get("q") || "medium", m = P.get("m") || "gpt-image-2", s = P.get("s") || "1";
+        const refs = ["r", "r1", "r2", "r3"].map((n) => P.get(n) || "").filter((v) => v.startsWith("ref:") || v.startsWith("i3:")), rf = refs.join(",");
+        if (!p) return Response.json({ ok: 1, openai: !!e.OPENAI_KEY }, { headers: H });
+        const k = "i3:" + (await key([p, sz, ql, m, s, rf].join("|")));
+        let a = await e.AUDIO.get(k, { type: "arrayBuffer" });
+        if (!a) {
+          if (!e.OPENAI_KEY) return Response.json({ error: "OPENAI_KEY is not set" }, { status: 503, headers: H });
+          const day = "n3:" + new Date().toISOString().slice(0, 10), n = +((await e.AUDIO.get(day)) || 0);
+          if (n >= +(e.IMG3_DAILY || 300)) return Response.json({ error: "daily picture limit reached" }, { status: 429, headers: H });   // keeps a stranger from spending the OpenAI credit
+          await e.AUDIO.put(day, String(n + 1), { expirationTtl: 172800 });
+          const f = new FormData(); f.append("model", m); f.append("prompt", p); f.append("size", sz); f.append("quality", ql); f.append("output_format", "jpeg"); f.append("output_compression", "85");
+          for (let i = 0; i < refs.length; i++) { const b = await e.AUDIO.get(refs[i], { type: "arrayBuffer" }); if (b) f.append("image[]", new Blob([b], { type: refs[i].startsWith("ref:") ? "image/png" : "image/jpeg" }), "ref" + i + (refs[i].startsWith("ref:") ? ".png" : ".jpg")); }
+          const r = await fetch("https://api.openai.com/v1/images/edits", { method: "POST", headers: { authorization: "Bearer " + e.OPENAI_KEY }, body: f });
+          const j = await r.json();
+          if (!r.ok || !j.data || !j.data[0]) return Response.json({ error: (j.error && j.error.message) || "OpenAI error " + r.status }, { status: 502, headers: H });
+          a = Uint8Array.fromBase64(j.data[0].b64_json).buffer; await e.AUDIO.put(k, a);
         }
         return new Response(a, { headers: { ...H, "content-type": "image/jpeg", "x-key": k, "access-control-expose-headers": "x-key", "cache-control": "public, max-age=31536000, immutable" } });
       }
