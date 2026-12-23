@@ -1,0 +1,151 @@
+/* The treehouse look: a house grown out of a tree, after Gaudi. Loaded after the styles in index.html.
+   Rules: no straight boxes (stones, arches, waves), brown outlines like the drawing, broken-tile mosaic as the only pattern.
+   The text children read and copy stays in Klee One (--model): its shapes are the ones taught at school. */
+:root,:root[data-theme="light"]{
+  --bg:#F8E9C6; --paper:#FFFBEF; --ink:#40281A; --muted:#7C5E43; --line:#E2C793;
+  --sun:#FFC23D; --sun-ink:#4A2C10; --sea:#17777C; --ok:#2F8A4C; --warn:#D9562B;
+  --bubble:#FFF0BF; --guide:#CDBB98;
+  --wood:#5E3A20; --wood2:#8A5A34; --sky:#BFE6E4; --edge:#5E3A20; --lift:#D9B679;
+  --display:"Sansita Swashed","Kiwi Maru","Hiragino Maru Gothic ProN",cursive;
+  --body:"Grandstander","Kiwi Maru","Hiragino Maru Gothic ProN",system-ui,sans-serif;
+  --stone:34px 24px 38px 26px / 26px 36px 24px 34px;
+  --slab:46px 30px 52px 34px / 34px 50px 32px 48px;
+  --pic-w:url(wide-day.webp); --pic-t:url(tall-day.webp);
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#1B2444; --paper:#2A3560; --ink:#FBF0D5; --muted:#C3C3DC; --line:#4B588C; --sun:#FFC94D; --sun-ink:#4A2C10; --sea:#7FD6C6; --ok:#4DB277; --warn:#FF9466;
+  --bubble:#3B4474; --guide:#5A6798; --sky:#435894; --edge:#0F1530; --lift:#111838; --wood2:#A67B52; --pic-w:url(wide-night.webp); --pic-t:url(tall-night.webp) } }
+:root[data-theme="dark"]{
+  --bg:#1B2444; --paper:#2A3560; --ink:#FBF0D5; --muted:#C3C3DC; --line:#4B588C; --sun:#FFC94D; --sun-ink:#4A2C10; --sea:#7FD6C6; --ok:#4DB277; --warn:#FF9466;
+  --bubble:#3B4474; --guide:#5A6798; --sky:#435894; --edge:#0F1530; --lift:#111838; --wood2:#A67B52; --pic-w:url(wide-night.webp); --pic-t:url(tall-night.webp) }
+
+body{--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));padding-top:0;overflow-x:clip;font-weight:600}
+.brand h1{font-weight:800;font-size:27px;letter-spacing:0}
+.brand small{letter-spacing:.02em;font-size:13px;font-weight:600;color:var(--ink)}
+
+/* ---- the sky with the name and the settings, as pebbles */
+.top{background:var(--sky);margin:0 calc(-1*var(--gr)) 0 calc(-1*var(--gl));padding:calc(10px + env(safe-area-inset-top,0px)) var(--gr) 10px var(--gl)}
+.who,.grade,.stamp.half,.stars,#syncChip,#openSafari{background:var(--paper);border:2.5px solid var(--edge);border-radius:var(--stone);color:var(--ink);min-height:44px}
+.top{gap:8px}.brand{gap:8px}.grade>span{display:none}.grade{padding:4px}.stars{padding:4px 14px;font-size:0}.stars m-i{font-size:16px}#syncChip{font-size:14px;padding:8px 12px;box-shadow:none}
+.stars b{margin-left:6px}.stars b{font-family:var(--display)}
+.who button,.grade select{border-radius:22px 16px 24px 18px/18px 24px 16px 22px;color:var(--ink);font-family:var(--body);min-height:34px}
+.who button{padding:6px 12px}.who button[aria-pressed="true"]{color:var(--sun-ink)}
+.grade{color:var(--ink)}.grade select{background:#17777C;color:#fff}
+.stamp.half{font-family:var(--body);font-weight:600}
+
+/* ---- the house */
+.tree{margin:0 calc(-1*var(--gr)) 0 calc(-1*var(--gl));background:linear-gradient(var(--sky),var(--sky) 40%,var(--bg))}
+.house{--sw:1600;--sh:720;position:relative;aspect-ratio:1600/720;width:100%;container-type:inline-size;background:var(--pic-w) center/100% 100%}
+.tabs{display:contents}
+/* --x --y: middle of the room and its floor, --w --h: its size, all in the units of the picture (ROOMS in tools/tree_scene.py) */
+.r-trip{--x:262;--y:462;--w:226;--h:250}.r-read{--x:606;--y:512;--w:330;--h:310}.r-write{--x:1012;--y:490;--w:310;--h:296}.r-kanji{--x:1352;--y:452;--w:236;--h:250}
+.house .room{--u:calc(100cqw/var(--sw));position:absolute;left:calc((var(--x) - var(--w)*.29)*var(--u));top:calc((var(--y) - var(--h)*.745)*var(--u));
+  width:calc(var(--w)*.58*var(--u));height:calc(var(--h)*.68*var(--u));padding:calc(var(--h)*.10*var(--u)) 2px 0;margin:0;background:none;border:0;
+  border-radius:50% 50% 6px 6px/78% 78% 6px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(5*var(--u));color:#40281A;cursor:pointer;transition:transform .18s}
+.house .room .ic{font-size:calc(var(--w)*.20*var(--u));line-height:1;display:block}
+.house .room .ic m-i{display:block}
+.house .room m-i{color:#17633A!important;--iy:#FFC23D}
+.house .room .tx{display:block;flex:none;text-align:center}
+.house .room b{display:block;font:800 max(15px,calc(var(--w)*.135*var(--u)))/1.02 var(--display)}
+.house .r-trip b,.house .r-kanji b{font-size:max(14px,calc(28*var(--u)));max-width:min-content;margin:auto}
+/* the name plate under the door */
+.house .sign{position:absolute;left:50%;top:calc(100% + var(--h)*.045*var(--u));transform:translateX(-50%) rotate(-1.5deg);white-space:nowrap;background:#8A5A34;color:#FFF6E2;border:2.5px solid #5E3A20;
+  border-radius:16px 11px 18px 12px/12px 17px 11px 16px;padding:.22em .7em .16em;font:600 max(13px,calc(22*var(--u)))/1.25 var(--body)}
+.house .sign m-i{color:#FFF6E2!important;width:1.1em;height:1.1em;vertical-align:-.15em}
+.house .room[aria-selected="true"]{background:none;color:#40281A}
+.house .room[aria-selected="true"] .sign{background:#FFC23D;color:#4A2C10}
+.house .room[aria-selected="true"]::before{content:"";position:absolute;inset:calc(6*var(--u)) calc(var(--w)*.028*var(--u)) calc(2*var(--u));border-radius:inherit;box-shadow:inset 0 0 0 3px #FFC23D,inset 0 0 calc(34*var(--u)) #FFD25E}
+.house .room>*{position:relative}.house .room>.tx{position:static}
+.house .room>button{position:absolute;inset:0 0 calc(var(--h)*-.2*var(--u));z-index:2;font-size:0;border-radius:inherit;opacity:1}
+.house .room>button *{display:none}
+.house .room:focus-visible,.house .room>button:focus-visible{outline:4px solid #FFC23D;outline-offset:3px}
+@media (hover:hover){.house .room:hover{transform:translateY(-3px) scale(1.03)}}
+.house .room:active{transform:scale(.96)}
+@media (max-width:699px){
+  .house{--sw:800;--sh:960;aspect-ratio:800/960;background-image:var(--pic-t)}
+  .r-trip{--x:206;--y:366;--w:246;--h:224}.r-kanji{--x:594;--y:346;--w:246;--h:224}.r-read{--x:212;--y:768;--w:316;--h:276}.r-write{--x:592;--y:750;--w:304;--h:268}
+  .house .r-trip,.house .r-kanji{padding-top:calc(var(--h)*.12*var(--u));gap:1px}.house .r-trip .ic,.house .r-kanji .ic{font-size:calc(var(--w)*.145*var(--u))}
+}
+body.gfree .tree{display:none}
+@media (prefers-reduced-motion:reduce){.house .room{transition:none}}
+
+/* ---- stones, slabs and buttons */
+.chip,.nav button,.tools button,.clock .ctl button,.ai,.kqopts button,.qs .opts button,.helper .opts button{border:2.5px solid var(--edge);border-radius:var(--stone);background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--lift);min-height:44px;font-family:var(--body);font-weight:600}
+.kqopts button,.qs .opts button,.helper .opts button{font-family:var(--model)}
+.chip:active,.nav button:active,.tools button:active,.clock .ctl button:active,.kqopts button:active,.qs .opts button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--lift)}
+.chip.go,.tools .go,.clock .ctl .go{background:var(--sun);color:var(--sun-ink);font-family:var(--display);font-weight:700;font-size:18px;box-shadow:0 4px 0 #C98412}
+.chip[aria-pressed="true"]{background:#17777C;color:#fff}
+.chip.ok{background:var(--ok);color:#fff}
+.quiz,.reader,.qs,.write,.addbox,.report,.model,.pad,.grid,.syncbox,.safari{background:var(--paper);border:3px solid var(--edge);border-radius:var(--slab);box-shadow:0 6px 0 var(--lift);padding:20px;margin-bottom:18px}
+.quiz h2,.qs h2,.write h2,.addbox h2,.grid h2{font-size:22px;letter-spacing:0;color:var(--ink);font-weight:700}
+.plan{background:none;color:var(--ink);padding:0;font-family:var(--body);font-weight:600;font-size:15px}
+.bubble,.helper,.dict{border:2.5px solid var(--edge);border-radius:var(--stone)}
+.bubble::before{border-bottom-color:var(--edge);top:-11px}
+.steps{font-family:var(--body)}.steps .step{border-radius:var(--stone);background:var(--bg);color:var(--ink)}.steps .step.on{background:#17777C;color:#fff}
+.sq,.wcell,.wboard{border:3px solid var(--edge);border-radius:26px 20px 28px 22px/22px 28px 20px 26px}
+.cells button{border-radius:16px 12px 18px 13px/13px 18px 12px 16px;color:var(--ink)}
+.cells.words button.kata{background:#CFEAE6;color:#0F5A5E}
+.wmode{background:none}.wmode span{color:var(--ink);font-size:18px}
+.passage{color:var(--ink)}
+
+/* ---- the timer: a plank with a round window; the time grows along a vine */
+.clock{--tc:#17777C;background:var(--paper);border:3px solid var(--edge)!important;border-radius:var(--slab);box-shadow:0 6px 0 var(--lift);margin:14px 0 18px;padding:12px 22px}
+.clock .face .pie{border-radius:50%!important;padding:9px;width:clamp(68px,8vw,92px);height:clamp(68px,8vw,92px);border-radius:50%;background:url(mosaic.webp) center/120px;border:3px solid var(--wood)}
+.clock .pie .pbg{fill:#FFF6DC}.clock .pie .pring{stroke:#5E3A20;stroke-width:2}
+.clock .big{font-weight:800;font-family:var(--display);letter-spacing:.01em;font-size:clamp(44px,6vw,66px)}
+.clock .lbl{letter-spacing:.01em;opacity:1;color:var(--muted);font-size:14px;font-weight:600}
+.clock .bar,.sprog .bar{height:14px;background:var(--wood2);border:2.5px solid var(--edge);border-radius:12px 7px 13px 8px/8px 12px 7px 13px;overflow:hidden}
+.clock .bar i,.sprog .bar i,.progress .bar{background:linear-gradient(#A6D66A,#4FA557);border-radius:0 9px 9px 0}
+.progress{height:14px;background:var(--line);border:2.5px solid var(--edge);border-radius:12px 7px 13px 8px/8px 12px 7px 13px}
+.clock.low .bar i,.clock.over .bar i{background:var(--tc)}
+.clock .marks span:not(.on){filter:none;opacity:1}.clock .marks span:not(.on) m-i{color:var(--wood);--iy:#FFF6DC}
+
+/* ---- the stories hang from a branch, each in a chain arch like the doors of the house */
+.rtop{margin:4px 0 14px}
+.sprog{margin:0;font-weight:600;font-size:15px;position:relative;z-index:2;display:block}
+.sprog>span:first-child{display:block;margin:0 0 6px}
+.sprog .bar{display:block;height:20px;margin:0 calc(-1*var(--gr)) 0 calc(-1*var(--gl));border-radius:0;border-inline:0;background:linear-gradient(#A8713F,#7A4C29)}
+.scards{gap:18px;padding:22px 4px 14px;margin-bottom:14px;align-items:stretch}
+.scard{flex-basis:186px;border:3px solid var(--edge);border-radius:93px 93px 30px 24px/104px 104px 26px 30px;padding:9px 9px 14px;box-shadow:0 5px 0 var(--lift);font-weight:600;gap:7px;color:var(--ink)}
+.scard::before,.scard::after{content:"";position:absolute;top:-24px;height:46px;width:4px;background:repeating-linear-gradient(#B98A55 0 4px,#7A4C29 4px 7px);border-radius:2px;z-index:-1}
+.scard::before{left:44px}.scard::after{right:44px}
+.scards{isolation:isolate}
+.scard .th{border-radius:80px 80px 12px 12px/88px 88px 12px 12px;aspect-ratio:1/1;object-position:center}
+.scard .t{word-break:keep-all;overflow-wrap:anywhere;font-family:var(--body);font-size:17px;padding:0 7px}.scard:not(:has(.th)) .t{padding:44px 14px 0;text-align:center}
+.scard .st,.scard .bd{margin-inline:7px}.scard .st{margin-top:auto}.scard .st span{filter:none;opacity:.45}
+.scard .bd{background:var(--bg);font-size:13px;border-radius:var(--stone);padding:3px 12px}
+.scard[data-st="part"],.scard[data-st="done"]{border-color:var(--edge)}
+.scard[aria-current="true"]{background:#FFE08A;color:#40281A;box-shadow:0 5px 0 #C98412}.scard[aria-current="true"] m-i{color:#17633A}.scard[aria-current="true"] .bd{background:#FFFBEF;color:#40281A}
+.snum{background:#17777C;border:2.5px solid #FFF6E2;box-shadow:0 0 0 2.5px var(--edge);left:50%;top:-9px;transform:translateX(-50%);height:32px;line-height:27px;font-size:18px}
+.storyart{border:3px solid var(--edge);border-radius:50% 50% 26px 26px/22% 22% 26px 26px;box-shadow:none}
+.artFaces{border-radius:50% 50% 26px 26px/22% 22% 26px 26px}
+.artWrap .snum{line-height:35px;left:50%;top:-14px;transform:translateX(-50%)}.artWrap{margin-top:20px}
+
+/* ---- windows that open over the page */
+.trip,.kq{background:rgba(38,24,14,.62)}
+.tripp,.kqp{border:4px solid #5E3A20;border-radius:58px 40px 62px 44px/44px 60px 42px 58px;padding:26px;box-shadow:0 0 0 10px #F4E6C8,0 0 0 13px #5E3A20}
+.tripp{background:#FFFBEF;color:#40281A}
+.trip,.kq{padding:28px}
+.tripmap{border:3px solid #5E3A20;border-radius:var(--slab)}
+.tripnow{background:#FFF0BF;border:2.5px solid #5E3A20;border-radius:var(--stone)}.tripnow .next{color:#17777C}
+.tripside h2{flex-wrap:wrap}
+.pass button{border:2px solid #C9A36B;border-radius:18px 13px 20px 14px/14px 20px 13px 18px;color:#40281A}
+.tripp .chip{background:#FFFBEF;color:#40281A;border-color:#5E3A20;box-shadow:0 4px 0 #D9B679}
+.kqopts button{font-size:28px}.kqdots i.now{outline-color:#17777C}
+.kqsent .tw{border-color:#5E3A20;border-radius:var(--stone)}
+
+/* ---- the entry pages */
+#gate{background:var(--bg)}
+#gate .gcard{border:3px solid var(--edge);border-radius:var(--slab);box-shadow:0 6px 0 var(--lift)}
+#gate .ghead h1{font-weight:800}#gate .ghead small{font-family:var(--body);letter-spacing:0}
+#gate .glv button,#gate .gcode button,#gate .gbtn{border-radius:var(--stone)}
+@media (max-width:699px){
+  .top{gap:7px}.brand{flex:1 1 170px}.brand h1{font-size:min(23px,6vw)}.brandFace{width:38px;height:38px}.stamp.half{padding:4px 10px;font-size:12.5px;gap:4px}#syncChip{order:1;font-size:12.5px;padding:6px 9px}.brand{order:0}.who,.grade,.stamp,.stars{order:2}
+  .who button{padding:6px 11px}.top{justify-content:flex-start}
+  .quiz,.reader,.qs,.write,.addbox,.report,.model,.pad,.grid{padding:16px 14px;border-radius:34px 24px 38px 28px/28px 38px 24px 34px}
+  .trip,.kq{padding:18px}.tripp,.kqp{padding:18px 14px;border-radius:38px 28px 42px 30px/30px 40px 28px 38px;box-shadow:0 0 0 6px #F4E6C8,0 0 0 9px #5E3A20}
+  .who button{font-size:13px}.stamp button{padding-inline:0}
+  .scard{flex-basis:164px;border-radius:82px 82px 28px 22px/92px 92px 24px 28px}
+}
+.who button[aria-pressed="true"] input{color:var(--sun-ink)}
+@media (max-width:380px){.brand small{display:none}.brand h1{font-size:20px;white-space:nowrap}.brand{flex-basis:150px}}

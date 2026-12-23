@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#EEF5EC"><meta name="apple-mobile-web-app-title" content="アニマル先生"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="macha-icon.png?v=4"><link rel="icon" type="image/png" href="favicon.png?v=4"><style>:root{color-scheme:light}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Animal Sensei</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&family=Klee+One:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&family=Klee+One:wght@600&family=Sansita+Swashed:wght@600;700;800&family=Grandstander:wght@600;800&family=Kiwi+Maru:wght@500&display=swap">
 <style>
 /* Layout: one-screen practice board. Left = the model character and the coach's bubble, right = the writing square. 46-character map below. */
 :root{
@@ -472,13 +472,14 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 .kqconf i m-i{display:block}
 :root .kqcard .ic m-i,:root .tripcard m-i,:root .tripp m-i{color:#17633A}   /* these cards stay light in the dark theme */
 </style>
+<link rel="stylesheet" href="tree/tree.css?v=20261223c">   <!-- the treehouse look: everything about it is in tree/ -->
 
 <div id="gbar" hidden></div>
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
     <img class="machaImg brandFace" src="macha-brand.png?v=20261223b" alt="" aria-hidden="true">
-    <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
+    <div><h1>Animal Sensei</h1><small>Your Japanese teacher</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
   <label class="grade"><span>Japanese</span><select id="gradeSel" aria-label="Japanese grade"><option value="1">1st Grade</option><option value="2">2nd Grade</option><option value="3">3rd Grade</option><option value="4">4th Grade</option><option value="5">5th Grade</option><option value="6">6th Grade</option></select></label>
@@ -507,6 +508,17 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 <div class="trip" id="trip" hidden role="dialog" aria-label="Japan Trip"><div class="tripp" id="tripp"></div></div>
 <div class="kq" id="kq" hidden role="dialog" aria-label="Kanji Check"><div class="kqp" id="kqp"></div></div>
 <div class="kqconf" id="kqConf"></div>
+<!-- the treehouse: one room for each thing to do. The picture is tree/*.webp, the places are in tree/tree.css -->
+<div class="tree" id="tree">
+  <div class="house">
+  <div class="room r-trip" id="tripCard"><span class="ic" id="tripCardIc"></span><span class="tx" id="tripCardTx"><b>Japan Trip</b></span><button id="tripOpen" type="button" aria-label="Japan Trip: open the map"></button></div>
+  <nav class="tabs" role="tablist">
+    <button class="room r-read" role="tab" id="tabRead" aria-selected="true" type="button"><span class="ic">📖</span><span class="tx"><b>Read</b><span class="sign" lang="ja">よむ</span></span></button>
+    <button class="room r-write" role="tab" id="tabWrite" aria-selected="false" type="button"><span class="ic">✏️</span><span class="tx"><b>Write</b><span class="sign" lang="ja">かく</span></span></button>
+  </nav>
+  <div class="room r-kanji" id="kqCard"><span class="ic">🎯</span><span class="tx" id="kqCardTx"><b>Kanji Check</b></span><button id="kqStart" type="button">▶ Start</button></div>
+  </div>
+</div>
 <div class="clock" id="clock" aria-live="off">
   <div class="face"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pring" cx="18" cy="18" r="17"/></svg><div><div class="lbl" id="clockLbl">TODAY · 25 MIN</div><div class="big" id="clockBig">25:00</div></div></div>
   <div class="steps" id="clockSteps" hidden></div>
@@ -514,10 +526,6 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
   <div class="barwrap"><div class="bar"><i id="clockBar"></i></div><div class="marks" id="clockStars"></div></div>
 </div>
 <div class="tbanner" id="tBanner" aria-live="polite" hidden></div>
-<nav class="tabs" role="tablist">
-  <button role="tab" id="tabRead" aria-selected="true" type="button">📖 Read</button>
-  <button role="tab" id="tabWrite" aria-selected="false" type="button">✏️ Write</button>
-</nav>
 
 <div id="writeTab" hidden>
 <div class="wmode" id="wmode"><span id="wmInfo">Today's words</span></div>
@@ -579,8 +587,6 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
     </div>
     <div class="plan" id="plan"></div>
   </div>
-  <div class="tripcard" id="tripCard"><div class="ic" id="tripCardIc"></div><div class="tx" id="tripCardTx"><b>Japan Trip</b></div><button class="chip go" id="tripOpen" type="button">🗾 Map</button></div>
-  <div class="kqcard" id="kqCard"><div class="ic">🎯</div><div class="tx" id="kqCardTx"><b>Kanji Check</b>5 quick questions</div><button class="chip go" id="kqStart" type="button">▶ Start</button></div>
   <div class="sprog" id="storyProg"></div>
   <div class="scards" id="storyCards" aria-label="Stories"></div>
 
@@ -3142,7 +3148,9 @@ function showTab(name){
   if (!w){ renderPassageList(); loadPassage(pickPassageId()); showQuiz(); }
   else { if (!rp){ renderPassageList(); loadPassage(pickPassageId()); } setWMode("story"); requestAnimationFrame(size); }
 }
-$("tabWrite").onclick=()=>showTab("write"); $("tabRead").onclick=()=>{ showTab("read"); autoRead(); };
+// from a room of the treehouse down to the work itself (the timer stays at the top)
+function toWork(){ glideBy($("tree").getBoundingClientRect().bottom-4, 600); }
+$("tabWrite").onclick=()=>{ showTab("write"); toWork(); }; $("tabRead").onclick=()=>{ showTab("read"); toWork(); autoRead(); };
 
 
 // ---------- passages
@@ -3262,7 +3270,7 @@ function tripState(){ const t=rstore.get("trip",null); if (t) return t;
 function tripAt(t){ return TRIP[Math.max(0,Math.min(TRIP.length-1,t.n))]; }
 function renderTripCard(){
   const tx=$("tripCardTx"); if (!tx) return; try{ $("tripCardIc").innerHTML=tripFace(tripIcon()); }catch(e){} const t=tripState(), c=tripAt(t), nx=TRIP[t.n+1], doneToday=t.last===today();
-  tx.innerHTML=`<b>Japan Trip · stop ${t.n+1} of ${TRIP.length}${t.lap>1?" · lap "+t.lap:""}</b>${tripPic(c)} <span class="jp" lang="ja">${c[0]}</span> (${c[1]}) ${doneToday?"· ✔ arrived today!":(nx?`· Finish today's reading to go to <span class="jp" lang="ja">${nx[0]}</span> ${tripPic(nx)}`:"· Finish today's reading to complete the trip! 🎉")}<div class="bar"><i style="width:${Math.round((t.n+1)/TRIP.length*100)}%"></i></div>`;
+  tx.innerHTML=`<b>Japan Trip</b><span class="sign"><span lang="ja">${c[0]}</span> ${doneToday?"✔":t.n+1+"/"+TRIP.length}</span>`;
 }
 function tripSVG(t, from){
   const land=TRIP_LAND.map(poly=>`<polygon points="${poly.map(p=>TX(p[0]).toFixed(1)+","+TY(p[1]).toFixed(1)).join(" ")}" fill="#BFE3B4" stroke="#7DB86E" stroke-width="2" stroke-linejoin="round"/>`).join("");
@@ -3352,9 +3360,8 @@ function kqRecord(w, r, ok){
 }
 function renderKqCard(){
   const tx=$("kqCardTx"), btn=$("kqStart"); if (!tx) return; const d=rstore.get("kqDays",{})[today()], sk=kqStreak(), m=kqMastered();
-  const extra=`${sk?` · 🔥 ${sk} day${sk>1?"s":""} in a row`:""}${m?` · 🏅 ${m} kanji mastered`:""}`;
-  if (d){ tx.innerHTML=`<b>Kanji Check ✔ ${d.score} pts</b>Done today${extra}. Play again for practice?`; btn.textContent="↻ Play again"; }
-  else { tx.innerHTML=`<b>Kanji Check</b>${KQ_N} quick questions${extra}`; btn.textContent="▶ Start"; }
+  tx.innerHTML=`<b>Kanji Check</b><span class="sign">${d?`✔ ${d.score} pts`:sk?`🔥 ${sk} day${sk>1?"s":""}`:`${KQ_N} questions`}</span>`;
+  btn.textContent=d?"Kanji Check: play again":"Kanji Check: start"; btn.title=m?`${m} kanji mastered`:"";
 }
 // sounds: small tones made in the page, no files needed
 let kqAC=null;
