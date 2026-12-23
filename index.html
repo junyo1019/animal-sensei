@@ -117,9 +117,13 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .model .say .qtext{font-family:var(--model);font-size:22px;line-height:1.6;color:var(--ink);display:block;text-align:left}
 .model .ch.q{font-size:clamp(64px,10vw,96px)}
 /* the timer: only the number and the ring that runs down, no box */
-.clock{--tc:#2563EB;position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:0 0 12px}
+.clock{--tc:#2563EB;position:relative;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:0 0 12px}
 .clock.low{--tc:#EA7A00}.clock.over{--tc:#D32F2F}
-.clock .face{position:relative;flex:none;width:84px;height:84px}
+.clock .face{flex:none;width:84px;height:84px}   /* keeps the place while the ring floats */
+.clock .dial{position:relative;width:84px;height:84px}
+/* scrolled away from the top: the ring follows in the corner. Bottom right, because the line being read is kept above the lowest 110px. Taps go through to the words below it */
+.clock .dial.float{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;pointer-events:none;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px var(--paper),0 4px 16px rgba(0,0,0,.28);animation:dialin .2s ease-out}
+@keyframes dialin{from{opacity:0;transform:scale(.6)}}
 .clock .pie{display:block;width:100%;height:100%}
 .clock .pie .pbg{fill:color-mix(in srgb,var(--ink) 12%,var(--paper))}
 .clock .pie .pfill{fill:none;stroke:var(--tc);stroke-width:17;transition:stroke-dasharray 1s linear}
@@ -129,7 +133,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .clock.low .big{color:var(--tc)}
 .clock.over .big{color:var(--tc);animation:blink 1s steps(2,start) infinite}
 @keyframes blink{to{opacity:.55}}
-@media (prefers-reduced-motion:reduce){.clock.over .big{animation:none}}
+@media (prefers-reduced-motion:reduce){.clock.over .big,.clock .dial.float{animation:none}}
 .clock .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* for screen readers */
 .clock .steps{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .clock .st{display:flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:14px;background:var(--bg);font-size:13px;font-weight:800;color:var(--muted);min-width:76px}
@@ -148,7 +152,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .tbanner .ts{white-space:nowrap}
 @media (max-width:560px){.tbanner{top:30%;padding:14px 18px}}
 @keyframes tban{0%{opacity:0;transform:translateX(-50%) scale(.7)}12%{opacity:1;transform:translateX(-50%) scale(1.06)}20%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(.96)}}
-@media (max-width:560px){.clock .ctl button{padding:8px 12px}}
+@media (max-width:560px){.clock .ctl button{padding:8px 12px}.clock .dial.float{width:70px;height:70px}.clock .dial.float .big{font-size:28px}.clock .dial.float .big.sec{font-size:18px}}
 @media (max-width:380px){.clock{gap:8px}.clock .ctl{gap:4px}.clock .ctl button{padding:8px 9px}}
 .stamp{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#FDE0DC;color:#B3261E;font-family:var(--display);font-weight:700;font-size:15px;border:2px solid #B3261E;transform:rotate(-3deg)}
 .stamp.half{background:var(--paper);color:var(--muted);border-color:var(--line);transform:none}
@@ -500,7 +504,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 <div class="kq" id="kq" hidden role="dialog" aria-label="Kanji Check"><div class="kqp" id="kqp"></div></div>
 <div class="kqconf" id="kqConf"></div>
 <div class="clock" id="clock" aria-live="off">
-  <div class="face"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pmid" cx="18" cy="18" r="12"/></svg><div><div class="lbl" id="clockLbl">TODAY · 25 MIN</div><div class="big" id="clockBig">25:00</div></div></div>
+  <div class="face"><div class="dial" id="clockDial"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pmid" cx="18" cy="18" r="12"/></svg><div><div class="lbl" id="clockLbl">TODAY · 25 MIN</div><div class="big" id="clockBig">25</div></div></div></div>
   <div class="steps" id="clockSteps" hidden></div>
   <div class="ctl"><button type="button" class="go" id="clockStart">▶ Start 25 min</button><select id="lenSel" hidden aria-label="Lesson length" style="font:inherit;font-weight:800;border-radius:999px;padding:8px 12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)"><option value="20">20 min</option><option value="25">25 min</option></select><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockPause" hidden>⏸ Pause</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
 </div>
@@ -3096,8 +3100,10 @@ function timeMarksWarm(){}
 function timeMarksCheck(){ if (!clk || clk.paused) return; const el=TOTAL_MIN*60-totalLeft(); clk.ms=clk.ms||{}; let ch=false;
   for (const m of tMarks()){ if (el>=m*60 && !clk.ms[m]){ clk.ms[m]=1; ch=true; if (el-m*60<20) timeMark(m); } }   /* a star that was passed while the app was closed lights up quietly */
   if (ch) store.set("pq.clock",clk); }
+function dialFloat(){ const f=$("clockDial").parentElement.getBoundingClientRect(); $("clockDial").classList.toggle("float", f.height>0 && f.bottom<f.height*0.4); }   /* the time left stays in sight wherever the page is scrolled */
+window.addEventListener("scroll",dialFloat,{passive:true}); window.addEventListener("resize",dialFloat);
 function tick(){
-  renderPie();
+  renderPie(); dialFloat();
   const c=$("clock"); if (!clk){ $("clockBig").textContent=fmtMin(TOTAL_MIN*60); $("clockBig").classList.remove("sec"); $("clockLbl").textContent=`TODAY · ${TOTAL_MIN} MIN`; c.className="clock"; renderSteps(); return; }
   const tl=totalLeft(), sl=stepLeft(), p=PLAN[clk.step];
   $("clockBig").textContent=fmtMin(tl); $("clockBig").classList.toggle("sec",tl>0&&tl<=59); $("clockLbl").textContent=clk.paused?"PAUSED · tap ▶ Resume":tl>0?"FOCUS TIME · LEFT":"TIME'S UP";
