@@ -420,7 +420,7 @@ textarea{width:100%;font:inherit;font-family:var(--model);font-size:18px;padding
 #gate .glv button{background:var(--sun);color:var(--sun-ink);border-radius:20px;padding:16px 12px;text-align:center;font-family:var(--display);font-size:24px;font-weight:700;line-height:1.25;min-height:96px}
 #gate .glv button span{display:block;font-family:var(--body);font-size:14px;font-weight:800;margin-top:4px}
 #gate .glv button:disabled{background:var(--bg);color:var(--muted);cursor:default}
-#gate .gsmall a{color:var(--sea)}
+#gate .gsmall a,#gate ul.gl a{color:var(--sea)}
 #gate .gbtn.pay{background:#0070BA;font-size:16px;padding:12px 10px}
 #gate .gbtn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;background:#06C755;color:#fff;border-radius:999px;padding:15px 18px;font-size:18px;font-weight:800;margin:12px 0 4px}
 #gate .gbtn.off{background:var(--line);color:var(--muted)}
@@ -444,9 +444,15 @@ textarea{width:100%;font:inherit;font-family:var(--model);font-size:18px;padding
 #gate .gpass .was{font-size:13px;color:var(--muted)}
 #gate .gpass s{color:var(--muted)}
 #gate .gsale{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#B3261E;color:#fff;border-radius:20px;padding:14px 16px;margin:14px 0 22px;font-size:17px;font-weight:800;text-align:center}
+#gate .gstep{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0}
+#gate .gstep>div{border:2px solid var(--line);border-radius:18px;padding:12px;font-size:14px;line-height:1.6;font-weight:600}
+#gate .gstep b{display:block;font-size:16px}#gate .gstep .pr{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.4;display:block}
+#gate .gdocs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+#gate .gdocs a{background:var(--bg);color:var(--ink);border-radius:16px;padding:14px 12px;font-size:15px;font-weight:800;line-height:1.5}
+#gate h3{font-size:19px;margin:22px 0 4px}
 #gate .gsale b{font-family:var(--display);font-size:44px;line-height:1;font-weight:700}
 #gate ul.gl{margin:8px 0;padding-left:1.2em;font-size:15px;line-height:1.8;font-weight:600}
-@media (max-width:520px){ #gate .gcard{padding:20px 16px} #gate h2{font-size:21px} #gate .glv{grid-template-columns:1fr 1fr} #gate .gpass{grid-template-columns:1fr} #gate .gnext img{width:96px;height:70px} }
+@media (max-width:520px){ #gate .gstep,#gate .gdocs{grid-template-columns:1fr} #gate .gcard{padding:20px 16px} #gate h2{font-size:21px} #gate .glv{grid-template-columns:1fr 1fr} #gate .gpass{grid-template-columns:1fr} #gate .gnext img{width:96px;height:70px} }
 #gbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--sun);color:var(--sun-ink);padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;font-size:15px;font-weight:800}
 #gbar .sp{flex:1 1 auto}
 #gbar button{background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:800}
@@ -490,9 +496,9 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div class="kq" id="kq" hidden role="dialog" aria-label="Kanji Check"><div class="kqp" id="kqp"></div></div>
 <div class="kqconf" id="kqConf"></div>
 <div class="clock" id="clock" aria-live="off">
-  <div class="face"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pring" cx="18" cy="18" r="17"/></svg><div><div class="lbl" id="clockLbl">TODAY · 25 MIN</div><div class="big" id="clockBig">25:00</div></div></div>
+  <div class="face"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pring" cx="18" cy="18" r="17"/></svg><div><div class="lbl" id="clockLbl">TODAY · 20 MIN</div><div class="big" id="clockBig">20:00</div></div></div>
   <div class="steps" id="clockSteps" hidden></div>
-  <div class="ctl"><button type="button" class="go" id="clockStart">▶ Start 25 min</button><select id="lenSel" hidden aria-label="Lesson length" style="font:inherit;font-weight:800;border-radius:999px;padding:8px 12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)"><option value="20">20 min</option><option value="25">25 min</option></select><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockPause" hidden>⏸ Pause</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
+  <div class="ctl"><button type="button" class="go" id="clockStart">▶ Start 20 min</button><select id="lenSel" hidden aria-label="Lesson length" style="font:inherit;font-weight:800;border-radius:999px;padding:8px 12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)"><option value="20">20 min</option><option value="25">25 min</option></select><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockPause" hidden>⏸ Pause</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
   <div class="barwrap"><div class="bar"><i id="clockBar"></i></div><div class="marks" id="clockStars"></div></div>
 </div>
 <div class="tbanner" id="tBanner" aria-live="polite" hidden></div>
@@ -659,6 +665,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 
 <div class="pop" id="pop" aria-hidden="true"><span>⭐️</span></div>
 <div class="stampBig" id="stampBig" aria-hidden="true"></div>
+<script src="report.js"></script>
 
 <script>
 // ---- demo address (/new/): shows the app the way a brand-new family sees it. It runs on a throwaway in-memory store,
@@ -2971,8 +2978,8 @@ const rb = t => { $("rbubble").textContent=t; };
 const PLAN=[{id:"read",name:"Read",tab:"read",min:13},{id:"write",name:"Write",tab:"write",min:7},{id:"kata",name:"Katakana",tab:"write",min:3},{id:"wrap",name:"Wrap up",tab:"read",min:2}];
 // lesson length in minutes: the founding family keeps 25; families on a trial or a pass start at 20 and can choose 20 or 25
 const PLANS={20:[10,6,3,1],25:[13,7,3,2]}, LEN_WORD={20:"Twenty",25:"Twenty-five"};
-let TOTAL_MIN=25;
-function lessonLen(){ const a=lsGet("pq.access",null), fam=!a || a.k==="family"; const v=+lsGet("pq.len",0); if (!fam && PLANS[v]) return v; return fam ? 25 : 20; }
+let TOTAL_MIN=20;
+function lessonLen(){ const a=lsGet("pq.access",null), fam=a ? a.k==="family" : lsGet("as.seen",null)==="old"; const v=+lsGet("pq.len",0); if (!fam && PLANS[v]) return v; return fam ? 25 : 20; }
 function applyLen(){ const L=lessonLen(), m=PLANS[L]; PLAN.forEach((p,i)=>{ p.min=m[i]; }); TOTAL_MIN=L;
   try{ $("clockStart").textContent=`▶ Start ${L} min`; const a=lsGet("pq.access",null), sel=$("lenSel"); sel.value=String(L); sel.hidden=!(a && a.k!=="family") || !!clk; }catch(e){} }
 let clk = store.get("pq.clock", null);   // {start, step, stepStart, paused}
@@ -3405,6 +3412,7 @@ function afterPull(full){
   if (full && !reading && !shadowOn){ renderWho(); syncGrade(); renderGrid(); renderStars(); renderStamp(); renderPassageList(); loadPassage(pickPassageId()); }
   else { renderStars(); renderStamp(); renderCards(); }
   try{ renderReport(); }catch(e){}
+  try{ if (!clk && lessonLen()!==TOTAL_MIN){ applyLen(); tick(); } }catch(e){}   // joining the founding family changes 20 to 25
 }
 $("syncChip").onclick=()=>{ $("syncBox").hidden=!$("syncBox").hidden; $("syncErr").hidden=true; renderSync(); if (!$("syncBox").hidden) sync.pull(false); };
 $("syncCopy").onclick=async ()=>{ try{ await navigator.clipboard.writeText(sync.code); $("syncCopy").textContent="Copied ✔"; setTimeout(()=>$("syncCopy").textContent="Copy",1500); }catch(e){} };
@@ -4187,9 +4195,23 @@ function renderCalendar(){
     h+=`<div class="d ${full?"full":part?"part":""} ${key===today()?"today":""}"><b>${dd}</b>${full?"<small>DONE</small>":part?`<small>${(d.read?"R":"")+(d.write?"W":"")+(d.kata?"K":"")}</small>`:""}</div>`; }
   h+=`</div>`;
   const hist=Object.entries(log).filter(([k,v])=>v.read&&v.write&&v.kata).sort().reverse().slice(0,30);
+  h+=`<button class="chip" type="button" data-rep>保護者レポート · Parent report</button>`;
   if (hist.length) h+=`<p>Finished days: ${hist.map(([k,v])=>`${niceDate(k)}${v.story?" ("+esc(v.story)+")":""}`).join(" · ")}</p>`;
   return h;
 }
+// the parent report (report.js draws it; guide/ shows the same page with sample numbers): the last 7 days, from the records already kept
+function reportData(){
+  const list=allPassages(), read=new Map(), log=dayLog(), keys=[]; for (let i=6;i>=0;i--) keys.push(kqAddDays(today(),-i));
+  for (const p of list) for (const t of p.tokens) if (typeof t!=="string" && !read.has(t[0])) read.set(t[0],t[1]);
+  const lab=k=>{ const d=new Date(k+"T12:00:00"); return (d.getMonth()+1)+"/"+d.getDate(); }, stories=[], st=new Set();
+  for (const p of list) for (const s of rstore.get("sess."+p.id,[])) if (keys.includes(s.date)){ stories.push({k:s.date,date:lab(s.date),title:p.title.replace(/\s*\(Grade \d\)\s*$/,""),acc:s.acc,sec:s.sec}); (s.stumbles||[]).forEach(w=>st.add(w)); }
+  stories.sort((a,b)=>a.k<b.k?-1:1); const kq=Object.entries(rstore.get("kq",{})), pair=w=>[w,read.get(w)||""];
+  return { name:profiles[who].name, level:gradeOf(), days:keys.map(k=>({label:lab(k),read:!!(log[k]||{}).read,write:!!(log[k]||{}).write,kata:!!(log[k]||{}).kata})), stories,
+    stumbles:[...st].filter(kqHasKanji).slice(0,20).map(pair), known:kqMastered(), practising:kq.filter(([,x])=>x.box<3).sort((a,b)=>b[1].wrong-a[1].wrong).slice(0,20).map(([w,x])=>[w,x.r||read.get(w)||""]), wrote:keys.filter(k=>(log[k]||{}).write).length };
+}
+$("calBox").addEventListener("click",e=>{ if (!e.target.closest("[data-rep]") || typeof parentReportHTML!=="function") return;
+  const b=document.createElement("div"); b.id="repBox"; b.setAttribute("role","dialog"); b.setAttribute("aria-label","Parent report"); b.innerHTML=`<div>${parentReportHTML(reportData())}<button type="button" class="prc">とじる Close</button></div>`;
+  b.onclick=x=>{ if (x.target===b || x.target.closest(".prc")) b.remove(); }; document.body.appendChild(b); });
 function renderReport(){
   try{ renderCards(); }catch(e){}
   const sessions=rstore.get("sess."+rp.id,[]); const cards=Object.values(rstore.get("cards",{})); const taps=rstore.get("taps",{}); const qa=rstore.get("qa."+rp.id,{});
@@ -4305,20 +4327,31 @@ function gLevelBtns(){ return [1,2,3,4,5,6].map(n=>GATE.levels.includes(n)
   : `<button type="button" disabled>Level ${n}<span>小学${n}年生レベル<br>もうすぐ Coming soon</span></button>`).join(""); }
 function gTerms(){ return `<p class="gsmall">お申し込みは保護者の方がお願いします。<a href="policy/" target="_blank" rel="noopener">利用の決まりと個人情報の扱い</a>をお読みのうえ、お進みください。 For parents: please read our <a href="policy/" target="_blank" rel="noopener">terms and privacy page</a> first.</p>`; }
 
+// free lesson → 1-day trial → pass, with the prices of the day (from GATE.price)
+function gSteps(){ const promo=gPromo(), P=promo?GATE.price.promo:GATE.price.regular, R=GATE.price.regular;
+  return `<div class="gstep"><div><b>1. 無料レッスン</b><span class="pr">$0</span>5分。登録はいりません。</div><div><b>2. 1日体験</b><span class="pr">$0</span>20分のフルレッスン。LINEで友だち追加をすると、コードが届きます。</div><div><b>3. パス</b><span class="pr">1か月 $${P.m1}<br>3か月 $${P.m3}</span>1回払い。自動更新はありません。</div></div>${gSale()?`<p class="gsmall">オープン記念価格です。${gEndDay().next}からは、1か月 $${R.m1}、3か月 $${R.m3} です。</p>`:""}`; }
+
 // 1) first visit
 function gWelcome(){
   gate.screen="welcome"; gShow(`${gHead()}
   <h2>日本語より英語の方が得意な<br>お子さまのために。</h2>
-  <p>海外で暮らす子どものための、日本語学習プログラム。</p>
-  <p class="en">A Japanese program for kids growing up outside Japan.</p>
-  <ul class="gl"><li>毎日20分。好きな時間にできます。</li><li>20分なら、お子さまの隣で見てあげられます。</li><li>終わったら、好きなことをしよう。毎日の約束にしやすい長さです。</li><li>ボタンや説明はすべて英語です。英語の方が得意な子どもが、自分で進められます。</li></ul>
-  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日20分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari).</b> A Japanese proverb that means “to keep going is strength.” Small steps taken every day turn into real ability over time. That is why Animal Sensei is built around 20 minutes a day. Keep it up for a year or two, and the difference is big.</p></div>
-  <p>まずは<b>5分の無料レッスン</b>から。登録はいりません。お子さまのレベルを選んでください。</p>
+  <p>海外で暮らす小学生のための、日本語学習プログラム。<br><b>操作は英語で。練習するのは、日本語を読む力と書く力。</b></p>
+  <p class="en">The buttons are in English. The practice is reading and writing Japanese.</p>
+  <p>パンダのマチャのお話を聞き、声に出して読み、3つの質問に答えて、書く練習をします。</p>
+  <h3>5分の無料レッスンを試す（登録なし）</h3>
+  <p>お子さまの今の日本語に合うレベルを選ぶと、すぐに始まります。</p>
   <div class="glv">${gLevelBtns()}</div>
-  <p class="gsmall">迷ったら、ひとつ下の Level から。学年ではなく、今の日本語のレベルで選べます。<br>iPad かパソコンの Safari / Chrome がおすすめです。声に出して読むので、マイクを「許可」してください。</p>
+  <p class="gsmall">迷ったら、ひとつ下の Level から。<a href="guide/#level" target="_blank" rel="noopener">レベルの選び方</a><br>iPad かパソコンの Safari / Chrome がおすすめです。声に出して読むので、マイクを「許可」してください。</p>
+  <h3>始め方と料金</h3>
+  ${gSteps()}
+  <h3>保護者の方へ</h3>
+  <div class="gdocs"><a href="guide/#report" target="_blank" rel="noopener">保護者レポートの見本</a><a href="guide/#kanji" target="_blank" rel="noopener">学年と漢字の対応表</a><a href="guide/#faq" target="_blank" rel="noopener">よくある質問</a></div>
+  <ul class="gl"><li>毎日20分。好きな時間にできます。</li><li>20分なら、お子さまの隣で見てあげられます。</li><li>終わったら、好きなことをしよう。毎日の約束にしやすい長さです。</li></ul>
+  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日20分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari).</b> A Japanese proverb that means “to keep going is strength.” Small steps taken every day turn into real ability over time.</p></div>
   ${gTerms()}
   <div class="glinks"><button type="button" id="gHave">コードをお持ちの方 ▸</button></div>
-  <div id="gHaveBox" hidden><p class="gsmall">LINEで届いたコード、パスのコード、または家庭コード（MACHA-…）を入力してください。</p>${gCodeBox("コード / CODE")}</div>`);
+  <div id="gHaveBox" hidden><p class="gsmall">LINEで届いたコード、パスのコード、または家庭コード（MACHA-…）を入力してください。</p>${gCodeBox("コード / CODE")}</div>
+  <p class="gsmall">運営：Animal Sensei School · お問い合わせ：<a href="mailto:info@animalsenseischool.com">info@animalsenseischool.com</a></p>`);
   $("gate").querySelectorAll(".glv button[data-lv]").forEach(b=>b.onclick=()=>gEnterFree(+b.dataset.lv));
   $("gHave").onclick=()=>{ $("gHaveBox").hidden=false; try{ $("gCodeIn").focus(); }catch(e){} }; gWireCode();
 }
@@ -4340,7 +4373,7 @@ function gCTA(){
   <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>今日の5分が最初の一歩です。毎日20分を1年、2年と続けた先に、「読める」「書ける」日本語があります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” Today was the first step.</p></div>
   <p><b>LINEで友だち追加</b>すると、20分のフルレッスンを<b>1日無料</b>で体験できるコードが届きます。</p>
   <ul class="gl"><li>読む、書く、カタカナ、漢字チェック。毎日20分で終わります。</li><li>先生の予約も送り迎えもいりません。好きな時間にできます。</li><li>20分なら、お子さまの隣で見てあげられます。</li><li>読むたびに日本の旅マップが進みます。</li></ul>
-  ${gSale()?`<div class="gsale"><span>🎉 オープン記念</span><b>50%オフ</b><span>${gEndDay().y}年${gEndDay().d}まで</span></div>`:""}
+  ${gSale()?`<div class="gsale"><span>🎉 オープン記念 · 1か月パス</span><b>${Math.floor((1-GATE.price.promo.m1/GATE.price.regular.m1)*100)}%オフ</b><span>${gEndDay().y}年${gEndDay().d}まで</span></div>`:""}
   ${gLineBtn("LINEで友だち追加して、1日体験コードを受け取る")}
   <p class="gsmall">コードが届いたら、ここに入力してください。</p>${gCodeBox("PANDA-XXXX")}
   <div class="glinks"><button type="button" id="gPlansBtn">料金を見る ▸</button><button type="button" id="gBack">${done?"もう一度読む":"レッスンにもどる"} ▸</button></div>`);
@@ -4359,17 +4392,17 @@ function gPlans(blocking, fromCTA){
   const title = st==="pass-ended" ? "パスの期間が終わりました" : st==="trial-ended" ? "1日体験、おつかれさまでした！" : fromCTA ? "フルレッスンのパス" : "明日の予告 🎬";
   const u=nx?artURL(nx.id):"";
   const preview = nx ? `<div class="gnext">${u?`<img alt="" src="${u}" onerror="this.remove()">`:""}<div><span class="gsmall">次のお話 Next story</span><span class="jp" lang="ja">「${esc(nx.title.replace(/\s*\(Grade \d\)\s*$/,""))}」</span>${stop?`<span class="gsmall">旅マップの次の目的地は ${stop[4]} <span lang="ja">${stop[0]}</span>（${stop[1]}）</span>`:""}</div></div>` : "";
-  const off1=Math.floor((1-P.m1/R.m1)*100), off3=Math.floor((1-P.m3/((promo?R.m1:P.m1)*3))*100);
+  const off1=Math.floor((1-P.m1/R.m1)*100), off3=Math.floor((1-P.m3/R.m3)*100);   // each pass is compared only with its own regular price
   gate.screen=blocking?"wall":"plans"; gShow(`${gHead()}
   <h2>${title}</h2>
   ${preview}
   <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日20分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” A little every day adds up to a big difference in a year or two.</p></div>
-  ${promo?`<div class="gsale"><span>🎉 オープン記念</span><b>${off1}%オフ</b><span>${gSale()?gEndDay().y+"年"+gEndDay().d+"まで":"最初の1年間は記念価格のまま"}</span></div>`:""}
+  ${promo?`<div class="gsale"><span>🎉 オープン記念 · 1か月パス</span><b>${off1}%オフ</b><span>${gSale()?gEndDay().y+"年"+gEndDay().d+"まで":"最初の1年間は記念価格のまま"}</span></div>`:""}
   <div class="gpass">
     <div>${promo?`<span class="tag">${off1}%オフ</span>`:""}<div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?(gSale()?`${gEndDay().next}からは $${R.m1}`:`通常 $${R.m1}`):"1回払い"}</div>${gPayBtn(L.m1,"1か月")}</div>
-    <div class="best"><span class="tag">${off3}%オフ · いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?(gSale()?`${gEndDay().next}からは $${R.m3}<br>`:`通常 $${R.m3}<br>`)+`1か月 $${R.m1} × 3回分とくらべて · `:""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div>${gPayBtn(L.m3,"3か月")}</div>
+    <div class="best"><span class="tag">${promo?off3+"%オフ · ":""}いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?(gSale()?`${gEndDay().next}からは $${R.m3}<br>`:`通常 $${R.m3}<br>`):""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div>${gPayBtn(L.m3,"3か月")}</div>
   </div>
-  <ul class="gl"><li>ボタンや説明はすべて英語。英語の方が得意な子どもが、自分で進められます。</li><li>1日の長さは20分が基本。25分も選べます。</li><li>新しいお話が毎週増えます。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li>${gSale()?`<li>${gEndDay().d}までに始めたご家庭は、最初の1年間ずっとこの価格で続けられます。</li>`:""}</ul>
+  <ul class="gl"><li>ボタンや説明はすべて英語。英語の方が得意な子どもが、自分で進められます。</li><li>1日の長さは20分が基本。25分も選べます。</li><li>1日1話、新しいお話に進みます。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li><li><a href="guide/#faq" target="_blank" rel="noopener">よくある質問</a>と<a href="guide/#report" target="_blank" rel="noopener">保護者レポートの見本</a>もご覧ください。</li>${gSale()?`<li>${gEndDay().d}までに始めたご家庭は、最初の1年間ずっとこの価格で続けられます。</li>`:""}</ul>
   ${gTerms()}
   ${online?`<p><b>お支払いのあと</b>、LINEで「支払いました」と、PayPalに登録しているお名前を送ってください。確認して、パスのコードをお送りします。</p>`:""}
   ${gLineBtn(online?"支払ったことをLINEで知らせる":"LINEで申し込む")}
