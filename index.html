@@ -4514,7 +4514,7 @@ function gCTA(){
   <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>今日の5分が最初の一歩です。毎日20分を1年、2年と続けた先に、「読める」「書ける」日本語があります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” Today was the first step.</p></div>
   <p><b>LINEで友だち追加</b>すると、20分のフルレッスンを<b>1日無料</b>で体験できるコードが届きます。</p>
   <ul class="gl"><li>読む、書く、カタカナ、漢字チェック。毎日20分で終わります。</li><li>先生の予約も送り迎えもいりません。好きな時間にできます。</li><li>20分なら、お子さまの隣で見てあげられます。</li><li>読むたびに日本の旅マップが進みます。</li></ul>
-  ${gSale()?`<div class="gsale"><span>🎉 オープン記念 · 1か月パス</span><b>${Math.floor((1-GATE.price.promo.m1/GATE.price.regular.m1)*100)}%オフ</b><span>${gEndDay().y}年${gEndDay().d}まで</span></div>`:""}
+  ${gSale()?`<div class="gsale"><span>オープン記念 · 1か月パス</span><b>${Math.floor((1-GATE.price.promo.m1/GATE.price.regular.m1)*100)}%オフ</b><span>${gEndDay().y}年${gEndDay().d}まで</span></div>`:""}
   ${gLineBtn("LINEで友だち追加して、1日体験コードを受け取る")}
   <p class="gsmall">コードが届いたら、ここに入力してください。</p>${gCodeBox("PANDA-XXXX")}
   <div class="glinks"><button type="button" id="gPlansBtn">料金を見る ▸</button><button type="button" id="gBack">${done?"もう一度読む":"レッスンにもどる"} ▸</button></div>`);
@@ -4538,7 +4538,7 @@ function gPlans(blocking, fromCTA){
   <h2>${title}</h2>
   ${preview}
   <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日20分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” A little every day adds up to a big difference in a year or two.</p></div>
-  ${promo?`<div class="gsale"><span>🎉 オープン記念 · 1か月パス</span><b>${off1}%オフ</b><span>${gSale()?gEndDay().y+"年"+gEndDay().d+"まで":"最初の1年間は記念価格のまま"}</span></div>`:""}
+  ${promo?`<div class="gsale"><span>オープン記念 · 1か月パス</span><b>${off1}%オフ</b><span>${gSale()?gEndDay().y+"年"+gEndDay().d+"まで":"最初の1年間は記念価格のまま"}</span></div>`:""}
   <div class="gpass">
     <div>${promo?`<span class="tag">${off1}%オフ</span>`:""}<div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?(gSale()?`${gEndDay().next}からは $${R.m1}`:`通常 $${R.m1}`):"1回払い"}</div>${gPayBtn(L.m1,"1か月","m1",P.m1)}</div>
     <div class="best"><span class="tag">${promo?off3+"%オフ · ":""}いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?(gSale()?`${gEndDay().next}からは $${R.m3}<br>`:`通常 $${R.m3}<br>`):""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div>${gPayBtn(L.m3,"3か月","m3",P.m3)}</div>
