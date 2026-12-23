@@ -174,6 +174,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .cal .d.today{outline:2px dashed var(--sea)}
 .cal .d b{font-size:14px}
 .cal .d small{font-size:9px}
+.saveWarn{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:640px;margin:0 auto;display:flex;gap:12px;align-items:center;background:#FFF6D6;color:#1F2A33;border:3px solid #E8733C;border-radius:18px;padding:12px 14px;font-size:14px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.saveWarn p{margin:4px 0 0;font-weight:600}.saveWarn b{font-size:17px}.saveWarn .chip{flex:none;background:var(--sun);color:var(--sun-ink)}.saveWarn a{color:inherit}
 .tabs{display:flex;gap:6px;background:var(--paper);border-radius:999px;padding:4px;width:max-content;margin:0 auto 12px}
 .tabs button{padding:8px 18px;border-radius:999px;font-family:var(--display);font-size:16px;font-weight:600;color:var(--muted)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
@@ -782,7 +784,25 @@ const ROWS = []; for (let i=0;i<KANA.length;i+=5) ROWS.push(KANA.slice(i,i+5));
 
 // ---- state
 let cur = 0, guideOn = true, strokes = [], usedPen = false, live = null, step = 1;
-const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ return lsPut(k,JSON.stringify(v)); } };
+// ---- saving on this device. The browser gives a site only a few MB. Handwriting is by far the biggest record, so its lines are
+// stored with only the points that shape them (about 1/10 the size), and a failed save is never silent.
+function slimStroke(st, eps){ const n=st.length>>1; if (n<3) return st; const keep=new Uint8Array(n), todo=[[0,n-1]]; keep[0]=keep[n-1]=1;   // drops every point closer than eps to the line drawn without it
+  while (todo.length){ const [a,b]=todo.pop(), ax=st[a*2], ay=st[a*2+1], dx=st[b*2]-ax, dy=st[b*2+1]-ay, L=dx*dx+dy*dy; let far=eps, at=-1;
+    for (let i=a+1;i<b;i++){ const px=st[i*2]-ax, py=st[i*2+1]-ay, t=L?Math.max(0,Math.min(1,(px*dx+py*dy)/L)):0, d=Math.hypot(px-t*dx, py-t*dy); if (d>far){ far=d; at=i; } }
+    if (at>0){ keep[at]=1; todo.push([a,at],[at,b]); } }
+  const out=[]; for (let i=0;i<n;i++) if (keep[i]) out.push(st[i*2],st[i*2+1]); return out; }
+const SLIM_BOX=2, SLIM_LINE=0.6;   // in 1/1000 of the box (one letter fills it) and of the board's width (a letter is about 1/10 of it)
+function slimAnswer(d){ if (!d || typeof d!=="object") return d; const many=(a,eps)=>Array.isArray(a)?a.map(st=>Array.isArray(st)?slimStroke(st,eps):st):a;
+  const o={...d}; if (d.v===3) o.s=many(d.s,SLIM_LINE); if (Array.isArray(d.cells)) o.cells=d.cells.map(c=>c&&c.s?{...c,s:many(c.s,SLIM_BOX)}:c); if (d.cur) o.cur=many(d.cur,SLIM_BOX); return o; }
+const isAnswer=k=>/^pq\.r\.\d+\.wr\./.test(k);
+function slimStored(){ let n=0; try{ const ks=[]; for (let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if (isAnswer(k)) ks.push(k); }   // answers saved before this build
+    for (const k of ks) try{ const a=localStorage.getItem(k), b=JSON.stringify(slimAnswer(JSON.parse(a))); if (b.length<a.length){ localStorage.setItem(k,b); n+=a.length-b.length; } }catch(e){} }catch(e){} return n; }
+function lsPut(k,raw){ try{ localStorage.setItem(k,raw); return true; }catch(e){} if (slimStored()>0) try{ localStorage.setItem(k,raw); return true; }catch(e){} saveFailed(); return false; }
+let saveWarned=false;
+function saveFailed(){ if (saveWarned) return; saveWarned=true; const show=()=>{ const b=document.createElement("div"); b.className="saveWarn"; b.id="saveWarn"; b.setAttribute("role","alert");
+    b.innerHTML=`<div><b>Not saved! Please show this to a grown-up.</b><p lang="ja">この端末に記録を保存できませんでした。このまま続けても、書いた字や今日の記録が残らないことがあります。ページを開き直してもこの表示が出る時は、<a href="mailto:info@animalsenseischool.com">info@animalsenseischool.com</a> までお知らせください。</p></div><button type="button" class="chip">OK</button>`;
+    b.querySelector("button").onclick=()=>b.remove(); document.body.appendChild(b); }; if (document.body) show(); else addEventListener("DOMContentLoaded",show); }
 // ---- cloud sync: every record is saved on this device first, then copied to the family's document in Firebase.
 // Another iPad or computer that enters the same family code gets the same records. Newest change wins, key by key.
 const FB_DOC="https://firestore.googleapis.com/v1/projects/animal-sensei-12a0a/databases/(default)/documents/families/", FB_KEY="AIzaSyD1VStEGcZXJotLtfhIl7pdI4orfBrYpuI";
@@ -821,7 +841,7 @@ const sync={ code:lsGet("pqsync.code",null), meta:lsGet("pqsync.meta",{}), dirty
       if (!r.ok) throw new Error("load "+r.status);
       const items=((await r.json()).fields||{}).items; const f=(items&&items.mapValue&&items.mapValue.fields)||{}; const remote={}; let changed=false;
       for (const id in f){ const m=(f[id].mapValue||{}).fields||{}; const k=m.k&&m.k.stringValue, v=m.v&&m.v.stringValue, t=+((m.t&&m.t.integerValue)||0); if (!k || v==null || !isSynced(k)) continue; remote[k]=1;
-        if (force || t>(this.meta[k]||0)){ let cur=null; try{ cur=localStorage.getItem(k); }catch(e){} if (cur!==v){ try{ localStorage.setItem(k,v); changed=true; }catch(e){} } this.meta[k]=t; delete this.dirty[k]; } }
+        if (force || t>(this.meta[k]||0)){ let cur=null; try{ cur=localStorage.getItem(k); }catch(e){} if (cur!==v){ if (!lsPut(k,v)) continue; changed=true; } this.meta[k]=t; delete this.dirty[k]; } }
       for (const k of this.localKeys()) if (!remote[k]){ if (!this.meta[k]) this.meta[k]=1; this.dirty[k]=1; }
       this.save(); const first=this.first; this.first=false;
       if (changed){ try{ afterPull(first||force); }catch(e){} }
@@ -836,7 +856,8 @@ const sync={ code:lsGet("pqsync.code",null), meta:lsGet("pqsync.meta",{}), dirty
     window.addEventListener("online",()=>this.pull(false)); window.addEventListener("pagehide",()=>this.push());
     setInterval(()=>{ if (document.visibilityState==="visible") this.pull(false); }, 5*60*1000); }
 };
-{ const rawSet=store.set; store.set=(k,v)=>{ rawSet(k,v); if (isSynced(k)) sync.touch(k); }; }
+{ const rawSet=store.set; store.set=(k,v)=>{ const ok=rawSet(k,v); if (ok && isSynced(k)) sync.touch(k); return ok; }; }
+if (!lsGet("as.slim",0)){ slimStored(); lsSet("as.slim",1); }
 // ---- entry gate, part 1 (must run before anything is saved): a device that already holds records the first time this build loads
 // belongs to the founding family and stays fully open, on this device and on any device that joins their family code.
 { if (!lsGet("as.seen",null)){ let had=false; try{ for (let i=0;i<localStorage.length;i++){ if (/^pq\./.test(localStorage.key(i)||"")){ had=true; break; } } }catch(e){}
@@ -3022,7 +3043,7 @@ Object.assign(RUBY,{"土の なかに なにが みえましたか。": "{土|�
 
 const rstore = {
   get(k,d){ return store.get("pq.r."+who+"."+k, d); },
-  set(k,v){ store.set("pq.r."+who+"."+k, v); },
+  set(k,v){ return store.set("pq.r."+who+"."+k, v); },
 };
 // the two oldest stories come after the first three weeks (15 stories), so every new family starts with Jun's pictures
 for (const [id,after] of [["umi","g2h"],["eki","g4h"]]){ const i=PASSAGES.findIndex(p=>p.id===id); if (i<0) continue; const [p]=PASSAGES.splice(i,1); const j=PASSAGES.findIndex(x=>x.id===after); PASSAGES.splice(j<0?PASSAGES.length:j+1,0,p); }
@@ -3674,7 +3695,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: a child's voice made from the family's own recordings (no outside voice, no credit needed). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261223b"; const VOICE_DIR="voice/";
+const APP_VER="20261223c"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
@@ -4125,7 +4146,7 @@ function wbSize(){ const c=$("wcanvas"), r=$("wboard").getBoundingClientRect(), 
 function wbDraw(){ if (!wbSize()) return; const c=$("wcanvas"), x=c.getContext("2d"), W=c.width, H=c.height; x.clearRect(0,0,W,H); x.lineCap="round"; x.lineJoin="round"; x.strokeStyle="#1F3550"; x.fillStyle="#1F3550"; const lw=Math.max(3,W*0.0045);
   for (const st of wb.strokes){ if (st.length<=2){ x.beginPath(); x.arc(st[0]/1000*W, st[1]/1000*W, lw*0.6, 0, Math.PI*2); x.fill(); continue; }
     x.lineWidth=lw; x.beginPath(); x.moveTo(st[0]/1000*W, st[1]/1000*W); for (let k=2;k<st.length;k+=2) x.lineTo(st[k]/1000*W, st[k+1]/1000*W); x.stroke(); } }
-function wbSave(){ if (rp) rstore.set("wr."+rp.id, {v:3, s:wb.strokes, n:wb.lines, cells:wbx.cells, cur:wbx.cur}); }
+function wbSave(){ return rp ? rstore.set("wr."+rp.id, slimAnswer({v:3, s:wb.strokes, n:wb.lines, cells:wbx.cells, cur:wbx.cur})) : false; }
 function wbLoad(){ const d=rp?rstore.get("wr."+rp.id,null):null; wb.cur=null;
   wxStopTimer(); wbx.cells=(d && Array.isArray(d.cells)) ? d.cells : []; wbx.cur=(d && Array.isArray(d.cur)) ? d.cur : []; wbx.st=null;
   if (d && Array.isArray(d.s) && d.s.length && !wbx.cells.length && !wbx.cur.length && wBox){ wBox=false; }   /* an answer already written on lines opens on lines */
@@ -4241,14 +4262,14 @@ $("wcheck").onclick=async ()=>{
   if (wBox) wxCommit();
   const fb=$("wfeedback"), ink = wBox ? {n: wbx.cells.filter(c=>c.s).length>=3 ? 99 : 0, len:99999} : wbInk(); fb.hidden=false;
   if (ink.n<4 || ink.len<900){ fb.innerHTML=`<span class="big low">Write a little more.</span>Try to write one whole sentence with your pencil.`; cheer("Write a little more. Try one whole sentence."); return; }
-  wbSave(); const mark=(ok)=>{ const a=rstore.get("qa."+rp.id,{}); a.wrote=true; if (ok!=null) a.write=!!ok; rstore.set("qa."+rp.id,a); renderReport(); };
+  const saved=wbSave(), savedMsg=saved?"Saved! ✏️":"Nice writing! ✏️"; const mark=(ok)=>{ const a=rstore.get("qa."+rp.id,{}); a.wrote=true; if (ok!=null) a.write=!!ok; rstore.set("qa."+rp.id,a); renderReport(); };
   fb.textContent="Macha is reading your answer…";
   try{
     const r=await readHandwriting(await (wBox ? wxImage() : wbImage()));
-    if (!r){ mark(null); fb.innerHTML=`<span class="big ok">Saved! ✏️</span>Nice work writing a whole answer by hand.`; cheer("Saved! Nice work writing by hand."); return; }
+    if (!r){ mark(null); fb.innerHTML=`<span class="big ok">${savedMsg}</span>Nice work writing a whole answer by hand.`; cheer((saved?"Saved! ":"")+"Nice work writing by hand."); return; }
     if (r.ok){ mark(true); fb.innerHTML=`<span class="big ok">Pass! ⭕</span>${esc(String(r.praise||""))}<br>📖 I read: ${esc(String(r.read||""))}${r.fix?`<br>✍️ Even better: ${esc(String(r.fix))}`:""}${r.tip?`<br>💡 ${esc(String(r.tip))}`:""}`; cheer("Pass! "+String(r.praise||"")); }
     else { fb.innerHTML=`<span class="big low">Not yet.</span>I couldn't understand it yet. ${esc(String(r.tip||"Try writing it again, a little bigger."))}${r.read?`<br>📖 I read: ${esc(String(r.read))}`:""}${r.fix?`<br>✍️ Try: ${esc(String(r.fix))}`:""}`; cheer("Not yet. "+String(r.tip||"Try writing it again.")); const a=rstore.get("qa."+rp.id,{}); a.write=false; rstore.set("qa."+rp.id,a); renderReport(); }
-  }catch(e){ mark(null); fb.innerHTML=`<span class="big ok">Saved! ✏️</span>Macha couldn't read it right now, but your answer is saved.`; }
+  }catch(e){ mark(null); fb.innerHTML=`<span class="big ok">${savedMsg}</span>Macha couldn't read it right now${saved?", but your answer is saved":""}.`; }
 };
 
 // ---------- grown-up report
