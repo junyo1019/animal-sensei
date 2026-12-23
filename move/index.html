@@ -21,7 +21,7 @@ button.two{background:#fff;color:#1F2A33;border:2px solid #CBD5D0}
   function say(t,m){ $("t").textContent=t; $("m").textContent=m; $("b").innerHTML=""; }
   function button(label,fn,two){ var x=document.createElement("button"); x.type="button"; x.textContent=label; if (two) x.className="two"; x.onclick=fn; $("b").appendChild(x); }
   function open_(){ location.replace("../"); }
-  function hasRecords(){ for (var i=0;i<localStorage.length;i++){ if (/^pq\.(r\.|p\d|log)/.test(localStorage.key(i)||"")) return true; } return false; }
+  function hasRecords(){ for (var i=0;i<localStorage.length;i++){ var k=localStorage.key(i)||""; if (/^pq\.(r\.|p\d|log)/.test(k) && !/^pq\.r\.\d+\.(kata\.day|wset\.|lastP$)/.test(k)) return true; } return false; }   // just opening the app saves today's empty plan and the last story shown; that is not a record
   function finish(){ localStorage.setItem("as.moved",String(Date.now())); say("記録の引っこしが終わりました","All done! このページをお気に入りやホーム画面に入れ直してください。"); button("Animal Sensei をはじめる ▸",open_); }
   function fail(){ localStorage.clear(); say("記録を移せませんでした","前のアドレスの記録は、そのまま残っています。前のページに戻って、もう一度ためしてください。"); }
   function save(items,reply){
