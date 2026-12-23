@@ -423,6 +423,8 @@ textarea{width:100%;font:inherit;font-family:var(--model);font-size:18px;padding
 #gate .gsmall a{color:var(--sea)}
 #gate .gbtn.pay{background:#0070BA;font-size:16px;padding:12px 10px}
 #gate .gbtn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;background:#06C755;color:#fff;border-radius:999px;padding:15px 18px;font-size:18px;font-weight:800;margin:12px 0 4px}
+#gate button.gbtn{border:0;font-family:inherit;cursor:pointer} #gate button.gbtn:disabled{opacity:.6}
+#gate .gmycode{font:800 26px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.04em;text-align:center;background:var(--bg);border-radius:14px;padding:12px;margin:6px 0;user-select:all;-webkit-user-select:all}
 #gate .gbtn.off{background:var(--line);color:var(--muted)}
 #gate .gbtn.plain{background:var(--bg);color:var(--ink)}
 #gate .gcode{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
@@ -459,7 +461,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <img class="machaImg brandFace" src="macha-brand.png?v=20261222z" alt="" aria-hidden="true">
+    <img class="machaImg brandFace" src="macha-brand.png?v=20261223a" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -524,7 +526,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <img class="machaImg" src="macha-face.png?v=20261222z" alt="" aria-hidden="true">
+      <img class="machaImg" src="macha-face.png?v=20261223a" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -585,7 +587,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261222z" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261223a" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -3581,7 +3583,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: a child's voice made from the family's own recordings (no outside voice, no credit needed). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261222z"; const VOICE_DIR="voice/";
+const APP_VER="20261223a"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
@@ -4244,6 +4246,7 @@ try{ renderSync(); sync.start(); }catch(e){ console.error("sync init", e); }
 const GATE={ on:false, line:"https://line.me/R/ti/p/%40262ihitq", promoEnd:"2027-01-31",   // the last day of the opening price; every date on the screens follows it (the PayPal link descriptions do not: change them too)
   levels:[1,2,3,4,5,6],   // levels on sale
   free:{1:"g1",2:"g2e",3:"g3",4:"g4h",5:"g5",6:"g6"},   // the free 5-minute lesson of each level
+  payApi:"https://animal-sensei-pay.junyo1019.workers.dev",   // our payment service (reader/pay-worker.js): the pass opens right after PayPal. Empty = the links below, and the code by hand on LINE. The prices and promoEnd are also set there: change both
   pay:{ promo:{m1:"https://www.paypal.com/ncp/payment/FRBR8GJ5LFFF4",m3:"https://www.paypal.com/ncp/payment/AE3EEL32KY64Q"}, regular:{m1:"",m3:""} },   // PayPal payment links, one per price. Empty = families apply on LINE
   price:{ promo:{m1:18,m3:32}, regular:{m1:36,m3:60} },
   trial:/*GATE_TRIAL*/["cf75e69f907511985582044a8814e63a4624c8933a7730e15f615681031018a8"], pass:/*GATE_PASS*/{"c0eead51003fabdc36e55856481423b0a300a2b22e907e2bb4a579241f95734b":31,"536641dea7fdce9fe8f39a50b18028c6ca56c95ae39cea97a25275efb39cc27c":31,"d306b5983505fb7e576ec7e4a1d5a81548fd5ebe869d6b4f5479748a36b649c0":31,"48f3d70724491e8e20b1307fa17b952d459f74b681026a3986a692a644bb6fa2":31,"90322ab53b0cce0ff504392323eb989d4c281205b380fd9c4c2ec95dfa5026f5":31,"37f8d525cfddc0416056f71b02a345c1eada4e51f1e301ee007b82763562646f":31,"cb27cf3ec42fd13a367862f4f87d07d897a17e7a2d58e124eaebb73fd135f0ad":31,"636830c8e2e90b5d002f53892bb5af41041d04e5d37a7a369a4d458432f81677":31,"59917dda43c711d50ec189cf84f75d8be4ce8843f0634b2e7d4aca4c44726d8a":31,"5aa76bc36c6cd1c6b0965eef047d2b0c4f6d4fde5a01c075b4ea7976e4d26738":31,"6cef06b21b3fddac2434fb02d1be550d1329edbb6cd306e737b5c76a8c4b1d50":92,"80407d581f98c366f443b21fc16d13a6697441c5c9380a8f79d6a2081bb99a6a":92,"2c6857587dd71fe2317bcd2b901f8e90d334a2ee17cc60b2d2d19e3863aed424":92,"3b08f4c9c3d7ea26ce73d33dc6bc86146034c76a9b25c1547f64a03f03f22959":92,"f1156d1994fc4dac26ca236a03cc5526286cc8aa6ac88ba4ac575eef1387b565":92,"4448ca4b64a5292c31c66127cc80d7f20f23e304f1e59990224bd50a20914272":92,"7d55558b75605606c57ae71f1de010d4d47b703105846eff80803f4e5f1f3e7e":92,"7676ab69954dd995e6834753e62fb2faba9bb667ecb1ed16949b8f1567dfb12c":92,"fcb5d35607de28936ab928e80c6b988a342ccb5670a8624bfda3122e8ade44fa":92,"417cd5b1652a4209798e9f21ff70128687a54dc83cbb2a51eb75460a820d53f4":92,"6f2a712060772ac4daab2def7ade678cb1fb1d1dce6f649704738ace29295064":183,"026420d1764d204c288ea3ee2de05253a9cb2055d805a154bc7f9d6e8256b45a":183,"553d061873ec694842ed005f55828690db3e621cff0e30e2f1f3052f232ed4bf":183,"90f041859babb5ccca2f3af553bc1c10dcf9c72aaa1e2066fe078d3abbb54f63":183,"73020b38d6db64680cf51fd9765b91f4fc71b0304e197caeaf470bc5613c5a84":183} };
@@ -4273,9 +4276,54 @@ async function gRedeem(raw){
     used.push(id); store.set("pq.codes",used); if (!lsGet("pq.founder",0) && Date.now()<new Date(GATE.promoEnd+"T23:59:59").getTime()+3*86400000) store.set("pq.founder",Date.now());   // 3 days' grace: a code sent on the last day may be typed in later
     store.set("pq.access",{k:"pass",until:base+days*86400000,t:Date.now(),days}); return "pass";
   }
+  if (GATE.payApi && !DEMO && code.length>=12){   // a code from the payment service, or the transaction ID on PayPal's receipt
+    try{ const p=await gPayCall("redeem",{code, from:gPassEnd(), dev:gDevice()}); if (p.state==="paid"){ gOpenPass(p); return "pass"; } if (p.state==="ended") return "code-ended"; }
+    catch(e){ return e.message==="devices" ? "devices" : "offline"; }
+  }
   return "bad";
 }
-const G_MSG={ empty:"コードを入力してください。 Type your code.", bad:"コードが違うようです。もう一度ご確認ください。 That code didn't match.", error:"このブラウザではコードを確認できませんでした。Safari で開いてください。", "trial-used":"1日体験はすでにお使いいただいています。 The 1-day trial was already used.", "code-used":"このコードはすでに使われています。 This code was already used.", have:"すでにフルレッスンをお使いいただけます。 You already have full access." };
+// ---- paying: our service makes the PayPal order, takes the payment when the parent comes back, and answers the pass
+async function gPayCall(path, body){
+  const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),30000);
+  try{ const r=await fetch(GATE.payApi.replace(/\/$/,"")+"/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ctl.signal}); const j=await r.json(); if (!r.ok || j.error) throw new Error(j.error||"pay "+r.status); return j; } finally{ clearTimeout(to); }
+}
+function gDevice(){ let d=lsGet("as.dev",null); if (!d){ d=[...crypto.getRandomValues(new Uint8Array(9))].map(x=>x.toString(36).padStart(2,"0")).join(""); lsSet("as.dev",d); } return d; }   // a random number, only to count devices
+function gPassEnd(){ const a=gAccess(); return a && a.k==="pass" && a.until>Date.now() ? a.until : 0; }
+function gOpenPass(p){
+  store.set("pq.access",{k:"pass",until:Math.max(p.until,gPassEnd()),t:Date.now(),days:p.days}); store.set("pq.passCode",p.code);
+  if (p.founder && !lsGet("pq.founder",0)) store.set("pq.founder",p.founder);
+}
+async function gPay(plan, price, btn){
+  const err=$("gPayErr"), label=btn.textContent; if (err) err.textContent="";
+  if (DEMO){ if (err) err.textContent="この見本の画面では、お支払いはできません。"; return; }
+  btn.disabled=true; btn.textContent="PayPal を開いています…";
+  try{ const o=await gPayCall("order",{plan, price, prev:lsGet("pq.passCode","")}); lsSet("as.pay",{order:o.order,t:Date.now()}); location.href=o.url; }
+  catch(e){ btn.disabled=false; btn.textContent=label; if (err) err.textContent="お支払いの画面を開けませんでした。お金は引き落とされていません。もう一度お試しいただくか、LINEでご連絡ください。"; }
+}
+const G_PAY={ unpaid:"お支払いは完了していません。お金は引き落とされていません。", gone:"お支払いは完了していません。お金は引き落とされていません。", declined:"PayPalでお支払いが通りませんでした。別のお支払い方法でお試しください。", pending:"PayPalがお支払いを確認しています。確認が終わったあとにこのページを開くと、パスが自動で開きます。" };
+function gPlansAgain(){ const s=gState(); if (s==="none"){ gRoute(); if (!gate.free) return; } gPlans(/ended/.test(s), s==="none"); }   // the price page after PayPal, never a way around the entry
+async function gClaim(loud){
+  const p=lsGet("as.pay",null); if (!p || !GATE.payApi || gate.claiming) return; gate.claiming=true; const forget=()=>{ try{ localStorage.removeItem("as.pay"); }catch(e){} };
+  if (loud){ gate.screen="paying"; gShow(`${gHead()}<h2>お支払いを確認しています…</h2><p>このまま少しお待ちください。</p><p class="en">Checking your payment. One moment, please.</p>`); }
+  let r=null; for (let i=0;i<(loud?3:1) && !r;i++){ if (i) await new Promise(ok=>setTimeout(ok,2500)); try{ r=await gPayCall("claim",{order:p.order, from:gPassEnd(), dev:gDevice()}); }catch(e){} }
+  gate.claiming=false; const s=r && r.state;
+  if (s==="paid"){ forget(); gOpenPass(r); gate.screen=null; gRoute(); gPaid(r); return; }
+  if (s==="declined" || s==="gone" || (s==="unpaid" && Date.now()-p.t>6*3600000) || Date.now()-p.t>7*86400000) forget();
+  if (!loud) return;
+  gate.screen=null; gPlansAgain(); const err=$("gPayErr"); if (err){ err.textContent=G_PAY[s] || "お支払いをまだ確認できていません。インターネットの接続を確かめて、このページをもう一度開いてください。もう一度支払う必要はありません。"; try{ err.scrollIntoView({block:"center"}); }catch(e){} }
+}
+function gPaid(p){
+  const d=new Date(p.until); gate.screen="paid"; gShow(`${gHead()}
+  <h2>ありがとうございます！🎉<br>パスが開きました</h2><p class="en">Thank you! Your pass is open.</p>
+  <p><b>${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日</b>まで使えます。</p>
+  <p class="gsmall">パスのコード Your pass code</p><div class="gmycode">${esc(p.code)}</div>
+  <p class="gsmall">この端末では、もう入力はいりません。別のiPadやパソコンで使う時に、このコードを入力してください。画面を写真に撮っておくと安心です。なくした時は、PayPalの領収書にある取引番号（Transaction ID）でも開けます。</p>
+  <button type="button" class="gbtn" id="gStart">はじめる ▶</button>`);
+  $("gStart").onclick=()=>{ gHide(); gRoute(); gWelcomeIn("pass"); };
+}
+addEventListener("pageshow",e=>{ if (e.persisted && gate.screen && document.querySelector("#gate .gbtn.pay:disabled")) gPlansAgain(); });   // back from PayPal with the browser's back button
+document.addEventListener("visibilitychange",()=>{ if (gateActive && document.visibilityState==="visible" && lsGet("as.pay",null)) gClaim(false); });
+const G_MSG={ empty:"コードを入力してください。 Type your code.", bad:"コードが違うようです。もう一度ご確認ください。 That code didn't match.", error:"このブラウザではコードを確認できませんでした。Safari で開いてください。", "trial-used":"1日体験はすでにお使いいただいています。 The 1-day trial was already used.", "code-used":"このコードはすでに使われています。 This code was already used.", "code-ended":"このコードの期間は終わっています。 This pass has ended.", devices:"このコードは、使える端末の数の上限に達しました。LINEでご連絡ください。", offline:"コードを確認できませんでした。インターネットの接続を確かめて、もう一度お試しください。", have:"すでにフルレッスンをお使いいただけます。 You already have full access." };
 
 function gHide(){ gate.screen=null; const g=$("gate"); g.hidden=true; g.innerHTML=""; document.body.style.overflow=""; }
 function gShow(html){ const keep=gate.screen; const g=$("gate"); g.innerHTML=`<div class="gcard">${html}</div>`; g.hidden=false; g.scrollTop=0; document.body.style.overflow="hidden"; try{ stopShadow(); }catch(e){} gate.screen=keep; return g; }
@@ -4352,9 +4400,9 @@ function gSale(){ return today()<=GATE.promoEnd; }   // the opening sale itself
 function gFounder(){ const f=lsGet("pq.founder",0); return !!f && Date.now()<f+365*86400000; }   // joined during the sale: the same price for the first year
 function gPromo(){ return gSale() || gFounder(); }
 function gNextStory(){ const list=visiblePassages(); const nx=list.find(p=>storyStatus(p).st==="new" && !(rp && p.id===rp.id)) || list.find(p=>storyStatus(p).st!=="done" && !(rp && p.id===rp.id)); return nx||null; }
-function gPayBtn(url, name){ return url ? `<a class="gbtn pay" href="${url}" target="_blank" rel="noopener">${name}パスを PayPal で支払う</a>` : ""; }
+function gPayBtn(url, name, plan, price){ return GATE.payApi ? `<button type="button" class="gbtn pay" data-plan="${plan}" data-price="${price}">${name}パスを PayPal で支払う</button>` : url ? `<a class="gbtn pay" href="${url}" target="_blank" rel="noopener">${name}パスを PayPal で支払う</a>` : ""; }
 function gPlans(blocking, fromCTA){
-  const st=gState(), promo=gPromo(), P=promo?GATE.price.promo:GATE.price.regular, R=GATE.price.regular, L=promo?GATE.pay.promo:GATE.pay.regular, online=!!(L.m1&&L.m3);
+  const st=gState(), promo=gPromo(), P=promo?GATE.price.promo:GATE.price.regular, R=GATE.price.regular, L=promo?GATE.pay.promo:GATE.pay.regular, direct=!!GATE.payApi, online=!direct&&!!(L.m1&&L.m3);
   let nx=null, stop=null; try{ nx=gNextStory(); }catch(e){} try{ const t=tripState(); stop=TRIP[t.n+1]||null; }catch(e){}
   const title = st==="pass-ended" ? "パスの期間が終わりました" : st==="trial-ended" ? "1日体験、おつかれさまでした！" : fromCTA ? "フルレッスンのパス" : "明日の予告 🎬";
   const u=nx?artURL(nx.id):"";
@@ -4366,15 +4414,18 @@ function gPlans(blocking, fromCTA){
   <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日20分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” A little every day adds up to a big difference in a year or two.</p></div>
   ${promo?`<div class="gsale"><span>🎉 オープン記念</span><b>${off1}%オフ</b><span>${gSale()?gEndDay().y+"年"+gEndDay().d+"まで":"最初の1年間は記念価格のまま"}</span></div>`:""}
   <div class="gpass">
-    <div>${promo?`<span class="tag">${off1}%オフ</span>`:""}<div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?(gSale()?`${gEndDay().next}からは $${R.m1}`:`通常 $${R.m1}`):"1回払い"}</div>${gPayBtn(L.m1,"1か月")}</div>
-    <div class="best"><span class="tag">${off3}%オフ · いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?(gSale()?`${gEndDay().next}からは $${R.m3}<br>`:`通常 $${R.m3}<br>`)+`1か月 $${R.m1} × 3回分とくらべて · `:""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div>${gPayBtn(L.m3,"3か月")}</div>
+    <div>${promo?`<span class="tag">${off1}%オフ</span>`:""}<div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?(gSale()?`${gEndDay().next}からは $${R.m1}`:`通常 $${R.m1}`):"1回払い"}</div>${gPayBtn(L.m1,"1か月","m1",P.m1)}</div>
+    <div class="best"><span class="tag">${off3}%オフ · いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?(gSale()?`${gEndDay().next}からは $${R.m3}<br>`:`通常 $${R.m3}<br>`)+`1か月 $${R.m1} × 3回分とくらべて · `:""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div>${gPayBtn(L.m3,"3か月","m3",P.m3)}</div>
   </div>
   <ul class="gl"><li>ボタンや説明はすべて英語。英語の方が得意な子どもが、自分で進められます。</li><li>1日の長さは20分が基本。25分も選べます。</li><li>新しいお話が毎週増えます。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li>${gSale()?`<li>${gEndDay().d}までに始めたご家庭は、最初の1年間ずっとこの価格で続けられます。</li>`:""}</ul>
+  <div class="gerr" id="gPayErr" role="alert"></div>
   ${gTerms()}
+  ${direct?`<p><b>お支払いが終わると、パスがすぐに開きます。</b>PayPalの画面のあと、このページに自動でもどります。</p>`:""}
   ${online?`<p><b>お支払いのあと</b>、LINEで「支払いました」と、PayPalに登録しているお名前を送ってください。確認して、パスのコードをお送りします。</p>`:""}
-  ${gLineBtn(online?"支払ったことをLINEで知らせる":"LINEで申し込む")}
-  <p class="gsmall">${online?"":"お支払いの確認後、LINEでパスのコードをお送りします。"}届いたコードをここに入力してください。</p>${gCodeBox("AS3-XXXX-XXXX")}
+  ${gLineBtn(direct?"お支払いで困った時は、LINEで聞く":online?"支払ったことをLINEで知らせる":"LINEで申し込む")}
+  <p class="gsmall">${direct?"別の端末で支払った方は、パスのコードか、PayPalの領収書の取引番号（Transaction ID）を入力してください。":(online?"":"お支払いの確認後、LINEでパスのコードをお送りします。")+"届いたコードをここに入力してください。"}</p>${gCodeBox("AS3-XXXX-XXXX")}
   <div class="glinks">${blocking?"":`<button type="button" id="gClose">${fromCTA?"もどる":"今日はここまで。また明日！"} ▸</button>`}</div>`);
+  $("gate").querySelectorAll(".gbtn.pay[data-plan]").forEach(b=>b.onclick=()=>gPay(b.dataset.plan, +b.dataset.price, b));
   gWireCode(); const c=$("gClose"); if (c) c.onclick=()=>{ if (fromCTA) gCTA(); else gHide(); };
 }
 // the thin bar at the top
@@ -4391,7 +4442,7 @@ function gLevels(){
   let ch=false; profiles.forEach((p,i)=>{ const g=p.grade||[2,4][i]||2; if (!Ls.includes(g)){ p.grade=Ls.filter(n=>n<g).pop()||Ls[0]; ch=true; } }); if (ch) store.set("pq.profiles",profiles); syncGrade();
 }
 function gRoute(){
-  if (!gateActive) return; const s=gState(), wasFree=!!gate.free;
+  if (!gateActive || gate.screen==="paying" || gate.screen==="paid") return; const s=gState(), wasFree=!!gate.free;
   if (s==="none"){ if (wasFree) return; const g=lsGet("as.gate",null); if (g && GATE.levels.includes(g.free)){ gEnterFree(g.free, true); if (g.done) gCTA(); } else if (gate.screen!=="welcome") gWelcome(); return; }
   gate.free=null; document.body.classList.remove("gfree"); if (s!=="full") gLevels(); gBar(); try{ applyLen(); tick(); }catch(e){}
   if (wasFree){ try{ renderWho(); syncGrade(); renderStars(); renderStamp(); showTab("read"); }catch(e){} }
@@ -4411,7 +4462,11 @@ function gAfterDay(part){
   try{
     const c=gq.get("trial")||gq.get("code");
     if (c){ const r=await gRedeem(c); try{ history.replaceState(null,"",location.pathname); }catch(e){} gRoute(); if (r==="trial"||r==="pass") gWelcomeIn(r); return; }
-    gRoute();
+    if (GATE.payApi && gq.get("pay")!=null){   // back from PayPal
+      const tk=gq.get("token"), back=gq.get("pay")==="1" && /^[A-Z0-9]{8,30}$/.test(tk||""); try{ history.replaceState(null,"",location.pathname); }catch(e){}
+      if (back){ lsSet("as.pay",{order:tk,t:Date.now()}); await gClaim(true); }
+      else { try{ localStorage.removeItem("as.pay"); }catch(e){} gPlansAgain(); gRoute(); }
+    } else { gRoute(); gClaim(false); }
     setInterval(()=>{ try{ if (/ended/.test(gState()) && $("gate").hidden) gRoute(); }catch(e){} }, 60000);
   }catch(e){ console.error("gate", e); }
 })();
