@@ -116,14 +116,11 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .wmode span{padding:6px 16px;font-family:var(--display);font-size:14px;font-weight:600;color:var(--sea)}
 .model .say .qtext{font-family:var(--model);font-size:22px;line-height:1.6;color:var(--ink);display:block;text-align:left}
 .model .ch.q{font-size:clamp(64px,10vw,96px)}
-/* the timer: only the number and the ring that runs down, no box */
-.clock{--tc:#2563EB;position:relative;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:0 0 12px}
+/* the timer: the ring stays in the corner wherever the page is scrolled, and its buttons sit beside the Read / Write tabs.
+   Bottom right, because the line being read is kept above the lowest 110px. Taps go through the ring to what is below it */
+.clock{--tc:#2563EB}
 .clock.low{--tc:#EA7A00}.clock.over{--tc:#D32F2F}
-.clock .face{flex:none;width:84px;height:84px}   /* keeps the place while the ring floats */
-.clock .dial{position:relative;width:84px;height:84px}
-/* scrolled away from the top: the ring follows in the corner. Bottom right, because the line being read is kept above the lowest 110px. Taps go through to the words below it */
-.clock .dial.float{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;pointer-events:none;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px var(--paper),0 4px 16px rgba(0,0,0,.28);animation:dialin .2s ease-out}
-@keyframes dialin{from{opacity:0;transform:scale(.6)}}
+.clock .dial{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;width:84px;height:84px;pointer-events:none;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px var(--paper),0 4px 16px rgba(0,0,0,.28)}
 .clock .pie{display:block;width:100%;height:100%}
 .clock .pie .pbg{fill:color-mix(in srgb,var(--ink) 12%,var(--paper))}
 .clock .pie .pfill{fill:none;stroke:var(--tc);stroke-width:17;transition:stroke-dasharray 1s linear}
@@ -133,17 +130,17 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .clock.low .big{color:var(--tc)}
 .clock.over .big{color:var(--tc);animation:blink 1s steps(2,start) infinite}
 @keyframes blink{to{opacity:.55}}
-@media (prefers-reduced-motion:reduce){.clock.over .big,.clock .dial.float{animation:none}}
+@media (prefers-reduced-motion:reduce){.clock.over .big{animation:none}}
 .clock .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* for screen readers */
 .clock .steps{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .clock .st{display:flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:14px;background:var(--bg);font-size:13px;font-weight:800;color:var(--muted);min-width:76px}
 .clock .st b{font-family:var(--display);font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
 .clock .st.now{background:var(--sun);color:var(--sun-ink)}.clock .st.now b{color:var(--sun-ink)}
 .clock .st.done{opacity:.45;text-decoration:line-through}
-.clock .ctl{display:flex;gap:6px;flex-wrap:wrap}
-.clock .ctl button{padding:10px 14px;border-radius:14px;background:var(--paper);font-size:14px;font-weight:800}
-.clock .ctl .snd{font-size:18px;padding:8px 10px}
-.clock .ctl .go{background:var(--sun);color:var(--sun-ink);font-family:var(--display);font-size:16px;font-weight:700}
+.clock .ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.clock .ctl button{padding:8px 13px;border-radius:999px;background:var(--paper);font-size:14px;font-weight:800;white-space:nowrap}
+.clock .ctl .snd{font-size:16px;padding:8px 11px}
+.clock .ctl .go{background:var(--sun);color:var(--sun-ink);font-family:var(--display);font-size:15px;font-weight:700}
 .clock.paused .pie{opacity:.45}
 .tbanner{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:60;pointer-events:none;background:var(--sun);color:var(--sun-ink);border-radius:26px;padding:16px 26px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;animation:tban 3.2s ease-in-out both}
 .tbanner .ts{font-size:30px;letter-spacing:.1em}
@@ -152,8 +149,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .tbanner .ts{white-space:nowrap}
 @media (max-width:560px){.tbanner{top:30%;padding:14px 18px}}
 @keyframes tban{0%{opacity:0;transform:translateX(-50%) scale(.7)}12%{opacity:1;transform:translateX(-50%) scale(1.06)}20%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(.96)}}
-@media (max-width:560px){.clock .ctl button{padding:8px 12px}.clock .dial.float{width:70px;height:70px}.clock .dial.float .big{font-size:28px}.clock .dial.float .big.sec{font-size:18px}}
-@media (max-width:380px){.clock{gap:8px}.clock .ctl{gap:4px}.clock .ctl button{padding:8px 9px}}
+@media (max-width:560px){.clock .dial{width:70px;height:70px}.clock .big{font-size:28px}.clock .big.sec{font-size:18px}
+  .clock .ctl{gap:4px;justify-content:flex-end}.clock .ctl .w{display:none}.clock .ctl button{padding:8px 10px}}
 .stamp{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#FDE0DC;color:#B3261E;font-family:var(--display);font-weight:700;font-size:15px;border:2px solid #B3261E;transform:rotate(-3deg)}
 .stamp.half{background:var(--paper);color:var(--muted);border-color:var(--line);transform:none}
 .stamp button{font:inherit;color:inherit;background:none;border:0;padding:6px 2px;margin:-6px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
@@ -170,9 +167,13 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .cal .d b{font-size:14px}
 .cal .d small{font-size:9px}
 .tabs{display:flex;gap:6px;background:var(--paper);border-radius:999px;padding:4px;width:max-content;margin:0 auto 12px}
-@media (min-width:1000px){.clock{margin-bottom:-65px}.clock~.tabs{margin-bottom:31px}}   /* beside the tabs: the timer takes no row of its own */
+.toprow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:0 0 12px}
+.toprow .tabs{grid-column:2;margin:0}
+@media (max-width:700px){.toprow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}}
 .tabs button{padding:8px 18px;border-radius:999px;font-family:var(--display);font-size:16px;font-weight:600;color:var(--muted)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+@media (max-width:560px){.toprow .tabs{gap:2px}.toprow .tabs button{padding:8px 13px}}
+@media (max-width:380px){.toprow .tabs button{padding:8px 9px;font-size:15px}}
 /* cloud sync box */
 .syncbox{background:var(--paper);border-radius:18px;padding:14px 16px;margin:0 auto 12px;max-width:620px;font-size:14px;font-weight:600}
 .syncbox .code{font-family:ui-monospace,Menlo,monospace;font-size:20px;letter-spacing:1px;background:var(--bg);padding:6px 12px;border-radius:10px;display:inline-block;user-select:all;-webkit-user-select:all}
@@ -448,7 +449,7 @@ textarea{width:100%;font:inherit;font-family:var(--model);font-size:18px;padding
 #gbar button{background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:800}
 body.demo #syncChip,body.demo #syncBox,body.demo #openSafari{display:none!important}
 body.demo::after{content:"見本の画面です。記録は保存されません。";position:fixed;left:8px;bottom:8px;z-index:95;background:rgba(31,42,51,.82);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;pointer-events:none}
-body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree #syncChip,body.gfree #openSafari,body.gfree #syncBox,body.gfree #clock,body.gfree .tabs,body.gfree .rtop,body.gfree #tripCard,body.gfree #kqCard,body.gfree #storyProg,body.gfree #storyCards,body.gfree #quiz,body.gfree #calBox,body.gfree #writeQ,body.gfree #addBox{display:none!important}
+body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree #syncChip,body.gfree #openSafari,body.gfree #syncBox,body.gfree .toprow,body.gfree .rtop,body.gfree #tripCard,body.gfree #kqCard,body.gfree #storyProg,body.gfree #storyCards,body.gfree #quiz,body.gfree #calBox,body.gfree #writeQ,body.gfree #addBox{display:none!important}
 /* icons (see ICONS): matcha line with a little yellow; on coloured buttons the line takes the button's text colour */
 m-i{display:inline-block;width:1.4em;height:1.4em;vertical-align:-.34em;flex:none;--iy:#FFD24A;color:#17633A}
 m-i[hidden]{display:none}
@@ -503,16 +504,18 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 <div class="trip" id="trip" hidden role="dialog" aria-label="Japan Trip"><div class="tripp" id="tripp"></div></div>
 <div class="kq" id="kq" hidden role="dialog" aria-label="Kanji Check"><div class="kqp" id="kqp"></div></div>
 <div class="kqconf" id="kqConf"></div>
-<div class="clock" id="clock" aria-live="off">
-  <div class="face"><div class="dial" id="clockDial"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pmid" cx="18" cy="18" r="12"/></svg><div><div class="lbl" id="clockLbl">TODAY · 25 MIN</div><div class="big" id="clockBig">25</div></div></div></div>
-  <div class="steps" id="clockSteps" hidden></div>
-  <div class="ctl"><button type="button" class="go" id="clockStart">▶ Start 25 min</button><select id="lenSel" hidden aria-label="Lesson length" style="font:inherit;font-weight:800;border-radius:999px;padding:8px 12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)"><option value="20">20 min</option><option value="25">25 min</option></select><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockPause" hidden>⏸ Pause</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
-</div>
-<div class="tbanner" id="tBanner" aria-live="polite" hidden></div>
+<div class="toprow">
 <nav class="tabs" role="tablist">
   <button role="tab" id="tabRead" aria-selected="true" type="button">📖 Read</button>
   <button role="tab" id="tabWrite" aria-selected="false" type="button">✏️ Write</button>
 </nav>
+<div class="clock" id="clock" aria-live="off">
+  <div class="dial" id="clockDial"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pmid" cx="18" cy="18" r="12"/></svg><div><div class="lbl" id="clockLbl">TODAY · 25 MIN</div><div class="big" id="clockBig">25</div></div></div>
+  <div class="steps" id="clockSteps" hidden></div>
+  <div class="ctl"><button type="button" class="go" id="clockStart">▶ Start<span class="w"> 25 min</span></button><select id="lenSel" hidden aria-label="Lesson length" style="font:inherit;font-weight:800;border-radius:999px;padding:8px 12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)"><option value="20">20 min</option><option value="25">25 min</option></select><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockPause" hidden>⏸ Pause</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
+</div>
+</div>
+<div class="tbanner" id="tBanner" aria-live="polite" hidden></div>
 
 <div id="writeTab" hidden>
 <div class="wmode" id="wmode"><span id="wmInfo">Today's words</span></div>
@@ -3057,7 +3060,7 @@ const PLANS={20:[10,6,3,1],25:[13,7,3,2]}, LEN_WORD={20:"Twenty",25:"Twenty-five
 let TOTAL_MIN=25;
 function lessonLen(){ const a=lsGet("pq.access",null), fam=!a || a.k==="family"; const v=+lsGet("pq.len",0); if (!fam && PLANS[v]) return v; return fam ? 25 : 20; }
 function applyLen(){ const L=lessonLen(), m=PLANS[L]; PLAN.forEach((p,i)=>{ p.min=m[i]; }); TOTAL_MIN=L;
-  try{ $("clockStart").textContent=`▶ Start ${L} min`; const a=lsGet("pq.access",null), sel=$("lenSel"); sel.value=String(L); sel.hidden=!(a && a.k!=="family") || !!clk; }catch(e){} }
+  try{ $("clockStart").innerHTML=`▶ Start<span class="w"> ${L} min</span>`; const a=lsGet("pq.access",null), sel=$("lenSel"); sel.value=String(L); sel.hidden=!(a && a.k!=="family") || !!clk; }catch(e){} }
 let clk = store.get("pq.clock", null);   // {start, step, stepStart, paused}
 let clkTimer=null; let clkChimed={}; let clkSound=store.get("pq.clockSound",true); let lastTick=-1; let ac=null;
 function beep(f,dur,vol){ if (!clkSound) return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==="suspended") ac.resume(); const o=ac.createOscillator(), g=ac.createGain(); o.type="square"; o.frequency.value=f; o.connect(g); g.connect(ac.destination); const t=ac.currentTime; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.start(t); o.stop(t+dur+0.02); }catch(e){} }
@@ -3075,7 +3078,7 @@ function clkNow(){ return (clk && clk.paused) ? clk.paused : Date.now(); }   /* 
 function stepLeft(){ if (!clk) return 0; return PLAN[clk.step].min*60 - (clkNow()-clk.stepStart)/1000; }
 function totalLeft(){ if (!clk) return TOTAL_MIN*60; return TOTAL_MIN*60 - (clkNow()-clk.start)/1000; }
 function clkButtons(){ const on=!!clk; $("clockStart").hidden=on; $("clockNext").hidden=!on; $("clockReset").hidden=!on; $("clockPause").hidden=!on || totalLeft()<=0;
-  $("clockPause").textContent=(clk && clk.paused) ? "▶ Resume" : "⏸ Pause"; $("clockPause").classList.toggle("go", !!(clk && clk.paused)); }
+  { const w=(clk && clk.paused) ? "Resume" : "Pause"; $("clockPause").innerHTML=(w==="Resume"?"▶":"⏸")+`<span class="w"> ${w}</span>`; $("clockPause").setAttribute("aria-label",w); } $("clockPause").classList.toggle("go", !!(clk && clk.paused)); }
 function ding(kind){ if (!clkSound) return; try{ const ac=new (window.AudioContext||window.webkitAudioContext)(); const notes=kind==="end"?[660,880,1100]:[880,660]; notes.forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0.0001,ac.currentTime+i*0.18); g.gain.exponentialRampToValueAtTime(0.3,ac.currentTime+i*0.18+0.02); g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+i*0.18+0.17); o.start(ac.currentTime+i*0.18); o.stop(ac.currentTime+i*0.18+0.2); }); }catch(e){} }
 /* every 5 minutes: a banner shows the time left, a chime plays and Macha says it in English */
 const T_KANA={5:"ごふん",10:"じゅっぷん",15:"じゅうごふん",20:"にじゅっぷん"};
@@ -3100,10 +3103,8 @@ function timeMarksWarm(){}
 function timeMarksCheck(){ if (!clk || clk.paused) return; const el=TOTAL_MIN*60-totalLeft(); clk.ms=clk.ms||{}; let ch=false;
   for (const m of tMarks()){ if (el>=m*60 && !clk.ms[m]){ clk.ms[m]=1; ch=true; if (el-m*60<20) timeMark(m); } }   /* a star that was passed while the app was closed lights up quietly */
   if (ch) store.set("pq.clock",clk); }
-function dialFloat(){ const f=$("clockDial").parentElement.getBoundingClientRect(); $("clockDial").classList.toggle("float", f.height>0 && f.bottom<f.height*0.4); }   /* the time left stays in sight wherever the page is scrolled */
-window.addEventListener("scroll",dialFloat,{passive:true}); window.addEventListener("resize",dialFloat);
 function tick(){
-  renderPie(); dialFloat();
+  renderPie();
   const c=$("clock"); if (!clk){ $("clockBig").textContent=fmtMin(TOTAL_MIN*60); $("clockBig").classList.remove("sec"); $("clockLbl").textContent=`TODAY · ${TOTAL_MIN} MIN`; c.className="clock"; renderSteps(); return; }
   const tl=totalLeft(), sl=stepLeft(), p=PLAN[clk.step];
   $("clockBig").textContent=fmtMin(tl); $("clockBig").classList.toggle("sec",tl>0&&tl<=59); $("clockLbl").textContent=clk.paused?"PAUSED · tap ▶ Resume":tl>0?"FOCUS TIME · LEFT":"TIME'S UP";
