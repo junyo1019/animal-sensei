@@ -23,7 +23,7 @@ Q 木の えだの 巣では、何が ねむって いましたか。 | ねこ |
 Q おじいちゃんは 何と 言いましたか。 | よく がんばった | *あと 二ページだね | もう ねなさい | Look at what おじいちゃん said.
 W あなたが 今 一番 伝えたい 思いを、だれかに 向けて 書きましょう。 | お母さん、いつも おいしい ごはんを 作って くれて ありがとう。
 @ g4w36e | 作文の 日:四年生を ふり返って | 4
-{金曜日|きんようび|Friday}、マチャは {四年生|よねんせい|fourth grade}を ふり{返って|かえって|look back}、{日記|にっき|diary}の {形|かたち|form}で {書きました|かきました|wrote}。「{三月|さんがつ|March}{二十日|はつか|20th}。{今日|きょう|today}で {四年生|よねんせい|fourth grade}の {国語|こくご|Japanese class}が おわった。{一年|いちねん|a year}かけて、{五人|ごにん|five}で {町|まち|town}の {新聞|しんぶん|newspaper}を {作った|つくった|made}。{町|まち|town}の {人|ひと|people}に {話|はなし|stories}を {聞き|きき|ask}、{調べ|しらべ|research}、{伝えた|つたえた|conveyed}。{言葉|ことば|words}に {思い|おもい|thoughts}を のせると、{人|ひと|people}の {心|こころ|hearts}が {動く|うごく|move}と {知った|しった|learned}。{五年生|ごねんせい|fifth grade}では、もっと {遠く|とおく|far}まで {声|こえ|voice}を とどけたい。」
+{金曜日|きんようび|Friday}、マチャは {四年生|よねんせい|fourth grade}を ふり{返って|かえって|look back}、{日記|にっき|diary}の {形|かたち|form}で {書きました|かきました|wrote}。「{三月|さんがつ|March}{二十日|はつか|20th}。{今日|きょう|today}で {四年生|よねんせい|fourth grade}の {国語|こくご|Japanese class}が おわった。{一年|いちねん|a year}かけて、{五人|ごにん|five}で {町|まち|town}の {新聞|しんぶん|newspaper}を {作った|つくった|made}。{町|まち|town}の {人|ひと|people}に {話|はなし|stories}を {聞き|きき|ask}、{調べ|しらべ|research}、{伝えた|つたえた|conveyed}。{言葉|ことば|words}に {思い|おもい|thoughts}を のせると、{人|ひと|people}の {心|こころ|hearts}が {動く|うごく|move}と {知った|しった|learned}。ぼくが {友だち|ともだち|friend}を {信じれば|しんじれば|if you believe}、{友だち|ともだち|friend}も ぼくを {信じて|しんじて|believe} くれると {知った|しった|learned}。{五年生|ごねんせい|fifth grade}では、もっと {遠く|とおく|far}まで {声|こえ|voice}を とどけたい。」
 Q 五人は 一年かけて 何を 作りましたか。 | 地図 | *町の 新聞 | ロボット | Look at what マチャ wrote.
 Q 言葉に 思いを のせると、どう なると 知りましたか。 | 声が 大きく なる | *人の 心が 動く | 早く 書ける | Look at what マチャ wrote.
 Q 五年生では 何を したいと 書きましたか。 | 新聞を 続けたい | *もっと 遠くまで 声を とどけたい | げきを したい | Look at the last sentence.
