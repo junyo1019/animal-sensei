@@ -1,0 +1,24 @@
+{
+ "name": "録音スタジオ",
+ "short_name": "録音スタジオ",
+ "description": "マチャの声を録音する",
+ "lang": "ja",
+ "id": "studio",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbfdf6",
+ "theme_color": "#5f8a2f",
+ "icons": [
+  {
+   "src": "studio-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "studio-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
