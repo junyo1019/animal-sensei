@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#EEF5EC"><meta name="apple-mobile-web-app-title" content="アニマル先生"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="macha-icon.png?v=4"><link rel="icon" type="image/png" href="favicon.png?v=4"><style>:root{color-scheme:light}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Animal Sensei</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&family=Klee+One:wght@600&family=Amarante&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&family=Klee+One:wght@600&display=swap">
 <style>
 /* Layout: one-screen practice board. Left = the model character and the coach's bubble, right = the writing square. 46-character map below. */
 :root{
@@ -116,40 +116,31 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .wmode span{padding:6px 16px;font-family:var(--display);font-size:14px;font-weight:600;color:var(--sea)}
 .model .say .qtext{font-family:var(--model);font-size:22px;line-height:1.6;color:var(--ink);display:block;text-align:left}
 .model .ch.q{font-size:clamp(64px,10vw,96px)}
-.clock{position:sticky;top:6px;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.08);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;background:var(--paper);border-radius:22px;padding:10px 16px;margin:0 0 12px;border:3px solid transparent}
-.clock{--tc:#2563EB}.clock.on{border-color:var(--tc)}
-.clock.low{--tc:#EA7A00;border-color:var(--tc)}
+/* the timer: only the number and the ring that runs down, no box */
+.clock{--tc:#2563EB;position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:0 0 12px}
+.clock.low{--tc:#EA7A00}.clock.over{--tc:#D32F2F}
+.clock .face{position:relative;flex:none;width:84px;height:84px}
+.clock .pie{display:block;width:100%;height:100%}
+.clock .pie .pbg{fill:color-mix(in srgb,var(--ink) 12%,var(--paper))}
+.clock .pie .pfill{fill:none;stroke:var(--tc);stroke-width:17;transition:stroke-dasharray 1s linear}
+.clock .pie .pmid{fill:var(--paper)}
+.clock .big{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:34px;font-weight:800;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.clock .big.sec{font-size:21px}
 .clock.low .big{color:var(--tc)}
-.clock.over{border-color:#B3261E}.clock.over .big{color:#B3261E;animation:blink 1s steps(2,start) infinite}
+.clock.over .big{color:var(--tc);animation:blink 1s steps(2,start) infinite}
 @keyframes blink{to{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.clock.over .big{animation:none}}
-.clock .big{font-family:var(--display);font-weight:700;font-size:clamp(48px,7vw,76px);line-height:1;letter-spacing:.04em;color:var(--ink);font-variant-numeric:tabular-nums;min-width:4.2ch;font-weight:800}
-.clock .lbl{font-size:13px;font-weight:800;color:var(--ink);opacity:.75;letter-spacing:.08em}
+.clock .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* for screen readers */
 .clock .steps{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .clock .st{display:flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:14px;background:var(--bg);font-size:13px;font-weight:800;color:var(--muted);min-width:76px}
 .clock .st b{font-family:var(--display);font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
 .clock .st.now{background:var(--sun);color:var(--sun-ink)}.clock .st.now b{color:var(--sun-ink)}
 .clock .st.done{opacity:.45;text-decoration:line-through}
-.clock .ctl{display:flex;gap:6px;grid-column:3;justify-self:end}
-.clock .ctl button{padding:10px 14px;border-radius:14px;background:var(--bg);font-size:14px;font-weight:800}
+.clock .ctl{display:flex;gap:6px;flex-wrap:wrap}
+.clock .ctl button{padding:10px 14px;border-radius:14px;background:var(--paper);font-size:14px;font-weight:800}
 .clock .ctl .snd{font-size:18px;padding:8px 10px}
 .clock .ctl .go{background:var(--sun);color:var(--sun-ink);font-family:var(--display);font-size:16px;font-weight:700}
-.clock .bar{grid-column:1/-1;height:12px;border-radius:6px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
-.clock .bar i{display:block;height:100%;width:0;background:var(--tc);transition:width 1s linear}
-.clock .face{display:flex;align-items:center;gap:12px}
-.clock .pie{width:clamp(52px,7vw,72px);height:clamp(52px,7vw,72px);flex:none}
-.clock .pie .pbg{fill:color-mix(in srgb,var(--ink) 12%,transparent)}
-.clock .pie .pfill{fill:none;stroke:var(--tc);stroke-width:17;transition:stroke-dasharray 1s linear}
-.clock .pie .pring{fill:none;stroke:var(--ink);stroke-width:2}
-.clock.over{--tc:#D32F2F}
 .clock.paused .pie{opacity:.45}
-.clock .barwrap{grid-column:1/-1;position:relative;padding:11px 12px 3px 0}
-.clock .barwrap .bar{grid-column:auto}
-.clock .marks{position:absolute;left:0;right:12px;top:0;height:30px;pointer-events:none}
-.clock .marks span{position:absolute;top:0;transform:translateX(-50%);font-size:22px;line-height:30px;filter:grayscale(1);opacity:.35;transition:opacity .3s,filter .3s}
-.clock .marks span.on{filter:none;opacity:1}
-.clock .marks span.pop{animation:starpop .9s ease-out}
-@keyframes starpop{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(2.4) rotate(-12deg)}100%{transform:translateX(-50%) scale(1)}}
 .tbanner{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:60;pointer-events:none;background:var(--sun);color:var(--sun-ink);border-radius:26px;padding:16px 26px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;animation:tban 3.2s ease-in-out both}
 .tbanner .ts{font-size:30px;letter-spacing:.1em}
 .tbanner .tj{font-family:var(--display);font-weight:700;font-size:clamp(28px,7.5vw,46px);line-height:1.25;white-space:nowrap}
@@ -157,8 +148,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .tbanner .ts{white-space:nowrap}
 @media (max-width:560px){.tbanner{top:30%;padding:14px 18px}}
 @keyframes tban{0%{opacity:0;transform:translateX(-50%) scale(.7)}12%{opacity:1;transform:translateX(-50%) scale(1.06)}20%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(.96)}}
-@media (max-width:700px){.clock{grid-template-columns:1fr auto}.clock .steps{grid-column:1/-1}}
-@media (max-width:560px){.clock{grid-template-columns:1fr;gap:8px}.clock .ctl{grid-column:1/-1;justify-self:start;flex-wrap:wrap}.clock .ctl button{padding:8px 12px}}
+@media (max-width:560px){.clock .ctl button{padding:8px 12px}}
+@media (max-width:380px){.clock{gap:8px}.clock .ctl{gap:4px}.clock .ctl button{padding:8px 9px}}
 .stamp{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#FDE0DC;color:#B3261E;font-family:var(--display);font-weight:700;font-size:15px;border:2px solid #B3261E;transform:rotate(-3deg)}
 .stamp.half{background:var(--paper);color:var(--muted);border-color:var(--line);transform:none}
 .stamp button{font:inherit;color:inherit;background:none;border:0;padding:6px 2px;margin:-6px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
@@ -175,6 +166,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .cal .d b{font-size:14px}
 .cal .d small{font-size:9px}
 .tabs{display:flex;gap:6px;background:var(--paper);border-radius:999px;padding:4px;width:max-content;margin:0 auto 12px}
+@media (min-width:1000px){.clock{margin-bottom:-65px}.clock~.tabs{margin-bottom:31px}}   /* beside the tabs: the timer takes no row of its own */
 .tabs button{padding:8px 18px;border-radius:999px;font-family:var(--display);font-size:16px;font-weight:600;color:var(--muted)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
 /* cloud sync box */
@@ -472,7 +464,6 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 .kqconf i m-i{display:block}
 :root .kqcard .ic m-i,:root .tripcard m-i,:root .tripp m-i{color:#17633A}   /* these cards stay light in the dark theme */
 </style>
-<link rel="stylesheet" href="deco/deco.css?v=20261223e">   <!-- carved frames, edges and numbers: everything about them is in deco/ -->
 
 <div id="gbar" hidden></div>
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
@@ -509,10 +500,9 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 <div class="kq" id="kq" hidden role="dialog" aria-label="Kanji Check"><div class="kqp" id="kqp"></div></div>
 <div class="kqconf" id="kqConf"></div>
 <div class="clock" id="clock" aria-live="off">
-  <div class="face"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pring" cx="18" cy="18" r="17"/></svg><div><div class="lbl" id="clockLbl">TODAY · 25 MIN</div><div class="big" id="clockBig">25:00</div></div></div>
+  <div class="face"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pmid" cx="18" cy="18" r="12"/></svg><div><div class="lbl" id="clockLbl">TODAY · 25 MIN</div><div class="big" id="clockBig">25:00</div></div></div>
   <div class="steps" id="clockSteps" hidden></div>
   <div class="ctl"><button type="button" class="go" id="clockStart">▶ Start 25 min</button><select id="lenSel" hidden aria-label="Lesson length" style="font:inherit;font-weight:800;border-radius:999px;padding:8px 12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)"><option value="20">20 min</option><option value="25">25 min</option></select><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockPause" hidden>⏸ Pause</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
-  <div class="barwrap"><div class="bar"><i id="clockBar"></i></div><div class="marks" id="clockStars"></div></div>
 </div>
 <div class="tbanner" id="tBanner" aria-live="polite" hidden></div>
 <nav class="tabs" role="tablist">
@@ -3071,6 +3061,7 @@ $("clockSound").onclick=()=>{ clkSound=!clkSound; store.set("pq.clockSound",clkS
 $("clockSound").textContent=clkSound?"🔔":"🔕";
 
 function fmt(sec){ sec=Math.max(0,Math.round(sec)); return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"); }
+function fmtMin(sec){ sec=Math.max(0,Math.ceil(sec)); return sec>0&&sec<60?fmt(sec):String(Math.ceil(sec/60)); }   /* the ring shows whole minutes, and seconds only in the last minute */
 function renderSteps(){
   const box=$("clockSteps"); box.innerHTML="";
   PLAN.forEach((p,i)=>{ const d=document.createElement("div"); d.className="st"+(clk&&i===clk.step?" now":"")+(clk&&i<clk.step?" done":""); d.id="st"+i;
@@ -3082,7 +3073,7 @@ function totalLeft(){ if (!clk) return TOTAL_MIN*60; return TOTAL_MIN*60 - (clkN
 function clkButtons(){ const on=!!clk; $("clockStart").hidden=on; $("clockNext").hidden=!on; $("clockReset").hidden=!on; $("clockPause").hidden=!on || totalLeft()<=0;
   $("clockPause").textContent=(clk && clk.paused) ? "▶ Resume" : "⏸ Pause"; $("clockPause").classList.toggle("go", !!(clk && clk.paused)); }
 function ding(kind){ if (!clkSound) return; try{ const ac=new (window.AudioContext||window.webkitAudioContext)(); const notes=kind==="end"?[660,880,1100]:[880,660]; notes.forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0.0001,ac.currentTime+i*0.18); g.gain.exponentialRampToValueAtTime(0.3,ac.currentTime+i*0.18+0.02); g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+i*0.18+0.17); o.start(ac.currentTime+i*0.18); o.stop(ac.currentTime+i*0.18+0.2); }); }catch(e){} }
-/* every 5 minutes: a star lights up on the bar, a banner shows the time left, a chime plays and Macha says it in English */
+/* every 5 minutes: a banner shows the time left, a chime plays and Macha says it in English */
 const T_KANA={5:"ごふん",10:"じゅっぷん",15:"じゅうごふん",20:"にじゅっぷん"};
 function tLine(left){ const half=(left*2===TOTAL_MIN); return {
   jp:"あと "+left+(left%10===0?"ぷん":"ふん")+(left===5?"！":" だよ"),
@@ -3091,16 +3082,12 @@ function tLine(left){ const half=(left*2===TOTAL_MIN); return {
   big:left+" minutes left!", sub:(left===5?"Last push!":half?"Half way there!":"Keep going!"),
   sayEn:left+" minutes left! "+(left===5?"Last push!":half?"You're half way there!":"Keep going!") }; }
 function tMarks(){ const out=[]; for (let m=5;m<TOTAL_MIN;m+=5) out.push(m); return out; }   /* minutes passed at each star; the last star is the finish */
-function renderClockStars(){ const box=$("clockStars"); if (!box) return; const el=clk?Math.max(0,TOTAL_MIN*60-totalLeft()):0, ms=tMarks().concat([TOTAL_MIN]);
-  if (box.children.length!==ms.length || box.dataset.t!==String(TOTAL_MIN)){ box.dataset.t=String(TOTAL_MIN); box.innerHTML=ms.map(m=>`<span style="left:${100*m/TOTAL_MIN}%">${m===TOTAL_MIN?"🏁":"⭐"}</span>`).join(""); }
-  ms.forEach((m,i)=>box.children[i].classList.toggle("on", !!clk && el>=m*60)); }
 function renderPie(){ const f=$("clockPieFill"); if (!f) return; const C=2*Math.PI*8.5, fr=Math.max(0,Math.min(1,totalLeft()/(TOTAL_MIN*60))); f.setAttribute("stroke-dasharray",(C*fr).toFixed(2)+" "+C.toFixed(2)); }
 function micBusy(){ return !!reading || !!qrecStop || !!wrec || !!wreadStop || (shadowOn && !shadowPaused); }
 function chime3(){ if (!clkSound) return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==="suspended") ac.resume(); [784,988,1175].forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(); o.type="sine"; o.frequency.value=f; o.connect(g); g.connect(ac.destination); const t=ac.currentTime+i*0.16; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.3,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.5); o.start(t); o.stop(t+0.55); }); }catch(e){} }
 let tBanT=null;
 function timeMark(m){ const left=TOTAL_MIN-m, L=tLine(left), n=m/5, tot=tMarks().length+1;
   try{ const b=$("tBanner"); b.innerHTML=`<div class="ts">${"⭐".repeat(n)}${"☆".repeat(Math.max(0,tot-n))}</div><div class="tj">${L.big}</div><div class="te">${L.sub}</div>`; b.hidden=true; void b.offsetWidth; b.hidden=false; clearTimeout(tBanT); tBanT=setTimeout(()=>{ b.hidden=true; },3200); }catch(e){}
-  try{ const sp=$("clockStars").children[n-1]; if (sp){ sp.classList.remove("pop"); void sp.offsetWidth; sp.classList.add("pop"); } }catch(e){}
   chime3();
   if (!clkSound || micBusy()) return;   /* never talk over the child's reading or over Macha's own reading: the chime and the banner are enough then */
   setTimeout(async ()=>{ if (micBusy()) return;
@@ -3110,13 +3097,12 @@ function timeMarksCheck(){ if (!clk || clk.paused) return; const el=TOTAL_MIN*60
   for (const m of tMarks()){ if (el>=m*60 && !clk.ms[m]){ clk.ms[m]=1; ch=true; if (el-m*60<20) timeMark(m); } }   /* a star that was passed while the app was closed lights up quietly */
   if (ch) store.set("pq.clock",clk); }
 function tick(){
-  renderPie(); renderClockStars();
-  const c=$("clock"); if (!clk){ $("clockBig").textContent=fmt(TOTAL_MIN*60); $("clockLbl").textContent=`TODAY · ${TOTAL_MIN} MIN`; c.className="clock"; $("clockBar").style.width="0"; renderSteps(); return; }
+  renderPie();
+  const c=$("clock"); if (!clk){ $("clockBig").textContent=fmtMin(TOTAL_MIN*60); $("clockBig").classList.remove("sec"); $("clockLbl").textContent=`TODAY · ${TOTAL_MIN} MIN`; c.className="clock"; renderSteps(); return; }
   const tl=totalLeft(), sl=stepLeft(), p=PLAN[clk.step];
-  $("clockBig").textContent=fmt(tl); $("clockLbl").textContent=clk.paused?"PAUSED · tap ▶ Resume":tl>0?"FOCUS TIME · LEFT":"TIME'S UP";
+  $("clockBig").textContent=fmtMin(tl); $("clockBig").classList.toggle("sec",tl>0&&tl<=59); $("clockLbl").textContent=clk.paused?"PAUSED · tap ▶ Resume":tl>0?"FOCUS TIME · LEFT":"TIME'S UP";
   c.className="clock on"+(tl<=300&&tl>180?" low":"")+(tl<=180?" over":"")+(clk.paused?" paused":"");
-  if (clk.paused){ $("clockBar").style.width=Math.min(100, 100*(1-tl/(TOTAL_MIN*60)))+"%"; return; }   /* no ticking sounds and no "time's up" while paused */
-  $("clockBar").style.width=Math.min(100, 100*(1-tl/(TOTAL_MIN*60)))+"%";
+  if (clk.paused) return;   /* no ticking sounds and no "time's up" while paused */
   try{ timeMarksCheck(); }catch(e){}
   const b=document.querySelector("#st"+clk.step+" b"); if (b) b.textContent=fmt(Math.max(0,sl));
   // pip, pip, pip: a soft tick every second for the last 3 minutes, louder in the last 10 seconds
