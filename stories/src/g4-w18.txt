@@ -1,7 +1,7 @@
-@ g4w18a | 新年号を 作ろう | 4
-{冬休み|ふゆやすみ|winter break}が {明けて|あけて|ended}、マチャは {町|まち|town}に {帰って|かえって|returned} きました。{五人|ごにん|five}は さっそく、{新聞|しんぶん|newspaper}の {新年号|しんねんごう|New Year issue}を {作り始めました|つくりはじめました|began making}。マチャは 「{星|ほし|star}の {町|まち|town}」の {記事|きじ|article}、ゴンは お{正月|しょうがつ|New Year}の {料理|りょうり|food}、ララは {門松|かどまつ|New Year pine decoration}の {作り方|つくりかた|how to make}、ソラは {天気|てんき|weather}の よほう、ピヨは {町|まち|town}の {人|ひと|people}の {新年|しんねん|New Year}の {目標|もくひょう|goals}。{紙面|しめん|pages}は、{満員|まんいん|full}{電車|でんしゃ|train}の ように にぎやかに なりました。
-Q 五人は 何を 作り始めましたか。 | ねんがじょう | *新聞の 新年号 | おせち | Look at the second sentence.
-Q ララの 記事は 何に ついてですか。 | 天気 | お正月の 料理 | *門松の 作り方 | Find the word ララ.
+@ g4w18a | 秋号を 作ろう | 4
+{連休|れんきゅう|long weekend}が {明けて|あけて|ended}、マチャは {町|まち|town}に {帰って|かえって|returned} きました。{五人|ごにん|five}は さっそく、{新聞|しんぶん|newspaper}の {秋号|あきごう|autumn issue}を {作り始めました|つくりはじめました|began making}。マチャは 「{星|ほし|star}の {町|まち|town}」の {記事|きじ|article}、ゴンは {秋|あき|autumn}の {料理|りょうり|food}、ララは {落ち葉|おちば|fallen leaves}かざりの {作り方|つくりかた|how to make}、ソラは {天気|てんき|weather}の よほう、ピヨは {町|まち|town}の {人|ひと|people}の {秋|あき|autumn}の {目標|もくひょう|goals}。{紙面|しめん|pages}は、{満員|まんいん|full}{電車|でんしゃ|train}の ように にぎやかに なりました。
+Q 五人は 何を 作り始めましたか。 | ねんがじょう | *新聞の 秋号 | おせち | Look at the second sentence.
+Q ララの 記事は 何に ついてですか。 | 天気 | 秋の 料理 | *落ち葉かざりの 作り方 | Find the word ララ.
 Q 紙面は 何の ように にぎやかに なりましたか。 | 夏祭り | *満員電車 | 動物園 | Look at the last sentence.
 W 新しい 年の あなたの 目標を 書きましょう。 | 毎日 二十分、日本語の 本を 読む ことです。
 @ g4w18b | 主語は だれ | 4
@@ -17,8 +17,8 @@ Q 耳で 聞く とき、何が あると 分からなく なりますか。 | �
 Q どう すると 聞きやすく なりましたか。 | 声を 大きく した | *一文を 短く 切り、主語を はっきり させた | 音楽を 入れた | Look at the last sentence.
 W 話して 伝える ときに 気を つけたい ことを 書きましょう。 | 一文を 短く して、ゆっくり 話す ことに 気を つけたいです。
 @ g4w18d | そふからの ビデオ電話 | 4
-{木曜日|もくようび|Thursday}の {夜|よる|night}、おじいちゃんから ビデオ{電話|でんわ|call}が ありました。{新年号|しんねんごう|New Year issue}の {動画|どうが|video}を {見て|みて|watched} くれたのです。「マチャ、{主語|しゅご|subject}が はっきりした いい {記事|きじ|article}だった。」おじいちゃんは {少し|すこし|a little} {声|こえ|voice}を {低く|ひくく|lower} しました。「{一つ|ひとつ|one}だけ {教えて|おしえて|tell} おこう。{五十年前|ごじゅうねんまえ|fifty years ago}の {記事|きじ|article}で、わたしは わざと {主語|しゅご|subject}を {書かなかった|かかなかった|didn't write}。だれが {見つかった|みつかった|was found}のか、{書けなかった|かけなかった|couldn't write}んだよ。」
-Q おじいちゃんは 何を 見て くれましたか。 | 新聞 | *新年号の 動画 | 写真 | Look at the first sentences.
+{木曜日|もくようび|Thursday}の {夜|よる|night}、おじいちゃんから ビデオ{電話|でんわ|call}が ありました。{秋号|あきごう|autumn issue}の {動画|どうが|video}を {見て|みて|watched} くれたのです。「マチャ、{主語|しゅご|subject}が はっきりした いい {記事|きじ|article}だった。」おじいちゃんは {少し|すこし|a little} {声|こえ|voice}を {低く|ひくく|lower} しました。「{一つ|ひとつ|one}だけ {教えて|おしえて|tell} おこう。{五十年前|ごじゅうねんまえ|fifty years ago}の {記事|きじ|article}で、わたしは わざと {主語|しゅご|subject}を {書かなかった|かかなかった|didn't write}。だれが {見つかった|みつかった|was found}のか、{書けなかった|かけなかった|couldn't write}んだよ。」
+Q おじいちゃんは 何を 見て くれましたか。 | 新聞 | *秋号の 動画 | 写真 | Look at the first sentences.
 Q おじいちゃんは 五十年前の 記事で 何を わざと 書かなかったのですか。 | 日付 | *主語 | 場所 | Look at what おじいちゃん said.
 Q 書かなかった 理由は 何ですか。 | わすれたから | *だれが 見つかったのか、書けなかったから | 字数が 多かったから | Look at the last sentence.
 W 「わざと 〜しなかった」 ことは ありますか。理由も 書きましょう。 | 妹の たん生日の プレゼントを、わざと 話さなかった ことが あります。おどろかせたかったからです。
