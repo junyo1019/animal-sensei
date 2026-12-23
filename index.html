@@ -215,9 +215,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 #wBoxes .row .chip{padding-left:12px;padding-right:12px;white-space:nowrap}
 #wxTen,#wxMaru{min-width:44px;font-size:20px}
 .wcell.locked canvas{pointer-events:none}
-.wcell.locked::after{content:"🔒 Read the question out loud first";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,254,249,.85);font-weight:800;font-size:18px;color:#6B7F74;text-align:center;padding:12px}
+.wcell.locked::after{content:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 48 48' fill='none' stroke='%2317633A' stroke-width='3.6' stroke-linecap='round'><rect x='8' y='21' width='32' height='22' rx='5'/><path d='M15 21v-6a9 9 0 0 1 18 0v6M24 32v4'/><circle fill='%23FFD24A' cx='24' cy='30.5' r='3'/></svg>") " Read the question out loud first";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,254,249,.85);font-weight:800;font-size:18px;color:#6B7F74;text-align:center;padding:12px}
 .wboard.locked canvas{pointer-events:none}
-.wboard.locked::after{content:"🔒 Read the question out loud first";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,254,249,.82);font-weight:800;font-size:18px;color:#6B7F74;text-align:center;padding:12px}
+.wboard.locked::after{content:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 48 48' fill='none' stroke='%2317633A' stroke-width='3.6' stroke-linecap='round'><rect x='8' y='21' width='32' height='22' rx='5'/><path d='M15 21v-6a9 9 0 0 1 18 0v6M24 32v4'/><circle fill='%23FFD24A' cx='24' cy='30.5' r='3'/></svg>") " Read the question out loud first";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,254,249,.82);font-weight:800;font-size:18px;color:#6B7F74;text-align:center;padding:12px}
 .write .qw.ok{color:#1E8E4E}
 .write .qread{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
 .write .qread .qmsg{font-size:15px;font-weight:700;color:#6B7F74}
@@ -455,13 +455,31 @@ textarea{width:100%;font:inherit;font-family:var(--model);font-size:18px;padding
 body.demo #syncChip,body.demo #syncBox,body.demo #openSafari{display:none!important}
 body.demo::after{content:"見本の画面です。記録は保存されません。";position:fixed;left:8px;bottom:8px;z-index:95;background:rgba(31,42,51,.82);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;pointer-events:none}
 body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree #syncChip,body.gfree #openSafari,body.gfree #syncBox,body.gfree #clock,body.gfree .tabs,body.gfree .rtop,body.gfree #tripCard,body.gfree #kqCard,body.gfree #storyProg,body.gfree #storyCards,body.gfree #quiz,body.gfree #calBox,body.gfree #writeQ,body.gfree #addBox{display:none!important}
+/* icons (see ICONS): matcha line with a little yellow; on coloured buttons the line takes the button's text colour */
+m-i{display:inline-block;width:1.4em;height:1.4em;vertical-align:-.34em;flex:none;--iy:#FFD24A;color:#17633A}
+m-i[hidden]{display:none}
+m-i svg{display:block;width:100%!important;height:100%!important;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+m-i svg .y{fill:var(--iy)} m-i svg .n{stroke:none} m-i svg .k{stroke:#17633A} m-i svg .d{fill:currentColor;stroke:none}
+/* the stars under a Kanji Check result sit in the middle */
+.kqend .stars{justify-content:center}
+m-i img{display:block;width:100%;height:100%;object-fit:contain}
+:root .go m-i,:root .gbtn m-i{color:inherit!important;--iy:#FFF3C4}
+.ok m-i,.on m-i,[aria-pressed="true"] m-i,[aria-selected="true"] m-i{color:inherit!important}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) m-i{color:#A5D6A0} }
+:root[data-theme="dark"] m-i{color:#A5D6A0}
+.tripp .chip{background:#EEF5EC;color:#1F2A33}   /* the trip window is always light: keep its buttons readable in the dark theme */
+:root .face svg{stroke:none;border-radius:22%}
+.tripmap #tripMacha svg{width:36px;height:36px;max-height:none}
+.pass button m-i{margin:0 auto;display:block}
+.kqconf i m-i{display:block}
+:root .kqcard .ic m-i,:root .tripcard m-i,:root .tripp m-i{color:#17633A}   /* these cards stay light in the dark theme */
 </style>
 
 <div id="gbar" hidden></div>
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <img class="machaImg brandFace" src="macha-brand.png?v=20261223a" alt="" aria-hidden="true">
+    <img class="machaImg brandFace" src="macha-brand.png?v=20261223c" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -481,7 +499,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 <div class="safari" id="safariBox" hidden>
   <p>Tap the link to open this app in Safari, then tap Share → <b>Add to Home Screen</b>. Mic and voice work best there.</p>
   <div class="row">
-    <a class="chip go" id="appLink" href="https://junyo1019.github.io/animal-sensei/" target="_blank" rel="noopener">Open Animal Sensei ↗</a>
+    <a class="chip go" id="appLink" href="https://junyo1019.github.io/animal-sensei/" target="_blank" rel="noopener">Open Animal Sensei →</a>
     <button class="chip" id="copyLink" type="button">Copy link</button>
   </div>
   <input id="linkText" type="text" readonly value="https://junyo1019.github.io/animal-sensei/" aria-label="App link">
@@ -526,7 +544,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <img class="machaImg" src="macha-face.png?v=20261223a" alt="" aria-hidden="true">
+      <img class="machaImg" src="macha-face.png?v=20261223c" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -563,7 +581,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
     </div>
     <div class="plan" id="plan"></div>
   </div>
-  <div class="tripcard" id="tripCard"><div class="ic" id="tripCardIc">👧</div><div class="tx" id="tripCardTx"><b>Japan Trip</b></div><button class="chip go" id="tripOpen" type="button">🗾 Map</button></div>
+  <div class="tripcard" id="tripCard"><div class="ic" id="tripCardIc"></div><div class="tx" id="tripCardTx"><b>Japan Trip</b></div><button class="chip go" id="tripOpen" type="button">🗾 Map</button></div>
   <div class="kqcard" id="kqCard"><div class="ic">🎯</div><div class="tx" id="kqCardTx"><b>Kanji Check</b>5 quick questions</div><button class="chip go" id="kqStart" type="button">▶ Start</button></div>
   <div class="sprog" id="storyProg"></div>
   <div class="scards" id="storyCards" aria-label="Stories"></div>
@@ -587,7 +605,7 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261223a" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261223c" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -661,6 +679,76 @@ body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree
 
 <div class="pop" id="pop" aria-hidden="true"><span>⭐️</span></div>
 <div class="stampBig" id="stampBig" aria-hidden="true"></div>
+
+<script>
+// ---- icons: the app's own icons in place of emoji. The text in this file keeps the emoji as a short name for the icon
+// ("🎤 Start reading"); everything put on the page is checked here and the emoji is drawn as the matching icon.
+// No emoji is shown anywhere in the app: a new one in a text needs a line in ICON_FOR ("" = show nothing).
+// The Japan Trip pictures are in TRIP itself. The emoji stays in the text, hidden, so textContent does not change.
+const ICONS={
+  read:'<path class="y n" d="M30 9v13l4-3.4 4 3.4V9z"/><path d="M24 12C19.5 9 13 8 6 9v28c7-1 13.5 0 18 3 4.5-3 11-4 18-3V9c-7-1-13.5 0-18 3zM24 12v28"/>',
+  write:'<path class="y n" d="M28 13l5-5a3 3 0 0 1 4.2 0L40 10.8a3 3 0 0 1 0 4.2l-5 5z"/><path d="M7 41l4-11L33 8a3 3 0 0 1 4.2 0L40 10.8a3 3 0 0 1 0 4.2L18 37zM28 13l7 7M11 30l7 7M28 41h13"/>',
+  aloud:'<path class="y n" d="M12 17h14v5a7 7 0 0 1-14 0z"/><rect x="12" y="5" width="14" height="24" rx="7"/><path d="M6 22a13 13 0 0 0 26 0M19 35v8M12 43h14M34 8a10 10 0 0 1 0 9M40 5a18 18 0 0 1 0 15"/>',
+  kanji:'<circle cx="24" cy="24" r="20"/><circle class="y n" cx="38" cy="38" r="7"/><path d="M24 11v3.5M15 19.5v-4h18v4M18.5 22h11L24 26.5V34c0 2.2-1.5 2.8-4 2.2M14.5 29h19" stroke-width="2.9"/><path class="k" d="M34.5 38l2.6 2.6 4.6-5" stroke-width="2.9"/>',
+  trip:'<circle class="y" cx="37" cy="11.5" r="5.5"/><path d="M4 40l13.5-22.5C18.7 15.5 19.8 15 23 15s4.3.5 5.5 2.5L42 40zM13.7 24l4.8 4 4.5-4 4.5 4 4.8-4"/>',
+  star:'<path class="y" d="M24 5l5.7 12.3 13.3 1.6-9.9 9.2 2.7 13.3L24 34.8l-11.8 6.6 2.7-13.3L5 18.9l13.3-1.6z"/>',
+  almost:'<path d="M24 5A19 19 0 1 1 6 18"/><path d="M10.5 10.8h.01M16.3 6.7h.01"/><path class="y" d="M24 14.5l2.9 6.2 6.7.8-5 4.6 1.4 6.7-6-3.3-6 3.3 1.4-6.7-5-4.6 6.7-.8z" stroke-width="2.8"/>',
+  parent:'<circle cx="15.5" cy="13" r="6.5"/><path d="M5 41v-6a10.5 10.5 0 0 1 21 0v6z"/><circle cx="38" cy="26" r="4.5"/><path d="M32 41v-1a6 6 0 0 1 12 0v1z"/><circle class="y n" cx="36" cy="10" r="8"/><path class="k" d="M32 10l3 3 5.5-6"/>',
+  turtle:'<path class="y" d="M7 32a14 14 0 0 1 28 0z"/><path d="M35 32c4 0 8-2 8-7a4 4 0 0 0-8 0M12 32v6h5v-6M25 32v6h5v-6M7 32l-3 2M16 32l2-7h6l2 7"/><circle class="d" cx="39.5" cy="25.5" r="1.5"/>',
+  free:'<circle cx="24" cy="24" r="20"/><path class="y" d="M19.5 15.5L33 24l-13.5 8.5z"/>',
+  rabbit:'<path d="M18 21C13 14 12 5 16 5s6 8 6 14.5M30 21c5-7 6-16 2-16s-6 8-6 14.5"/><path d="M24 19.5c-7 0-12 5-12 11.5s5 11 12 11 12-4.5 12-11-5-11.5-12-11.5z"/><circle class="d" cx="19.5" cy="30" r="1.8"/><circle class="d" cx="28.5" cy="30" r="1.8"/><path class="y" d="M22 34.5h4l-2 2.5z" stroke-width="2"/>',
+  snail:'<circle class="y" cx="19" cy="24" r="12"/><path d="M19 24a3.5 3.5 0 0 1 3.5-3.5c3 0 3.5 8.5-3 8.5-9 0-7-12 1-12M4 40h30c6 0 8-4 8-10v-8M42 22l3-6M42 22l-4-6M12 34l-8 6"/>',
+  hear:'<path class="y" d="M5 19h7l10-8v26l-10-8H5z"/><path d="M30 18a9 9 0 0 1 0 12M36 12a18 18 0 0 1 0 24"/>',
+  pause:'<rect class="y" x="10" y="8" width="10" height="32" rx="3.5"/><rect class="y" x="28" y="8" width="10" height="32" rx="3.5"/>',
+  peek:'<path d="M4 24c5-9 12-13 20-13s15 4 20 13c-5 9-12 13-20 13S9 33 4 24z"/><circle class="y" cx="24" cy="24" r="6.5"/>',
+  hint:'<path class="y" d="M17 34c0-5-6-7-6-15a13 13 0 0 1 26 0c0 8-6 10-6 15z"/><path d="M18 39.5h12M21.5 44.5h5"/>',
+  lock:'<rect x="8" y="21" width="32" height="22" rx="5"/><path d="M15 21v-6a9 9 0 0 1 18 0v6M24 32v4"/><circle class="y" cx="24" cy="30.5" r="3"/>',
+  sync:'<path d="M14 38a10 10 0 0 1-1.5-19.8A12.5 12.5 0 0 1 36.5 21 8.6 8.6 0 0 1 35 38z"/><circle class="y n" cx="24" cy="28" r="7"/><path class="k" d="M20 28l3 3 5.5-6"/>',
+  cal:'<rect class="y n" x="26" y="27" width="9" height="8" rx="2"/><rect x="6" y="10" width="36" height="32" rx="5"/><path d="M6 20h36M15 5v9M33 5v9M14 27.5h.01M20.5 27.5h.01M14 34.5h.01M20.5 34.5h.01"/>',
+  ques:'<path d="M12 6h24a7 7 0 0 1 7 7v15a7 7 0 0 1-7 7H24l-10 8v-8h-2a7 7 0 0 1-7-7V13a7 7 0 0 1 7-7z"/><circle class="y n" cx="24" cy="20.5" r="10"/><path class="k" d="M20 17.5a4 4 0 1 1 5.8 3.6c-1.3.7-1.8 1.3-1.8 2.6M24 28h.01"/>',
+  done:'<circle class="y n" cx="24" cy="24" r="19"/><path class="k" d="M14 25l7 7 13-15" stroke-width="5"/>',
+  mute:'<path class="y" d="M5 19h7l10-8v26l-10-8H5z"/><path d="M32 18l11 12M43 18L32 30"/>',
+  staro:'<path d="M24 5l5.7 12.3 13.3 1.6-9.9 9.2 2.7 13.3L24 34.8l-11.8 6.6 2.7-13.3L5 18.9l13.3-1.6z"/>',
+  party:'<path class="y" d="M5 43l8-24 16 16z"/><path d="M25 20q2-8-2-14M29 24q4-8 13-7M33 31q6-2 10 2M34 7h.01M42 8h.01M40 24h.01"/>',
+  heart:'<path fill="#6FA8F0" d="M24 42C11 33 5 26 5 17 5 6 18 4 24 13 30 4 43 6 43 17c0 9-6 16-19 25z"/>',
+  fire:'<path d="M25 4c2 9 14 14 14 26a15 14 0 0 1-30 0c0-7 4-10 6-15 2 3 3 4 5 5 3-5 5-9 5-16z"/><path class="y n" d="M24 27c1 4 6 6 6 10a6 4.5 0 0 1-12 0c0-4 5-6 6-10z"/>',
+  medal:'<path d="M15 4l5 13M33 4l-5 13M24 4v12"/><circle cx="24" cy="30" r="13"/><path class="y" d="M24 23l2.2 4.5 5 .700-3.6 3.5.900 5-4.5-2.4-4.5 2.4.900-5-3.6-3.5 5-.700z" stroke-width="2.2"/>',
+  cup:'<path class="y" d="M13 5h22v13q0 12-11 12T13 18z"/><path d="M13 10H6q0 10 8 11M35 10h7q0 10-8 11M24 30v8M15 43q0-5 9-5t9 5z"/>',
+  goal:'<path class="y" d="M12 7h28l-6 8 6 8H12z"/><path d="M12 4v40M7 44h10"/>',
+  rocket:'<path d="M24 4q10 9 7 28H17Q14 13 24 4zM16 24l-8 10 9-2M32 24l8 10-9-2"/><circle class="y" cx="24" cy="18" r="4"/><path d="M21 38v3M27 38v5"/>',
+  shine:'<path class="y" d="M22 7l4.5 13L40 24.5 26.5 29 22 42l-4.5-13L4 24.5 17.5 20z"/><path d="M38 5v8M34 9h8M39 37h.01"/>',
+  sprout:'<path d="M24 43V23M12 43h24M24 27Q8 27 6 11q17-1 18 16z"/><path class="y" d="M24 23q1-14 18-15 0 16-18 15z"/>',
+  sakura:'<path d="M17.5 15.1A7.2 7.2 0 1 1 30.5 15.1A7.2 7.2 0 1 1 34.5 27.4A7.2 7.2 0 1 1 24 35A7.2 7.2 0 1 1 13.5 27.4A7.2 7.2 0 1 1 17.5 15.1z"/><circle class="y n" cx="24" cy="24" r="4"/><path d="M24 20v-3M28 23l3-1M26.5 28l2 3M21.5 28l-2 3M20 23l-3-1"/>',
+  spark:'<path class="y" d="M18 11l3.5 10L32 24.5 21.5 28 18 38l-3.5-10L4 24.5 14.5 21z"/><path d="M38 6v10M33 11h10M37 34v7M33.5 37.5h7"/>',
+  again:'<path d="M8 24A16 16 0 0 1 37 15M40 24A16 16 0 0 1 11 33M38 6v10H28M10 42V32h10"/><circle class="y n" cx="24" cy="24" r="3.5"/>',
+  next:'<path d="M6 19h36v23H6zM6 19L4 11l34-7 2 7zM15 9l5 7M27 6l5 7"/><path class="y" d="M20 25l10 5.5L20 36z"/>',
+  warn:'<path class="y" d="M20.5 7q3.5-5 7 0l16 29q2 6-4 6h-31q-6 0-4-6z"/><path d="M24 17v11M24 35h.01"/>',
+  wait:'<path class="y n" d="M17 36q2-6 7-7 5 1 7 7v4H17z"/><path d="M10 5h28M10 43h28M14 5q0 13 8 19-8 6-8 19M34 5q0 13-8 19 8 6 8 19"/>',
+  red:'<circle cx="24" cy="24" r="16" fill="#D8402F" stroke="none"/>',
+  green:'<circle cx="24" cy="24" r="16" fill="#2E9E6B" stroke="none"/>',
+  globe:'<circle cx="24" cy="24" r="19"/><path d="M5 24h38M24 5q-17 19 0 38M24 5q17 19 0 38"/>',
+  blank:'<circle cx="24" cy="24" r="17"/><circle class="d" cx="24" cy="24" r="2"/>',
+  maru:'<circle cx="24" cy="24" r="17"/>',
+  tick:'<path d="M10 25l10 10 18-22" stroke-width="5"/>',
+  undo:'<path d="M16 8L6 18l10 10M7 18h21a12 12 0 0 1 0 24H16"/>'
+};
+const ICON_FOR={"📖":"read","✏":"write","✍":"write","🎤":"aloud","⏹":"aloud","🎯":"kanji","🗾":"trip","⭐":"star","☆":"staro","👨‍👩‍👧":"parent",
+  "🐢":"turtle","🐌":"snail","🐇":"rabbit","🎁":"free","▶":"free","🔊":"hear","🔔":"hear","🔕":"mute","⏸":"pause","👀":"peek","💡":"hint","🔒":"lock",
+  "☁":"sync","📅":"cal","❓":"ques","🤔":"ques","✅":"done","🐼":"macha","🤖":"macha","🎉":"party","🎊":"party","💙":"heart","🔥":"fire","🏅":"medal","🏆":"cup","🏁":"goal","🚀":"rocket","🌟":"shine","💪":"sprout","🌸":"sakura","✨":"spark",
+  "🔁":"again","🎬":"next","⚠":"warn","⏳":"wait","🔴":"red","🟢":"green","🌐":"globe","❔":"blank","⭕":"maru","✔":"tick","↩":"undo","🧭":"","🙈":"","📷":""};
+function iconHTML(k){ return k==="macha" ? `<img src="${document.querySelector(".brandFace").getAttribute("src")}" alt="">` : `<svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[k]}</svg>`; }
+function iconTag(k){ return `<m-i>${iconHTML(k)}</m-i>`; }
+const ICON_RE=new RegExp("("+Object.keys(ICON_FOR).join("|")+")\\uFE0F?","gu"), ICON_SKIP="m-i,.passage,script,style,textarea,select,title,svg";
+function iconText(n){ const t=n.nodeValue, p=n.parentElement; if (!t || !p || t.search(ICON_RE)<0 || p.closest(ICON_SKIP)) return;
+  const f=document.createDocumentFragment(); let at=0;
+  for (const m of t.matchAll(ICON_RE)){ if (m.index>at) f.append(t.slice(at,m.index)); at=m.index+m[0].length;
+    const e=document.createElement("m-i"), k=ICON_FOR[m[1]]; e.innerHTML=(k?iconHTML(k):"")+"<b hidden></b>"; e.lastChild.textContent=m[0]; if (!k) e.hidden=true; f.append(e); }
+  if (at<t.length) f.append(t.slice(at)); n.replaceWith(f); }
+function iconScan(n){ if (n.nodeType===3) return iconText(n); if (n.nodeType!==1 || n.closest(ICON_SKIP)) return;
+  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT), a=[]; while (w.nextNode()) a.push(w.currentNode); a.forEach(iconText); }
+iconScan(document.body);
+new MutationObserver(ms=>{ for (const m of ms){ if (m.type==="characterData") iconText(m.target); else m.addedNodes.forEach(iconScan); } }).observe(document.body,{childList:true,subtree:true,characterData:true});
+</script>
 
 <script>
 // ---- demo address (/new/): shows the app the way a brand-new family sees it. It runs on a throwaway in-memory store,
@@ -1257,7 +1345,7 @@ $("ai").onclick=async ()=>{
   try{
     const r = await live.json(prompt, {images: blob, modelTier:"default"});
     const ok = !!r.readable;
-    bubble.innerHTML = `<span class="big ${ok?"ok":"mid"}">${ok?"I can read it!":"Almost there"}</span>${esc(String(r.praise||""))}<br>💡 ${esc(String(r.tip||""))}`;
+    bubble.innerHTML = `<span class="big ${ok?"ok":"mid"}">${ok?"I can read it!":iconTag("almost")+" Almost there"}</span>${esc(String(r.praise||""))}<br>💡 ${esc(String(r.tip||""))}`;
     cheer((ok?"I can read it! ":"Almost there. ") + String(r.praise||"") + " " + String(r.tip||""));
   }catch(e){
     if (e && e.code==="not_granted"){ $("ai").hidden=true; say("Macha is taking a break. Use Check! instead."); }
@@ -3107,53 +3195,53 @@ function showArt(id){ const im=$("storyArt"), wrap=$("artWrap"); if (!im||!wrap)
 // Finishing the day's reading moves Macha to the next prefecture (once a day). 47 stops; then a new lap starts.
 // [kanji, reading, longitude, latitude, emoji, one fun fact]
 const TRIP=[
- ["沖縄","おきなわ",127.68,26.21,"🌺","Warm blue sea, and shisa lion-dogs guard the houses."],
- ["鹿児島","かごしま",130.56,31.56,"🌋","Sakurajima volcano puffs smoke almost every day."],
- ["宮崎","みやざき",131.42,31.91,"🥭","Sunny beaches and very sweet mangoes."],
- ["熊本","くまもと",130.74,32.79,"🏯","A big black castle and a giant volcano, Mount Aso."],
- ["長崎","ながさき",129.87,32.74,"🍰","Castella sponge cake came here by ship long ago."],
- ["佐賀","さが",130.30,33.25,"🎈","Every autumn the sky fills with hot-air balloons."],
- ["福岡","ふくおか",130.42,33.61,"🍜","Famous for tonkotsu ramen from little street stalls."],
- ["大分","おおいた",131.61,33.24,"♨️","More hot springs than anywhere else in Japan."],
- ["愛媛","えひめ",132.77,33.84,"🍊","Mikan oranges grow all over the hills."],
- ["高知","こうち",133.53,33.56,"🐟","Katsuo fish is grilled over a big straw fire."],
- ["徳島","とくしま",134.56,34.07,"💃","Everyone dances in the Awa Odori summer festival."],
- ["香川","かがわ",134.04,34.34,"🍲","The udon noodle capital of Japan."],
- ["岡山","おかやま",133.93,34.66,"🍑","Home of Momotaro, the Peach Boy."],
- ["広島","ひろしま",132.46,34.40,"⛩️","A big red gate stands in the sea at Miyajima."],
- ["山口","やまぐち",131.47,34.19,"🐡","Famous for fugu, the puffer fish."],
- ["島根","しまね",133.05,35.47,"🐰","Izumo Shrine is one of the oldest in Japan."],
- ["鳥取","とっとり",134.24,35.50,"🏜️","Huge sand dunes right next to the sea."],
- ["兵庫","ひょうご",135.18,34.69,"🏯","Himeji Castle is white like a flying bird."],
- ["大阪","おおさか",135.52,34.69,"🐙","Takoyaki octopus balls and lots of jokes."],
- ["和歌山","わかやま",135.17,34.23,"🍙","Sour ume plums for your rice ball."],
- ["奈良","なら",135.83,34.69,"🦌","Friendly deer walk around the park and bow."],
- ["京都","きょうと",135.77,35.02,"🍵","Old temples, and matcha tea, like Macha!"],
- ["滋賀","しが",135.87,35.00,"🌊","Lake Biwa is the biggest lake in Japan."],
- ["三重","みえ",136.51,34.73,"🥷","Ninja trained here in the town of Iga."],
- ["愛知","あいち",136.91,35.18,"🚗","Nagoya Castle has golden fish on its roof."],
- ["岐阜","ぎふ",136.76,35.42,"🏠","Old farmhouses with steep grass roofs in the snow."],
- ["福井","ふくい",136.22,36.06,"🦕","Many dinosaur bones were found here."],
- ["石川","いしかわ",136.66,36.56,"✨","Shiny gold leaf, even on ice cream."],
- ["富山","とやま",137.21,36.70,"🏔️","In spring a road runs between giant walls of snow."],
- ["長野","ながの",138.18,36.65,"🐒","Snow monkeys take baths in the hot springs."],
- ["山梨","やまなし",138.57,35.66,"🍇","Grapes and peaches, with Mount Fuji behind."],
- ["静岡","しずおか",138.38,34.98,"🗻","Mount Fuji and green tea fields."],
- ["神奈川","かながわ",139.64,35.45,"🚢","Yokohama has a big port and a big Chinatown."],
- ["東京","とうきょう",139.69,35.69,"🗼","The capital of Japan. So many trains!"],
- ["千葉","ちば",140.12,35.60,"✈️","Planes from far away land at Narita Airport."],
- ["埼玉","さいたま",139.65,35.86,"🚃","A museum full of real trains."],
- ["群馬","ぐんま",139.06,36.39,"🎎","Round red daruma dolls for good luck."],
- ["栃木","とちぎ",139.88,36.57,"🍓","The sweetest strawberries, and the Nikko shrines."],
- ["茨城","いばらき",140.45,36.34,"🚀","Natto beans, and a space center in Tsukuba."],
- ["福島","ふくしま",140.47,37.75,"🐮","Akabeko, the red cow toy that nods its head."],
- ["新潟","にいがた",139.02,37.90,"🍚","The best rice in Japan grows here."],
- ["山形","やまがた",140.36,38.24,"🍒","Shiny red cherries every summer."],
- ["宮城","みやぎ",140.87,38.27,"🎋","Sendai has a giant Tanabata star festival."],
- ["秋田","あきた",140.10,39.72,"🐕","Home of the fluffy Akita dog."],
- ["岩手","いわて",141.15,39.70,"🥢","Wanko soba: how many little bowls can you eat?"],
- ["青森","あおもり",140.74,40.82,"🍎","More apples than anywhere in Japan."],
- ["北海道","ほっかいどう",141.35,43.06,"⛄","Lots of snow, a snow festival, and yummy milk."]
+ ["沖縄","おきなわ",127.68,26.21,'<path d="M17.5 15.1A7.2 7.2 0 1 1 30.5 15.1A7.2 7.2 0 1 1 34.5 27.4A7.2 7.2 0 1 1 24 35A7.2 7.2 0 1 1 13.5 27.4A7.2 7.2 0 1 1 17.5 15.1z"/><circle class="y" cx="24" cy="24" r="4"/><path d="M27 21l5-5"/>',"Warm blue sea, and shisa lion-dogs guard the houses."],
+ ["鹿児島","かごしま",130.56,31.56,'<path class="y n" d="M18 20h12l3 5-5 3-4-3-4 3-5-3z"/><path d="M4 42L18 20h12l14 22zM24 14c-5-1-4-8 1-7 2-5 10-3 9 2 4 1 3 6-1 5"/>',"Sakurajima volcano puffs smoke almost every day."],
+ ["宮崎","みやざき",131.42,31.91,'<path class="y" d="M9 33C6 20 20 9 32 14c10 5 8 20-2 25-8 4-19 3-21-6z"/><path d="M32 14q1-7 9-8 0 7-9 8M16 31q1-7 8-10"/>',"Sunny beaches and very sweet mangoes."],
+ ["熊本","くまもと",130.74,32.79,'<path class="y n" d="M19 22h10v7H19z"/><path d="M12 13h24M16 13l8-8 8 8M17 13v8M31 13v8M8 26q5-1 7-5h18q2 4 7 5zM13 26v9M35 26v9M8 43l4-8h24l4 8zM21 43v-4h6v4"/>',"A big black castle and a giant volcano, Mount Aso."],
+ ["長崎","ながさき",129.87,32.74,'<path class="y n" d="M7 19h34v17H7z"/><path d="M7 12h34v24H7zM7 19h34M24 19v17"/>',"Castella sponge cake came here by ship long ago."],
+ ["佐賀","さが",130.30,33.25,'<path class="y n" d="M24 5q8 6 7 15-1 8-4 13h-6q-3-5-4-13-1-9 7-15z"/><path d="M19 33C13 28 9 25 9 19a15 14 0 0 1 30 0c0 6-4 9-10 14zM20 38h8v5h-8zM24 5q-8 7-7 15 1 8 4 13M24 5q8 7 7 15-1 8-4 13"/>',"Every autumn the sky fills with hot-air balloons."],
+ ["福岡","ふくおか",130.42,33.61,'<circle class="y" cx="17" cy="20" r="4"/><path d="M5 24h38q0 12-10 16v3H15v-3Q5 36 5 24zM27 24L34 5M33 24l8-17"/>',"Famous for tonkotsu ramen from little street stalls."],
+ ["大分","おおいた",131.61,33.24,'<circle class="y n" cx="24" cy="34" r="4"/><path d="M12 27q-7 3-7 7c0 5 9 8 19 8s19-3 19-8q0-4-7-7M16 30c-4-5 4-8 0-14M24 27c-4-6 4-11 0-19M32 30c-4-5 4-8 0-14"/>',"More hot springs than anywhere else in Japan."],
+ ["愛媛","えひめ",132.77,33.84,'<circle class="y" cx="23" cy="28" r="15"/><path d="M23 13q2-8 13-8-1 9-13 8zM17 25h.01M22 34h.01"/>',"Mikan oranges grow all over the hills."],
+ ["高知","こうち",133.53,33.56,'<path d="M4 24q14-15 28-2l11-8v20l-11-8Q18 39 4 24zM20 20q3 4 0 8M27 21q2 3 0 6"/><circle class="d" cx="12" cy="22.5" r="1.8"/>',"Katsuo fish is grilled over a big straw fire."],
+ ["徳島","とくしま",134.56,34.07,'<path class="y" d="M10 17Q24 1 38 17z"/><path d="M17 17a7 7 0 0 0 14 0M16 43l2-14h12l2 14zM17 31L7 24V11M31 31l10-7V11"/>',"Everyone dances in the Awa Odori summer festival."],
+ ["香川","かがわ",134.04,34.34,'<path d="M5 24h38q0 12-10 16v3H15v-3Q5 36 5 24zM9 24c0-7 8-7 8 0M17 24c0-10 10-10 10 0"/><circle class="y" cx="34" cy="18" r="4"/>',"The udon noodle capital of Japan."],
+ ["岡山","おかやま",133.93,34.66,'<path class="y" d="M24 11C33 4 42 12 40 22c-2 9-9 13-16 16C17 35 10 31 8 22 6 12 15 4 24 11z"/><path d="M24 11q-5 9 0 17M24 41q-7-5-15 0 8 5 15 0zM24 41q7-5 15 0-8 5-15 0z"/>',"Home of Momotaro, the Peach Boy."],
+ ["広島","ひろしま",132.46,34.40,'<circle class="y n" cx="24" cy="29" r="6"/><path d="M4 9q20 5 40 0M9 18h30M14 11v26M34 11v26M24 12v6M4 42q5-4 10 0t10 0 10 0 10 0"/>',"A big red gate stands in the sea at Miyajima."],
+ ["山口","やまぐち",131.47,34.19,'<path class="y n" d="M10.2 27h25.6a13 13 0 0 1-25.6 0z"/><circle cx="23" cy="25" r="13"/><path d="M36 23l8-6v14l-8-5M23 12V6M14 15l-4-5M32 15l4-5M10 25H4M14 35l-4 4M32 35l4 4M23 38v5"/><circle class="d" cx="17" cy="21" r="2"/>',"Famous for fugu, the puffer fish."],
+ ["島根","しまね",133.05,35.47,'<path d="M17 21C12 14 11 5 15 5s6 8 6 14M31 21c5-7 6-16 2-16s-6 8-6 14M24 19c-8 0-13 6-13 12s5 12 13 12 13-6 13-12-5-12-13-12z"/><circle class="d" cx="19" cy="30" r="1.8"/><circle class="d" cx="29" cy="30" r="1.8"/><path class="y" d="M22 35h4l-2 2.5z"/>',"Izumo Shrine is one of the oldest in Japan."],
+ ["鳥取","とっとり",134.24,35.50,'<circle class="y" cx="35" cy="12" r="5.5"/><path d="M4 32q10-14 20-6 9 7 20-1M4 42q9-10 19-5t21-2M13 34l5-6"/>',"Huge sand dunes right next to the sea."],
+ ["兵庫","ひょうご",135.18,34.69,'<path class="y n" d="M18 14h12v7H18z"/><path d="M24 3v4M13 14l11-7 11 7zM18 14v7M30 14v7M7 27l8-6h18l8 6zM13 27v8M35 27v8M6 43l5-8h26l5 8zM21 35v-4h6v4"/>',"Himeji Castle is white like a flying bird."],
+ ["大阪","おおさか",135.52,34.69,'<circle class="y" cx="24" cy="17" r="8"/><path d="M17 26a8 8 0 1 0-3 3M31 26a8 8 0 1 1 3 3M4 33h40l-5 9H9zM20 15q4-4 8 0"/>',"Takoyaki octopus balls and lots of jokes."],
+ ["和歌山","わかやま",135.17,34.23,'<path d="M20 9q4-5 8 0l14 25q2 7-5 7H11q-7 0-5-7zM17 41V29h14v12"/><circle class="y" cx="24" cy="20" r="3.5"/>',"Sour ume plums for your rice ball."],
+ ["奈良","なら",135.83,34.69,'<path d="M18 19L11 5M14 12L7 11M30 19l7-14M34 12l7-1M15 19h18l-3 17q-6 9-12 0zM15 21q-6 2-9-2M33 21q6 2 9-2"/><circle class="d" cx="20" cy="26" r="1.8"/><circle class="d" cx="28" cy="26" r="1.8"/><circle class="y n" cx="24" cy="36" r="2.5"/>',"Friendly deer walk around the park and bow."],
+ ["京都","きょうと",135.77,35.02,'<path class="y n" d="M9 20q15 8 30 0v4q-15 7-30 0z"/><path d="M6 18q18 11 36 0M6 18q18-9 36 0 0 16-9 21v4H15v-4Q6 34 6 18z"/>',"Old temples, and matcha tea, like Macha!"],
+ ["滋賀","しが",135.87,35.00,'<circle class="y" cx="37" cy="10" r="5"/><path d="M4 23L15 10l8 9 5-5 9 9M4 30q5-4 10 0t10 0 10 0 10 0M4 39q5-4 10 0t10 0 10 0 10 0"/>',"Lake Biwa is the biggest lake in Japan."],
+ ["三重","みえ",136.51,34.73,'<circle cx="24" cy="24" r="16"/><path class="y n" d="M10 19h28v9H10z"/><path d="M9 18h30M9 29h30M37 33l7 2-1 6-8-3"/><circle class="d" cx="19" cy="23.5" r="2"/><circle class="d" cx="29" cy="23.5" r="2"/>',"Ninja trained here in the town of Iga."],
+ ["愛知","あいち",136.91,35.18,'<path class="y" d="M10 38Q6 22 20 19q9-1 8-9l-4-4q14-3 13 8-1 5-3 8 3 13-9 16z"/><path d="M4 43h40M24 25l3 8M30 21l3 6"/><circle class="d" cx="16" cy="28" r="1.8"/>',"Nagoya Castle has golden fish on its roof."],
+ ["岐阜","ぎふ",136.76,35.42,'<path class="y n" d="M20 28h8v7h-8z"/><path d="M24 5L6 36M24 5l18 31M13 27v15h22V27M20 42V28h8v14M13 24h22"/>',"Old farmhouses with steep grass roofs in the snow."],
+ ["福井","ふくい",136.22,36.06,'<path class="y n" d="M16 27h9l-2 8h-7z"/><path d="M5 41Q4 23 18 24q8 0 9-10 1-9 9-9 6 0 6 6h-7q-2 0-2 5 1 13-3 25h-5v-7h-8v7h-6l-1-7z"/><circle class="d" cx="36" cy="9.5" r="1.5"/>',"Many dinosaur bones were found here."],
+ ["石川","いしかわ",136.66,36.56,'<path class="y" d="M13 21a11 11 0 1 1 22 0z"/><path d="M12 21h24M15 21l9 22 9-22M20 33l9-7M29 33l-9-7"/>',"Shiny gold leaf, even on ice cream."],
+ ["富山","とやま",137.21,36.70,'<path class="y n" d="M19 22h10v7H19z"/><path d="M4 6h8v37H4M44 6h-8v37h8M18 19q0-2 2-2h8q2 0 2 2v19H18zM18 30h12M20 38v4M28 38v4M22 34h.01M26 34h.01"/>',"In spring a road runs between giant walls of snow."],
+ ["長野","ながの",138.18,36.65,'<path d="M12.5 33a15 15 0 1 1 23 0M24 15c6-5 11 0 9 6 2 6-1 10-4 12M24 15c-6-5-11 0-9 6-2 6 1 10 4 12M4 36q5-4 10 0t10 0 10 0 10 0M9 44q5-4 10 0t10 0 10 0M21.5 28q2.5 2 5 0"/><circle class="d" cx="20" cy="22" r="1.8"/><circle class="d" cx="28" cy="22" r="1.8"/>',"Snow monkeys take baths in the hot springs."],
+ ["山梨","やまなし",138.57,35.66,'<circle cx="14" cy="19" r="5"/><circle class="y" cx="24" cy="19" r="5"/><circle cx="34" cy="19" r="5"/><circle cx="19" cy="28" r="5"/><circle class="y" cx="29" cy="28" r="5"/><circle cx="24" cy="37" r="5"/><path d="M24 14V4M24 9q5-6 13-4-2 7-13 4"/>',"Grapes and peaches, with Mount Fuji behind."],
+ ["静岡","しずおか",138.38,34.98,'<path class="y n" d="M18 13q6-3 12 0l6 10-4 3-4-4-4 4-4-4-4 4-4-3z"/><path d="M4 36L18 13q6-3 12 0l14 23M12 23l4 3 4-4 4 4 4-4 4 4 4-3M6 43q6-4 12 0t12 0 12 0"/>',"Mount Fuji and green tea fields."],
+ ["神奈川","かながわ",139.64,35.45,'<path class="y" d="M27 7h6v9h-6z"/><path d="M4 27h40l-7 11H11zM12 27V16h24v11M4 43q5-3 10 0t10 0 10 0 10 0M19 21h.01M26 21h.01"/>',"Yokohama has a big port and a big Chinatown."],
+ ["東京","とうきょう",139.69,35.69,'<path class="y n" d="M18.5 23h11l2 8h-15z"/><path d="M24 4v6M24 10l-3 8L9 43M24 10l3 8 12 25M18.5 23h11M15 31h18M17 43a7 7 0 0 1 14 0"/>',"The capital of Japan. So many trains!"],
+ ["千葉","ちば",140.12,35.60,'<path class="y" d="M40 5q5 2 1 8l-8 8 4 17-4 3-8-13-7 7 1 5-4 3-3-7-7-3 3-4 5 1 7-7L7 15l3-4 17 4 8-8q2-3 5-2z"/>',"Planes from far away land at Narita Airport."],
+ ["埼玉","さいたま",139.65,35.86,'<path class="y n" d="M14 12h20v10H14z"/><path d="M16 5h16q6 0 6 6v21q0 4-4 4H14q-4 0-4-4V11q0-6 6-6zM10 23h28M24 12v11M10 12h28M15 36l-5 7M33 36l5 7"/><circle class="d" cx="17" cy="29.5" r="2"/><circle class="d" cx="31" cy="29.5" r="2"/>',"A museum full of real trains."],
+ ["群馬","ぐんま",139.06,36.39,'<path class="y n" d="M24 17c6-4 10 0 10 5s-4 7-10 7-10-2-10-7 4-9 10-5z"/><path d="M24 5c12 0 18 10 18 20S35 43 24 43 6 35 6 25 12 5 24 5zM24 17c6-4 10 0 10 5s-4 7-10 7-10-2-10-7 4-9 10-5zM18 36q6 3 12 0"/><circle class="d" cx="20" cy="22" r="2"/><circle class="d" cx="28" cy="22" r="2"/>',"Round red daruma dolls for good luck."],
+ ["栃木","とちぎ",139.88,36.57,'<path d="M24 15C33 8 43 14 40 24c-2 9-10 16-16 19C18 40 10 33 8 24 5 14 15 8 24 15zM17 24h.01M24 28h.01M31 24h.01M24 36h.01"/><path class="y" d="M24 16l-9-5 7-2 2-5 2 5 7 2z"/>',"The sweetest strawberries, and the Nikko shrines."],
+ ["茨城","いばらき",140.45,36.34,'<path d="M24 4q10 9 7 28H17Q14 13 24 4zM16 24l-8 10 9-2M32 24l8 10-9-2"/><circle class="y" cx="24" cy="18" r="4"/><path d="M21 38v3M27 38v5"/>',"Natto beans, and a space center in Tsukuba."],
+ ["福島","ふくしま",140.47,37.75,'<path d="M12 13L9 5l8 5M36 13l3-8-8 5M11 13q13-6 26 0l-3 21q-3 9-10 9t-10-9zM15 31q9-5 18 0M21 36h.01M27 36h.01"/><circle class="d" cx="18" cy="22" r="2"/><circle class="d" cx="30" cy="22" r="2"/><circle class="y n" cx="24" cy="15" r="3"/>',"Akabeko, the red cow toy that nods its head."],
+ ["新潟","にいがた",139.02,37.90,'<path class="y n" d="M6 27h36l-2 6H8z"/><path d="M9 23Q10 7 24 7t15 16M5 23h38q0 13-10 17v3H15v-3Q5 36 5 23zM18 16h.01M25 13h.01M30 17h.01"/>',"The best rice in Japan grows here."],
+ ["山形","やまがた",140.36,38.24,'<path d="M15 26Q18 11 34 5q-3 10 0 21M34 5q6-1 9 5-7 2-9-5"/><circle cx="14" cy="34" r="8"/><circle class="y" cx="34" cy="34" r="8"/>',"Shiny red cherries every summer."],
+ ["宮城","みやぎ",140.87,38.27,'<circle cx="24" cy="13" r="9"/><circle class="y n" cx="24" cy="13" r="3.5"/><path d="M24 4V2M16 22v20M24 23v20M32 22v20"/>',"Sendai has a giant Tanabata star festival."],
+ ["秋田","あきた",140.10,39.72,'<path d="M12 19L9 6l10 6q5-2 10 0l10-6-3 13q4 9-1 16-4 8-11 8t-11-8q-5-7-1-16zM24 33v3q-3 3-5 1M24 36q3 3 5 1"/><circle class="d" cx="18" cy="24" r="1.8"/><circle class="d" cx="30" cy="24" r="1.8"/><path class="y" d="M21.5 30h5l-2.5 3z"/>',"Home of the fluffy Akita dog."],
+ ["岩手","いわて",141.15,39.70,'<path class="y n" d="M14 9h20l-3 7H17z"/><path d="M12 8h24q0 7-6 9H18q-6-2-6-9zM12 20h24q0 7-6 9H18q-6-2-6-9zM12 32h24q0 7-6 9H18q-6-2-6-9z"/>',"Wanko soba: how many little bowls can you eat?"],
+ ["青森","あおもり",140.74,40.82,'<path d="M24 15c8-6 18 0 16 12-1 9-7 16-11 16-2 0-3-1-5-1s-3 1-5 1C15 43 9 36 8 27 6 15 16 9 24 15zM24 15q0-6 3-10M14 25q0-4 3-5"/><path class="y" d="M27 10q3-6 10-5-2 6-10 5z"/>',"More apples than anywhere in Japan."],
+ ["北海道","ほっかいどう",141.35,43.06,'<path class="y n" d="M18 5h12v5H18z"/><path d="M17 24a10.5 10.5 0 1 0 14 0M14 11h20M18 11V5h12v6M17.5 13a7.5 7.5 0 1 0 13 0M24 31h.01M24 37h.01M13 30l-7-5M35 30l7-5"/><circle class="d" cx="21" cy="17.5" r="1.5"/><circle class="d" cx="27" cy="17.5" r="1.5"/>',"Lots of snow, a snow festival, and yummy milk."]
 ];
 const TRIP_LAND=[   // simple coastlines, [longitude, latitude]
  [[140.0,41.5],[140.3,42.2],[139.8,42.6],[140.5,43.2],[141.3,43.2],[141.6,44.0],[141.7,45.2],[141.9,45.5],[142.6,45.0],[143.5,44.3],[144.3,44.0],[145.3,44.3],[145.1,43.8],[145.8,43.4],[144.4,43.0],[143.3,42.3],[143.2,42.0],[142.0,42.5],[141.0,42.4],[140.4,42.5],[141.0,41.8],[140.4,41.4]],
@@ -3164,14 +3252,19 @@ const TRIP_LAND=[   // simple coastlines, [longitude, latitude]
  [[138.2,38.0],[138.5,38.33],[138.58,38.1],[138.4,37.82]], [[134.67,34.2],[134.82,34.55],[135.02,34.6],[134.95,34.3]]
 ];
 const TX=lon=>(lon-126.3)*28, TY=lat=>(46.2-lat)*30;   // map position
+function tripPic(c){ return `<m-i><svg viewBox="0 0 48 48" aria-hidden="true">${c[4]}</svg></m-i>`; }   /* the line picture of one prefecture */
+/* the two travellers, drawn from plain shapes only. The saved choice is still the old "👧" / "👦" */
+const TRIP_FACE={"👧":'<rect x="0" y="0" width="48" height="48" rx="0" fill="#f2b3ad"/><path d="M8 38V22a16 16 0 0 1 32 0v16z" fill="#2c4a86"/><path d="M24 14a11 11 0 0 1 0 22z" fill="#fbf1da"/><path d="M24 14a11 11 0 0 0 0 22z" fill="#f5d3b3"/><path d="M8 48a16 11 0 0 1 32 0z" fill="#dd5138"/>',
+  "👦":'<rect x="0" y="0" width="48" height="48" rx="0" fill="#8db36b"/><path d="M24 14a12 11 0 0 1 0 23z" fill="#fbf1da"/><path d="M24 14a12 11 0 0 0 0 23z" fill="#f5d3b3"/><path d="M10 21a14 14 0 0 1 28 0z" fill="#1f2a33"/><path d="M8 48a16 11 0 0 1 32 0z" fill="#ffd24a"/>'};
+function tripFace(k){ return `<m-i class="face"><svg viewBox="0 0 48 48" aria-hidden="true">${TRIP_FACE[k]}</svg></m-i>`; }
 function tripIcon(){ return rstore.get("tripIcon","👧")==="👦" ? "👦" : "👧"; }   /* the traveller on the map: each player picks a girl or a boy */
 function tripState(){ const t=rstore.get("trip",null); if (t) return t;
   const n=Object.values(dayLog()).filter(d=>d.read).length;   // days already studied before the trip existed count as stops
   return {n:Math.min(n, TRIP.length-1), last:"", lap:1}; }
 function tripAt(t){ return TRIP[Math.max(0,Math.min(TRIP.length-1,t.n))]; }
 function renderTripCard(){
-  const tx=$("tripCardTx"); if (!tx) return; try{ $("tripCardIc").textContent=tripIcon(); }catch(e){} const t=tripState(), c=tripAt(t), nx=TRIP[t.n+1], doneToday=t.last===today();
-  tx.innerHTML=`<b>Japan Trip · stop ${t.n+1} of ${TRIP.length}${t.lap>1?" · lap "+t.lap:""}</b>${c[4]} <span class="jp" lang="ja">${c[0]}</span> (${c[1]}) ${doneToday?"· ✔ arrived today!":(nx?`· Finish today's reading to go to <span class="jp" lang="ja">${nx[0]}</span> ${nx[4]}`:"· Finish today's reading to complete the trip! 🎉")}<div class="bar"><i style="width:${Math.round((t.n+1)/TRIP.length*100)}%"></i></div>`;
+  const tx=$("tripCardTx"); if (!tx) return; try{ $("tripCardIc").innerHTML=tripFace(tripIcon()); }catch(e){} const t=tripState(), c=tripAt(t), nx=TRIP[t.n+1], doneToday=t.last===today();
+  tx.innerHTML=`<b>Japan Trip · stop ${t.n+1} of ${TRIP.length}${t.lap>1?" · lap "+t.lap:""}</b>${tripPic(c)} <span class="jp" lang="ja">${c[0]}</span> (${c[1]}) ${doneToday?"· ✔ arrived today!":(nx?`· Finish today's reading to go to <span class="jp" lang="ja">${nx[0]}</span> ${tripPic(nx)}`:"· Finish today's reading to complete the trip! 🎉")}<div class="bar"><i style="width:${Math.round((t.n+1)/TRIP.length*100)}%"></i></div>`;
 }
 function tripSVG(t, from){
   const land=TRIP_LAND.map(poly=>`<polygon points="${poly.map(p=>TX(p[0]).toFixed(1)+","+TY(p[1]).toFixed(1)).join(" ")}" fill="#BFE3B4" stroke="#7DB86E" stroke-width="2" stroke-linejoin="round"/>`).join("");
@@ -3180,11 +3273,11 @@ function tripSVG(t, from){
   const dots=TRIP.map((c,i)=>`<circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="${i===t.n?9:6}" fill="${i<t.n?"#3A9D5D":i===t.n?"#F7B500":"#fff"}" stroke="${i<=t.n?"#fff":"#9FB3C6"}" stroke-width="2" data-i="${i}" style="cursor:pointer"/>`).join("");
   const at=pts[from==null?t.n:from];
   return `<svg viewBox="0 0 560 620" role="img" aria-label="Map of Japan with the trip route"><rect width="560" height="620" fill="#CFE8FB"/>${land}${line(t.n,TRIP.length-1,"#9FB3C6",true)}${line(0,t.n,"#3A9D5D")}${dots}
-    <g id="tripMacha" style="transform:translate(${at[0].toFixed(1)}px,${at[1].toFixed(1)}px)"><circle r="19" cy="-24" fill="#fff" stroke="#1F2A33" stroke-width="2"/><text y="-15" text-anchor="middle" font-size="26">${tripIcon()}</text><path d="M-6,-6 L0,0 L6,-6" fill="#fff" stroke="#1F2A33" stroke-width="2"/></g></svg>`;
+    <g id="tripMacha" style="transform:translate(${at[0].toFixed(1)}px,${at[1].toFixed(1)}px)"><circle r="19" cy="-24" fill="#fff" stroke="#1F2A33" stroke-width="2"/><clipPath id="tripClip"><circle cx="24" cy="24" r="24"/></clipPath><svg x="-18" y="-42" width="36" height="36" viewBox="0 0 48 48"><g clip-path="url(#tripClip)">${TRIP_FACE[tripIcon()]}</g></svg><path d="M-6,-6 L0,0 L6,-6" fill="#fff" stroke="#1F2A33" stroke-width="2"/></g></svg>`;
 }
 function tripShow(i){   // the big card on the right: stop i
   const t=tripState(), c=TRIP[i], nx=TRIP[t.n+1], box=document.getElementById("tripNow"); if (!box) return;
-  box.innerHTML=`<div class="em">${c[4]}</div><div class="nm" lang="ja">${c[0]}<small>${c[1]}</small></div><p>${esc(c[5])}</p>${i===t.n?`<div class="next">${t.last===today()?"✔ You arrived today. See you tomorrow!":(nx?`Next stop: <span lang="ja" style="font-family:var(--model);font-size:18px">${nx[0]}</span> ${nx[4]} · finish today's reading to go there`:"Last stop! 🎉")}</div>`:`<div class="next">Stop ${i+1} · you were here</div>`}<div class="row" style="margin-top:8px"><button class="chip" id="tripSay" type="button">🔊 Say it</button></div>`;
+  box.innerHTML=`<div class="em">${tripPic(c)}</div><div class="nm" lang="ja">${c[0]}<small>${c[1]}</small></div><p>${esc(c[5])}</p>${i===t.n?`<div class="next">${t.last===today()?"✔ You arrived today. See you tomorrow!":(nx?`Next stop: <span lang="ja" style="font-family:var(--model);font-size:18px">${nx[0]}</span> ${tripPic(nx)} · finish today's reading to go there`:"Last stop! 🎉")}</div>`:`<div class="next">Stop ${i+1} · you were here</div>`}<div class="row" style="margin-top:8px"><button class="chip" id="tripSay" type="button">🔊 Say it</button></div>`;
   document.getElementById("tripSay").onclick=()=>{ try{ speakNow(c[1],"ja-JP"); }catch(e){} };
   document.querySelectorAll("#tripPass button").forEach(b=>b.classList.toggle("cur",+b.dataset.i===i));
 }
@@ -3192,10 +3285,10 @@ function tripOpen(arrivedFrom){
   const t=tripState(); try{ stopShadow(); }catch(e){}
   $("tripp").innerHTML=`${arrivedFrom!=null?`<div class="tripwelcome">🎉 Welcome to <span lang="ja">${tripAt(t)[0]}</span>!</div>`:""}
     <div class="tripmap" id="tripMap">${tripSVG(t, arrivedFrom)}</div>
-    <div class="tripside"><h2>🗾 Japan Trip <span style="font-size:15px;color:#6B7F74">${t.n+1} / ${TRIP.length}</span><button class="chip x" id="tripWho" type="button" aria-label="Change traveller">${tripIcon()} ⇄ ${tripIcon()==="👧"?"👦":"👧"}</button><button class="chip" id="tripX" type="button" aria-label="Close">✕</button></h2>
+    <div class="tripside"><h2>🗾 Japan Trip <span style="font-size:15px;color:#6B7F74">${t.n+1} / ${TRIP.length}</span><button class="chip x" id="tripWho" type="button" aria-label="Change traveller">${tripFace(tripIcon())} ⇄ ${tripFace(tripIcon()==="👧"?"👦":"👧")}</button><button class="chip" id="tripX" type="button" aria-label="Close">✕</button></h2>
       <div class="tripnow" id="tripNow"></div>
       <div style="font-weight:800;margin:4px 0 6px">My travel stamps</div>
-      <div class="pass" id="tripPass">${TRIP.map((c,i)=>`<button type="button" data-i="${i}" class="${i<=t.n?"":"todo"}"${i<=t.n?"":" disabled"}><span class="e">${i<=t.n?c[4]:"❔"}</span><span class="k" lang="ja">${i<=t.n?c[0]:"・・・"}</span></button>`).join("")}</div></div>`;
+      <div class="pass" id="tripPass">${TRIP.map((c,i)=>`<button type="button" data-i="${i}" class="${i<=t.n?"":"todo"}"${i<=t.n?"":" disabled"}><span class="e">${i<=t.n?tripPic(c):"❔"}</span><span class="k" lang="ja">${i<=t.n?c[0]:"・・・"}</span></button>`).join("")}</div></div>`;
   $("trip").hidden=false; tripShow(t.n);
   $("tripX").onclick=()=>{ $("trip").hidden=true; };
   $("tripWho").onclick=()=>{ rstore.set("tripIcon", tripIcon()==="👧"?"👦":"👧"); renderTripCard(); tripOpen(null); };
@@ -3583,7 +3676,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: a child's voice made from the family's own recordings (no outside voice, no credit needed). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261223a"; const VOICE_DIR="voice/";
+const APP_VER="20261223c"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
@@ -3720,7 +3813,7 @@ function useDictation(msg){
   const isMac = /Mac/.test(navigator.platform||"") && !("ontouchend" in document);
   if (isMac){
     $("dictText").innerHTML = "Click the dotted box, then press the <b>🌐 (fn) key twice</b> to start Mac dictation and read the story. The words above turn green as you read.<br><span class=hint>First time: System Settings → Keyboard → Dictation → On, and add 日本語 under Languages.</span>";
-    d.placeholder="← click here, then press 🌐 twice";
+    d.placeholder="← click here, then press the globe (fn) key twice";
   } else d.placeholder="← tap here first, then the mic key";
   d.focus();
   // keep the voice input focused while reading, so the keyboard mic keeps feeding the story
