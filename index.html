@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#EEF5EC"><meta name="apple-mobile-web-app-title" content="アニマル先生"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="macha-icon.png?v=4"><link rel="icon" type="image/png" href="favicon.png?v=4"><style>:root{color-scheme:light}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Animal Sensei</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&family=Klee+One:wght@600&family=Almendra:wght@700&family=Alegreya+Sans:wght@500;700;800&family=Shippori+Mincho:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&family=Klee+One:wght@600&family=Amarante&display=swap">
 <style>
 /* Layout: one-screen practice board. Left = the model character and the coach's bubble, right = the writing square. 46-character map below. */
 :root{
@@ -472,14 +472,14 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 .kqconf i m-i{display:block}
 :root .kqcard .ic m-i,:root .tripcard m-i,:root .tripp m-i{color:#17633A}   /* these cards stay light in the dark theme */
 </style>
-<link rel="stylesheet" href="cathedral/cathedral.css?v=20261223d">   <!-- the stone forest look: everything about it is in cathedral/ -->
+<link rel="stylesheet" href="deco/deco.css?v=20261223e">   <!-- carved frames, edges and numbers: everything about them is in deco/ -->
 
 <div id="gbar" hidden></div>
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
     <img class="machaImg brandFace" src="macha-brand.png?v=20261223b" alt="" aria-hidden="true">
-    <div><h1>Animal Sensei</h1><small>Your Japanese teacher</small></div>
+    <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
   <label class="grade"><span>Japanese</span><select id="gradeSel" aria-label="Japanese grade"><option value="1">1st Grade</option><option value="2">2nd Grade</option><option value="3">3rd Grade</option><option value="4">4th Grade</option><option value="5">5th Grade</option><option value="6">6th Grade</option></select></label>
@@ -508,19 +508,6 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 <div class="trip" id="trip" hidden role="dialog" aria-label="Japan Trip"><div class="tripp" id="tripp"></div></div>
 <div class="kq" id="kq" hidden role="dialog" aria-label="Kanji Check"><div class="kqp" id="kqp"></div></div>
 <div class="kqconf" id="kqConf"></div>
-<!-- the hall: one stained glass window for each thing to do; its light comes on when today's part is done (renderHall).
-     The picture is cathedral/wide.webp and tall.webp, the places of the windows are in cathedral/cathedral.css -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="lancet" clipPathUnits="objectBoundingBox"><path d="M0 1V.44C.02 .24 .22 .08 .5 0 .78 .08 .98 .24 1 .44V1z"/></clipPath></svg>
-<div class="hall" id="hall">
-  <div class="nave">
-  <div class="win w-trip" id="tripCard"><i class="glass"></i><span class="ic" id="tripCardIc" hidden></span><span class="tx" id="tripCardTx"><b>Japan Trip</b></span><button id="tripOpen" type="button" aria-label="Japan Trip: open the map"></button></div>
-  <nav class="tabs" role="tablist">
-    <button class="win w-read" role="tab" id="tabRead" aria-selected="true" type="button"><i class="glass"></i><span class="tx"><b>Read</b><span class="sub" lang="ja">読む</span></span></button>
-    <button class="win w-write" role="tab" id="tabWrite" aria-selected="false" type="button"><i class="glass"></i><span class="tx"><b>Write</b><span class="sub" lang="ja">書く</span></span></button>
-  </nav>
-  <div class="win w-kanji" id="kqCard"><i class="glass"></i><span class="tx" id="kqCardTx"><b>Kanji Check</b></span><button id="kqStart" type="button">▶ Start</button></div>
-  </div>
-</div>
 <div class="clock" id="clock" aria-live="off">
   <div class="face"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pring" cx="18" cy="18" r="17"/></svg><div><div class="lbl" id="clockLbl">TODAY · 25 MIN</div><div class="big" id="clockBig">25:00</div></div></div>
   <div class="steps" id="clockSteps" hidden></div>
@@ -528,6 +515,10 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
   <div class="barwrap"><div class="bar"><i id="clockBar"></i></div><div class="marks" id="clockStars"></div></div>
 </div>
 <div class="tbanner" id="tBanner" aria-live="polite" hidden></div>
+<nav class="tabs" role="tablist">
+  <button role="tab" id="tabRead" aria-selected="true" type="button">📖 Read</button>
+  <button role="tab" id="tabWrite" aria-selected="false" type="button">✏️ Write</button>
+</nav>
 
 <div id="writeTab" hidden>
 <div class="wmode" id="wmode"><span id="wmInfo">Today's words</span></div>
@@ -589,6 +580,8 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
     </div>
     <div class="plan" id="plan"></div>
   </div>
+  <div class="tripcard" id="tripCard"><div class="ic" id="tripCardIc"></div><div class="tx" id="tripCardTx"><b>Japan Trip</b></div><button class="chip go" id="tripOpen" type="button">🗾 Map</button></div>
+  <div class="kqcard" id="kqCard"><div class="ic">🎯</div><div class="tx" id="kqCardTx"><b>Kanji Check</b>5 quick questions</div><button class="chip go" id="kqStart" type="button">▶ Start</button></div>
   <div class="sprog" id="storyProg"></div>
   <div class="scards" id="storyCards" aria-label="Stories"></div>
 
@@ -3101,7 +3094,7 @@ function tMarks(){ const out=[]; for (let m=5;m<TOTAL_MIN;m+=5) out.push(m); ret
 function renderClockStars(){ const box=$("clockStars"); if (!box) return; const el=clk?Math.max(0,TOTAL_MIN*60-totalLeft()):0, ms=tMarks().concat([TOTAL_MIN]);
   if (box.children.length!==ms.length || box.dataset.t!==String(TOTAL_MIN)){ box.dataset.t=String(TOTAL_MIN); box.innerHTML=ms.map(m=>`<span style="left:${100*m/TOTAL_MIN}%">${m===TOTAL_MIN?"🏁":"⭐"}</span>`).join(""); }
   ms.forEach((m,i)=>box.children[i].classList.toggle("on", !!clk && el>=m*60)); }
-function renderPie(){ const f=$("clockPieFill"); if (!f) return; const C=2*Math.PI*8.5, fr=Math.max(0,Math.min(1,totalLeft()/(TOTAL_MIN*60))); f.setAttribute("stroke-dasharray",(C*fr).toFixed(2)+" "+C.toFixed(2)); $("clockPie").style.setProperty("--left",fr.toFixed(4)); }
+function renderPie(){ const f=$("clockPieFill"); if (!f) return; const C=2*Math.PI*8.5, fr=Math.max(0,Math.min(1,totalLeft()/(TOTAL_MIN*60))); f.setAttribute("stroke-dasharray",(C*fr).toFixed(2)+" "+C.toFixed(2)); }
 function micBusy(){ return !!reading || !!qrecStop || !!wrec || !!wreadStop || (shadowOn && !shadowPaused); }
 function chime3(){ if (!clkSound) return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==="suspended") ac.resume(); [784,988,1175].forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(); o.type="sine"; o.frequency.value=f; o.connect(g); g.connect(ac.destination); const t=ac.currentTime+i*0.16; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.3,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.5); o.start(t); o.stop(t+0.55); }); }catch(e){} }
 let tBanT=null;
@@ -3150,9 +3143,7 @@ function showTab(name){
   if (!w){ renderPassageList(); loadPassage(pickPassageId()); showQuiz(); }
   else { if (!rp){ renderPassageList(); loadPassage(pickPassageId()); } setWMode("story"); requestAnimationFrame(size); }
 }
-// from a window of the hall down to the work itself (the timer stays at the top)
-function toWork(){ glideBy($("hall").getBoundingClientRect().bottom-4, 600); }
-$("tabWrite").onclick=()=>{ showTab("write"); toWork(); }; $("tabRead").onclick=()=>{ showTab("read"); toWork(); autoRead(); };
+$("tabWrite").onclick=()=>showTab("write"); $("tabRead").onclick=()=>{ showTab("read"); autoRead(); };
 
 
 // ---------- passages
@@ -3272,7 +3263,7 @@ function tripState(){ const t=rstore.get("trip",null); if (t) return t;
 function tripAt(t){ return TRIP[Math.max(0,Math.min(TRIP.length-1,t.n))]; }
 function renderTripCard(){
   const tx=$("tripCardTx"); if (!tx) return; try{ $("tripCardIc").innerHTML=tripFace(tripIcon()); }catch(e){} const t=tripState(), c=tripAt(t), nx=TRIP[t.n+1], doneToday=t.last===today();
-  tx.innerHTML=`<b>Japan Trip</b><span class="sub"><span lang="ja">${c[0]}</span> ${doneToday?"✔":t.n+1+"/"+TRIP.length}</span>`;
+  tx.innerHTML=`<b>Japan Trip · stop ${t.n+1} of ${TRIP.length}${t.lap>1?" · lap "+t.lap:""}</b>${tripPic(c)} <span class="jp" lang="ja">${c[0]}</span> (${c[1]}) ${doneToday?"· ✔ arrived today!":(nx?`· Finish today's reading to go to <span class="jp" lang="ja">${nx[0]}</span> ${tripPic(nx)}`:"· Finish today's reading to complete the trip! 🎉")}<div class="bar"><i style="width:${Math.round((t.n+1)/TRIP.length*100)}%"></i></div>`;
 }
 function tripSVG(t, from){
   const land=TRIP_LAND.map(poly=>`<polygon points="${poly.map(p=>TX(p[0]).toFixed(1)+","+TY(p[1]).toFixed(1)).join(" ")}" fill="#BFE3B4" stroke="#7DB86E" stroke-width="2" stroke-linejoin="round"/>`).join("");
@@ -3362,8 +3353,9 @@ function kqRecord(w, r, ok){
 }
 function renderKqCard(){
   const tx=$("kqCardTx"), btn=$("kqStart"); if (!tx) return; const d=rstore.get("kqDays",{})[today()], sk=kqStreak(), m=kqMastered();
-  tx.innerHTML=`<b>Kanji Check</b><span class="sub">${d?`✔ ${d.score} pts`:sk?`🔥 ${sk} day${sk>1?"s":""}`:`${KQ_N} questions`}</span>`;
-  btn.textContent=d?"Kanji Check: play again":"Kanji Check: start"; btn.title=m?`${m} kanji mastered`:"";
+  const extra=`${sk?` · 🔥 ${sk} day${sk>1?"s":""} in a row`:""}${m?` · 🏅 ${m} kanji mastered`:""}`;
+  if (d){ tx.innerHTML=`<b>Kanji Check ✔ ${d.score} pts</b>Done today${extra}. Play again for practice?`; btn.textContent="↻ Play again"; }
+  else { tx.innerHTML=`<b>Kanji Check</b>${KQ_N} quick questions${extra}`; btn.textContent="▶ Start"; }
 }
 // sounds: small tones made in the page, no files needed
 let kqAC=null;
@@ -3485,7 +3477,7 @@ function storyStatus(p){
   return {read,qs,wrote,n,blue:sess.some(x=>x.blue||x.pass),date:last,st:n===3?"done":n>0?"part":"new"};
 }
 function renderCards(){
-  try{ renderKqCard(); }catch(e){} try{ renderTripCard(); }catch(e){} try{ renderHall(); }catch(e){}
+  try{ renderKqCard(); }catch(e){} try{ renderTripCard(); }catch(e){}
   const box=$("storyCards"); if (!box) return; const list=visiblePassages(); box.innerHTML=""; let done=0;
   list.forEach((p,idx)=>{ const s=storyStatus(p); if (s.st==="done") done++;
     const b=document.createElement("button"); b.type="button"; b.className="scard"; b.dataset.st=s.st; b.dataset.id=p.id; if (rp && rp.id===p.id) b.setAttribute("aria-current","true");
@@ -4271,10 +4263,7 @@ function markDay(part, extra){
   if (full && !d.stamped){ d.stamped=new Date().toISOString(); rstore.set("days",log); bigStamp(); cheer("All done for today! Stamp!"); }
   renderStamp();
 }
-// the windows of the hall: the light is on when today's part is done
-function renderHall(){ const d=dayLog()[today()]||{}, on=(id,v)=>$(id).classList.toggle("lit",!!v);
-  on("tabRead",d.read); on("tabWrite",d.write); on("kqCard",rstore.get("kqDays",{})[today()]); on("tripCard",tripState().last===today()); }
-function renderStamp(){ try{ renderHall(); }catch(e){}
+function renderStamp(){
   const d=dayLog()[today()]||{}; const el=$("stamp"); const full=d.read&&d.write&&d.kata;
   if (full){ el.className="stamp"; el.textContent=`✔ DONE · ${niceDate(today())}`; }
   else { el.className="stamp half"; el.innerHTML=`📅 <button type="button" data-go="read">${d.read?"✔":"○"} Read</button> · <button type="button" data-go="write">${d.write?"✔":"○"} Write</button> · <button type="button" data-go="write">${d.kata?"✔":"○"} Katakana</button>`; }
