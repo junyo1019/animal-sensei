@@ -39,7 +39,7 @@ rt{font-size:.45em;color:var(--mut)}
 @media(max-width:600px){.ctl{grid-template-columns:1fr 1fr}#rec{grid-column:1/-1;order:-1}}
 </style></head><body>
 <header><h1>マチャの声 録音スタジオ</h1>
-<span class="hd"><label>やり方 <select id="mode"><option value="short">みじかく まねっこ（おうちの人のお手本）</option><option value="macha">文で まねっこ（マチャのお手本）</option><option value="read">自分で読む</option></select></label> <label>日にち <select id="day"></select></label></span></header>
+<span class="hd"><label>やり方 <select id="mode"><option value="whole">1文まるごと まねっこ（おうちの人のお手本）</option><option value="short">みじかく まねっこ（おうちの人のお手本）</option><option value="macha">文で まねっこ（マチャのお手本）</option><option value="read">自分で読む</option></select></label> <label>日にち <select id="day"></select></label></span></header>
 <main>
 <div class="top"><span id="pos"></span><span><span id="mic">マイク：「録音」をおすとつながります</span> <select id="micSel" hidden aria-label="マイクをえらぶ"></select></span></div>
 <div class="card"><div class="grp" id="grp"></div><p class="sent" id="sent">よみこみ中…</p></div>
@@ -88,16 +88,17 @@ function show(){const s=list[k];if(!s)return;$("grp").textContent=s.group;$("sen
 let mode="short",DATA={},aud=null,heard=0,quiet=0,target="child",prompts=new Set();
 try{mode=localStorage.getItem("macha-mode")||"short"}catch(e){}
 const mane=()=>mode!=="read";
-const promptOf=async s=>mode==="short"?((await get("p:"+s.id))||null):null;
+const PM=()=>mode==="short"||mode==="whole";
+const promptOf=async s=>PM()?((await get("p:"+s.id))||null):null;
 function hint(){const s=list[k];let t;
- if(mode==="short")t=s&&prompts.has(s.id)?"「● 聞いてまねする」をおすと、お手本が流れます。そのあと、同じように言ってね。言いおわると自動で止まります。":"まず おうちの人が「👨 お手本を録る」をおして、ゆっくり言ってください。（お手本なしで、その場で言ってあげて「● 聞いてまねする」をおしてもOK）";
+ if(PM())t=s&&prompts.has(s.id)?"「● 聞いてまねする」をおすと、お手本が流れます。そのあと、同じように言ってね。言いおわると自動で止まります。":"まず おうちの人が「👨 お手本を録る」をおして、ゆっくり言ってください。（お手本なしで、その場で言ってあげて「● 聞いてまねする」をおしてもOK）";
  else if(mode==="macha")t="「● 聞いてまねする」をおすと、マチャがゆっくり読みます。そのあと、同じように言ってね。";
  else t="「録音」をおして、1つの文を読んだら「止める」をおしてね。";
  $("msg").textContent=t;$("rec").textContent=recOn&&target==="child"?"■ 止める":(mane()?"● 聞いてまねする":"● 録音");
- $("model").hidden=mode!=="short";$("model").textContent=recOn&&target==="prompt"?"■ お手本を止める":(s&&prompts.has(s.id)?"👨 お手本を録り直す":"👨 お手本を録る");
- $("listen").hidden=!(mode==="macha"||(mode==="short"&&s&&prompts.has(s.id)))}
+ $("model").hidden=!PM();$("model").textContent=recOn&&target==="prompt"?"■ お手本を止める":(s&&prompts.has(s.id)?"👨 お手本を録り直す":"👨 お手本を録る");
+ $("listen").hidden=!(mode==="macha"||(PM()&&s&&prompts.has(s.id)))}
 function setDay(d){day=d;list=S.filter(s=>s.day===d);k=Math.max(0,list.findIndex(s=>!have.has(s.id)));show();hint()}
-function setMode(m){mode=m;try{localStorage.setItem("macha-mode",m)}catch(e){}S=DATA[m==="short"?"short":"full"]||[];days=[...new Set(S.map(s=>s.day))];$("day").innerHTML=days.map(d=>{const g=[...new Set(S.filter(s=>s.day===d).map(s=>s.group))].join("・");return`<option value="${d}">${d}日目 ${esc(g)}</option>`}).join("");if(!days.includes(day))day=days.find(d=>S.some(s=>s.day===d&&!have.has(s.id)))||days[0];$("day").value=day;setDay(day)}
+function setMode(m){mode=m;try{localStorage.setItem("macha-mode",m)}catch(e){}S=DATA[m==="short"?"short":m==="whole"?"whole":"full"]||[];days=[...new Set(S.map(s=>s.day))];$("day").innerHTML=days.map(d=>{const g=[...new Set(S.filter(s=>s.day===d).map(s=>s.group))].join("・");return`<option value="${d}">${d}日目 ${esc(g)}</option>`}).join("");if(!days.includes(day))day=days.find(d=>S.some(s=>s.day===d&&!have.has(s.id)))||days[0];$("day").value=day;setDay(day)}
 // ---- mic
 let want="";try{want=localStorage.getItem("macha-mic")||""}catch(e){}
 const cons=id=>({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1,...(id?{deviceId:{exact:id}}:{})}});
@@ -119,7 +120,7 @@ function loud(t,done){let pk=0;for(let i=0;i<t.pcm.length;i++){const a=Math.abs(
  const b=ctx.createBuffer(1,t.pcm.length,t.rate);b.getChannelData(0).set(t.pcm);const o=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=Math.min(30,0.9/Math.max(pk,1e-4));
  o.buffer=b;o.connect(g);g.connect(ctx.destination);if(done)o.onended=done;o.start()}
 async function playPrompt(){const s=list[k];if(!s)return false;try{aud&&aud.pause()}catch(e){}
- if(mode==="short"){const t=await get("p:"+s.id);if(!t)return false;$("msg").textContent="👂 お手本をよく聞いてね。";
+ if(PM()){const t=await get("p:"+s.id);if(!t)return false;$("msg").textContent="👂 お手本をよく聞いてね。";
   return new Promise(r=>loud(t,()=>r(true)))}
  if(!s.voice)return false;return new Promise(r=>{aud=new Audio(s.voice);aud.playbackRate=0.75;try{aud.preservesPitch=true;aud.webkitPreservesPitch=true}catch(e){}aud.onended=()=>r(true);aud.onerror=()=>r(false);$("msg").textContent="🐼 マチャがゆっくり読むよ。よく聞いてね。";aud.play().catch(()=>r(false))})}
 async function stopRec(){const t=target;recOn=false;$("rec").classList.remove("on");$("model").classList.remove("on");
@@ -129,7 +130,7 @@ async function stopRec(){const t=target;recOn=false;$("rec").classList.remove("o
  await put(s.id,{pcm:all,rate,dev,at:new Date().toString()});have.add(s.id);show();hint();$("msg").textContent="録れました！「自分の声を聞く」でたしかめて、よければ「つぎ」へ。"}
 async function toggle(){if(recOn){if(target==="child")stopRec();return}
  if(!await mic())return;if(ctx.state==="suspended")await ctx.resume();
- if(mode==="macha"||(mode==="short"&&prompts.has(list[k].id))){$("rec").disabled=$("model").disabled=true;const ok=await playPrompt();$("rec").disabled=$("model").disabled=false;if(!ok&&mode==="macha"){$("msg").textContent="マチャの声が出ませんでした。もう一度おしてね。";return}await new Promise(r=>setTimeout(r,250))}
+ if(mode==="macha"||(PM()&&prompts.has(list[k].id))){$("rec").disabled=$("model").disabled=true;const ok=await playPrompt();$("rec").disabled=$("model").disabled=false;if(!ok&&mode==="macha"){$("msg").textContent="マチャの声が出ませんでした。もう一度おしてね。";return}await new Promise(r=>setTimeout(r,250))}
  startRec("child")}
 async function toggleModel(){if(recOn){if(target==="prompt")stopRec();return}if(!await mic())return;if(ctx.state==="suspended")await ctx.resume();startRec("prompt")}
 async function play(){const s=list[k];const t=await get(s.id);if(!t)return;if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});
@@ -141,7 +142,7 @@ async function save(){const files=[],rows=["id|text|kana"],prow=["id|text|kana"]
  const enc=new TextEncoder();files.push({name:"metadata.csv",data:enc.encode(rows.join("\n")+"\n")});if(prow.length>1)files.push({name:"prompts.csv",data:enc.encode(prow.join("\n")+"\n")});
  files.push({name:"info.json",data:enc.encode(JSON.stringify({day,mode,count:rows.length-1,prompts:prow.length-1,sampleRate:rate,bits:24,device:dev,savedAt:new Date().toString(),userAgent:navigator.userAgent},null,1))});
  const d=new Date(),ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
- const a=document.createElement("a");a.href=URL.createObjectURL(zip(files));a.download=`macha-voice-${mode==="short"?"short-":""}day${String(day).padStart(2,"0")}-${ds}.zip`;document.body.appendChild(a);a.click();a.remove();
+ const a=document.createElement("a");a.href=URL.createObjectURL(zip(files));a.download=`macha-voice-${mode==="whole"?"whole-":PM()?"short-":""}day${String(day).padStart(2,"0")}-${ds}.zip`;document.body.appendChild(a);a.click();a.remove();
  $("msg").textContent="保存しました。ファイルアプリの「ダウンロード」に入っています。"}
 $("rec").onclick=toggle;$("model").onclick=toggleModel;$("listen").onclick=async()=>{if(recOn)return;if(!await mic())return;if(ctx.state==="suspended")await ctx.resume();await playPrompt();hint()};$("mode").onchange=e=>{if(!recOn)setMode(e.target.value)};$("play").onclick=play;$("save").onclick=save;
 $("prev").onclick=()=>{if(k>0&&!recOn){k--;show();hint()}};$("next").onclick=()=>{if(k<list.length-1&&!recOn){k++;show();hint()}};
@@ -151,8 +152,8 @@ $("micSel").onchange=async e=>{if(recOn)return;want=e.target.value;try{localStor
 try{navigator.mediaDevices.addEventListener("devicechange",async()=>{if(!stream||recOn)return;const ds=await listMics();const ext=ds.find(d=>/shure|mv5|usb/i.test(d.label));const cur=stream.getAudioTracks()[0].getSettings().deviceId;if(ext&&ext.deviceId!==cur&&!localStorage.getItem("macha-mic")){want=ext.deviceId;stopMic();await mic()}})}catch(e){}
 (async()=>{db=await open();try{(await keys()||[]).forEach(x=>{if(!String(x).startsWith("p:"))have.add(x)})}catch(e){}
  try{(await keys()||[]).forEach(x=>{if(String(x).startsWith("p:"))prompts.add(String(x).slice(2))})}catch(e){}
- try{const [a,b]=await Promise.all(["sentences.json","short.json"].map(f=>fetch(f,{cache:"no-store"}).then(r=>r.json())));DATA={full:a,short:b}}catch(e){$("sent").textContent="文が読みこめませんでした。";return}
- if(!["short","macha","read"].includes(mode))mode="short";$("mode").value=mode;day=0;setMode(mode)})();
+ try{const [a,b,c]=await Promise.all(["sentences.json","short.json","whole.json"].map(f=>fetch(f,{cache:"no-store"}).then(r=>r.json())));DATA={full:a,short:b,whole:c}}catch(e){$("sent").textContent="文が読みこめませんでした。";return}
+ if(!["whole","short","macha","read"].includes(mode))mode="short";$("mode").value=mode;day=0;setMode(mode)})();
 }
 </script>
 </body></html>
