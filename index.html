@@ -242,6 +242,18 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .tripcard .tx .jp{font-family:var(--model);font-size:20px}
 .tripcard .bar{height:8px;border-radius:99px;background:#fff;overflow:hidden;margin-top:6px;max-width:420px}
 .tripcard .bar i{display:block;height:100%;background:#3A7BD5;border-radius:99px}
+/* ---------- Our Starry Sky (sky/sky.js): one star a day */
+.skycard{background:linear-gradient(120deg,#0B1B45,#174A78 70%,#1F6E80);border-color:#2C5C93;color:#fff}
+.skycard .six{display:flex;gap:7px;margin-top:7px}.skycard .six i{width:13px;height:13px;border-radius:50%;border:2px solid #8FB0DC}.skycard .six i.on{background:#FFF3C9;border-color:#FFF3C9;box-shadow:0 0 9px 2px #FFE08A}
+:root .skycard .ic m-i{color:#FFE9A8;--iy:#FFD24A}
+body.gfree #skyCard{display:none!important}
+.skyp{position:relative;width:min(1040px,100%);height:min(760px,100%);display:flex;flex-direction:column;background:#0A1626;color:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.skyp canvas{flex:1;min-height:0;width:100%;display:block;touch-action:none}
+.skyhd{position:absolute;left:18px;right:12px;top:12px;display:flex;align-items:center;gap:10px;pointer-events:none;text-shadow:0 1px 8px #04101f}
+.skyhd>*{white-space:nowrap}.skyhd h2{font-family:var(--display);font-size:clamp(18px,5vw,22px);margin:0}#skyGrade{font-size:13px}.skyhd .chip{margin-left:auto;pointer-events:auto;text-shadow:none}
+.skyft{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:84px;font-size:15px;font-weight:700}
+.skyft>div{flex:1}.skyft b{display:block;font-family:var(--display);font-size:20px}.skyft .jp{font-family:var(--model);font-size:32px;line-height:1.25}.skyft .yo{font-family:var(--model);font-size:18px;color:#C9DAF2}
+.skyp .chip{background:#22385A;color:#fff;border-color:#4A6A98}.skyp .chip.go{background:var(--sun);color:var(--sun-ink)}
 .trip{position:fixed;inset:0;z-index:60;background:rgba(15,30,45,.55);display:flex;align-items:center;justify-content:center;padding:14px}
 .trip[hidden]{display:none}
 .tripp{background:#F3F9FF;color:#1F2A33;border-radius:26px;width:min(1040px,100%);max-height:100%;overflow:auto;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;position:relative}
@@ -505,6 +517,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 </div>
 
 <div class="trip" id="trip" hidden role="dialog" aria-label="Japan Trip"><div class="tripp" id="tripp"></div></div>
+<div class="trip" id="sky" hidden role="dialog" aria-modal="true" aria-label="Our Starry Sky"><div class="skyp"><canvas id="skyCanvas" aria-hidden="true"></canvas><div class="skyhd"><h2 id="skyTitle"></h2><span id="skyGrade"></span><button class="chip" id="skyX" type="button">✕ Close</button></div><div class="skyft"><div id="skyInfo" aria-live="polite"></div><button class="chip go" id="skyFar" type="button">Whole sky</button></div></div></div>
 <div class="kq" id="kq" hidden role="dialog" aria-label="Kanji Check"><div class="kqp" id="kqp"></div></div>
 <div class="kqconf" id="kqConf"></div>
 <div class="clock" id="clock" aria-live="off">
@@ -579,6 +592,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
     </div>
     <div class="plan" id="plan"></div>
   </div>
+  <div class="tripcard skycard" id="skyCard"><div class="ic">⭐</div><div class="tx" id="skyCardTx"><b>Our Starry Sky</b></div><button class="chip go" id="skyOpen" type="button">See the sky</button></div>
   <div class="tripcard" id="tripCard"><div class="ic" id="tripCardIc"></div><div class="tx" id="tripCardTx"><b>Japan Trip</b></div><button class="chip go" id="tripOpen" type="button">🗾 Map</button></div>
   <div class="kqcard" id="kqCard"><div class="ic">🎯</div><div class="tx" id="kqCardTx"><b>Kanji Check</b>5 quick questions</div><button class="chip go" id="kqStart" type="button">▶ Start</button></div>
   <div class="sprog" id="storyProg"></div>
@@ -751,7 +765,9 @@ new MutationObserver(ms=>{ for (const m of ms){ if (m.type==="characterData") ic
 <script>
 // ---- demo address (/new/): shows the app the way a brand-new family sees it. It runs on a throwaway in-memory store,
 // so nothing is saved and the real records on this device are never read or changed. Sync is off there too.
-let DEMO=/\/new\/?(index\.html)?$/.test(location.pathname);
+// ?sample=sky does the same for the sample of the starry sky, open to every lesson; it answers only on a preview address, never on the real one.
+const SKY_SAMPLE=/^(localhost|claude-[\w-]+\.animal-sensei\.pages\.dev)$/.test(location.hostname) && /[?&]sample=sky\b/.test(location.search);
+let DEMO=SKY_SAMPLE || /\/new\/?(index\.html)?$/.test(location.pathname);
 if (DEMO){ const m=new Map(); const fake={ getItem:k=>m.has(String(k))?m.get(String(k)):null, setItem:(k,v)=>{ m.set(String(k),String(v)); }, removeItem:k=>{ m.delete(String(k)); }, clear:()=>m.clear(), key:i=>[...m.keys()][i]??null, get length(){ return m.size; } };
   try{ Object.defineProperty(window,"localStorage",{value:fake,configurable:true}); }catch(e){} let ok=false; try{ ok=(localStorage===fake); }catch(e){} if (!ok) DEMO=false; }
 // ---- data: kana, stroke count, example word, romaji, English
@@ -841,6 +857,7 @@ const sync={ code:lsGet("pqsync.code",null), meta:lsGet("pqsync.meta",{}), dirty
 // belongs to the founding family and stays fully open, on this device and on any device that joins their family code.
 { if (!lsGet("as.seen",null)){ let had=false; try{ for (let i=0;i<localStorage.length;i++){ if (/^pq\./.test(localStorage.key(i)||"")){ had=true; break; } } }catch(e){}
     lsSet("as.seen", had?"old":"new"); if (had && !lsGet("pq.access",null)) store.set("pq.access",{k:"family",t:Date.now()}); } }
+if (SKY_SAMPLE && DEMO) store.set("pq.access",{k:"family",t:Date.now()});
 function renderSync(){
   const chip=document.getElementById("syncChip"); if (!chip) return;
   const tm=sync.last?new Date(sync.last).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"";
@@ -3295,12 +3312,12 @@ function tripOpen(arrivedFrom){
   if (arrivedFrom!=null){ const c=tripAt(t), m=document.getElementById("tripMacha"); requestAnimationFrame(()=>requestAnimationFrame(()=>{ m.style.transform=`translate(${TX(c[2]).toFixed(1)}px,${TY(c[3]).toFixed(1)}px)`; }));
     setTimeout(()=>{ try{ kqSnd.win(); kqConfetti(); }catch(e){} try{ speakNow(c[1],"ja-JP"); }catch(e){} },1500); }
 }
-// called when today's reading is finished: move one stop, once a day
+// called when today's reading is finished: move one stop, once a day (without opening the map: the starry sky opens then)
 function tripAdvance(){
   const t=tripState(); if (t.last===today()){ renderTripCard(); return false; }
   const from=t.n; if (rstore.get("trip",null)===null && from===0 && !Object.values(dayLog()).some(d=>d.read)) { /* very first day: arrive at stop 1 */ }
   if (t.n>=TRIP.length-1){ t.n=0; t.lap=(t.lap||1)+1; } else if (rstore.get("trip",null)!==null || from>0 || t.last!=="") t.n++;
-  t.last=today(); rstore.set("trip",t); renderTripCard(); setTimeout(()=>tripOpen(t.n===from?null:from), 2600); return true;
+  t.last=today(); rstore.set("trip",t); renderTripCard(); return true;
 }
 $("tripOpen").onclick=()=>tripOpen(null);
 renderTripCard();
@@ -3476,7 +3493,7 @@ function storyStatus(p){
   return {read,qs,wrote,n,blue:sess.some(x=>x.blue||x.pass),date:last,st:n===3?"done":n>0?"part":"new"};
 }
 function renderCards(){
-  try{ renderKqCard(); }catch(e){} try{ renderTripCard(); }catch(e){}
+  try{ renderKqCard(); }catch(e){} try{ renderTripCard(); }catch(e){} try{ renderSkyCard(); }catch(e){}
   const box=$("storyCards"); if (!box) return; const list=visiblePassages(); box.innerHTML=""; let done=0;
   list.forEach((p,idx)=>{ const s=storyStatus(p); if (s.st==="done") done++;
     const b=document.createElement("button"); b.type="button"; b.className="scard"; b.dataset.st=s.st; b.dataset.id=p.id; if (rp && rp.id===p.id) b.setAttribute("aria-current","true");
@@ -3902,8 +3919,9 @@ function finishRead(){
   if (pass) cheer("Perfect! All blue! You read the whole story!");
   try{ rstore.set("heard."+rp.id, transcript.replace(/‖/g," ").trim().slice(0,400)); }catch(e){}
   const firstTrip=rstore.get("trip",null)===null && !Object.values(dayLog()).some(d=>d.read);
-  markDay("read",{story:rp.title});
-  try{ if (firstTrip){ rstore.set("trip",{n:0,last:today(),lap:1}); renderTripCard(); setTimeout(()=>tripOpen(null),2600); } else tripAdvance(); }catch(e){}
+  const before=dayLog()[today()]||{}; markDay("read",{story:rp.title, g:before.g||gradeOf()});
+  try{ if (firstTrip){ rstore.set("trip",{n:0,last:today(),lap:1}); renderTripCard(); } else tripAdvance(); }catch(e){}
+  if (!before.read) try{ skyLoad(); setTimeout(()=>skyOpen(true),2600); }catch(e){}
   $("result").innerHTML=msg; $("result").hidden=false;
   $("qs").hidden=false; $("qsLock").hidden=true; renderQuestions();   /* fast track: questions open right after ✅ Done, on any day */
   if (!reds.length) setTimeout(()=>{ try{ if (Date.now()-userScrollAt>2500 && !reading && !rTok.some(o=>o.st==="miss")) { const cb=$("clock").getBoundingClientRect().bottom; glideBy($("qs").getBoundingClientRect().top-Math.max(0,Math.min(cb,innerHeight*0.35))-14); } }catch(e){} }, 2600);   /* a clean reading: after the praise, glide down to the questions. With red words the page stays, so they can be fixed. */
@@ -4523,4 +4541,6 @@ keepAwake();
 document.addEventListener("visibilitychange",async()=>{ if(document.visibilityState!=="visible") return; try{ const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"}); const v=(await r.text()).trim(); if(v && v!==APP_VER && sessionStorage.getItem("pq.reloadedFor")!==v){ sessionStorage.setItem("pq.reloadedFor",v); { const u=new URL(location.href); u.searchParams.set("v",v); location.replace(u.toString()); } } }catch(e){} });
 </script>
 
+<script src="sky/sky.js?v=20261223b"></script>
+<script>if (SKY_SAMPLE && DEMO){ const s=document.createElement("script"); s.src="sky/sample.js"; document.body.appendChild(s); }</script>
 </body></html>
