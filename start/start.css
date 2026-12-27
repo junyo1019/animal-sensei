@@ -1,0 +1,18 @@
+/* The START button before the clock runs: Macha's hand-drawn face and green crayon. body.st-bubble: Macha says START; body.st-line: white with a green edge. */
+.st-bubble .toprow.ready .ctl,.st-line .toprow.ready .ctl{align-items:center}
+.st-bubble .toprow.ready #clockStart,.st-line .toprow.ready #clockStart{position:relative;border:0;box-shadow:none;animation:none}
+.st-bubble .toprow.ready #clockStart::before,.st-line .toprow.ready #clockStart::before{content:"";position:absolute;background:url(face.webp) center/contain no-repeat;transform-origin:50% 90%;animation:stnod 2.4s ease-in-out infinite}
+@keyframes stnod{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-5deg)}85%{transform:rotate(5deg)}}
+.st-bubble .toprow.ready #clockStart:active,.st-line .toprow.ready #clockStart:active{transform:scale(.97)}
+.st-bubble .toprow.ready #clockStart{background:url(bubble.webp) right center/calc(100% - 122px) 108px no-repeat;min-height:128px;border-radius:40px;padding:0 14px 0 142px;font-size:34px;color:#fff;text-shadow:0 1px 3px rgba(30,70,20,.55)}
+.st-bubble .toprow.ready #clockStart::before{left:0;top:7px;width:122px;height:114px}
+.st-line .toprow.ready #clockStart{background:url(line.webp) center/100% 100% no-repeat;min-height:104px;border-radius:52px;padding:0 24px 0 124px;font-size:36px;color:#3F7A20}
+.st-line .toprow.ready #clockStart .tri{border-left-color:#4F8A2C}
+.st-line .toprow.ready #clockStart small{color:#4F6B3E}
+.st-line .toprow.ready #clockStart::before{left:22px;top:7px;width:96px;height:90px}
+@media (max-width:560px){
+.st-bubble .toprow.ready #clockStart{background-size:calc(100% - 94px) 100px;padding:0 8px 0 106px;font-size:29px;gap:8px}
+.st-bubble .toprow.ready #clockStart::before{width:98px;top:14px;height:96px}
+.st-line .toprow.ready #clockStart{padding:0 12px 0 106px;font-size:30px;gap:8px}
+.st-line .toprow.ready #clockStart::before{left:16px;width:88px}}
+@media (prefers-reduced-motion:reduce){.st-bubble .toprow.ready #clockStart::before,.st-line .toprow.ready #clockStart::before{animation:none}}
