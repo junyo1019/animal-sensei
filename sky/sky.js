@@ -2,13 +2,13 @@
 // Nothing new is saved: the stars are counted from the day log (a day with today's reading done = one star), so records made
 // before this existed count too, and the family sync works as it is. A missed day never takes a star away.
 // Every grade has its own sky with 32 constellations (192 stars, about one school year of stories).
-// Pictures: figures.webp is a sheet of 8 x 4 cells, drawn in crayon, in the order of SKY_FIG. land.jpg is made from the strokes of the story picture g2w07c; the stars are not drawn in crayon, they are light (skySprite); friends.webp is the five friends from behind, Macha coloured as in the hand-drawn back view.
+// Pictures: figures.webp is a sheet of 8 x 4 cells, drawn in crayon, in the order of SKY_FIG; faces.webp has the first five, the friends, larger. land.jpg is made from the strokes of the story picture g2w07c; the stars are not drawn in crayon, they are light (skySprite); friends.webp is the five friends from behind, Macha coloured as in the hand-drawn back view.
 const SKY_FIG=[   // [Japanese, reading, English, the six stars inside the cell (0 to 1)]; the first five are the friends
- ["ララ","ララ","Lala the rabbit",[[0.326,0.161],[0.441,0.391],[0.579,0.137],[0.727,0.556],[0.519,0.755],[0.289,0.556]]],
- ["マチャ","マチャ","Macha the panda",[[0.216,0.132],[0.502,0.215],[0.774,0.175],[0.803,0.529],[0.504,0.753],[0.206,0.557]]],
- ["ゴン","ゴン","Gon the bear",[[0.287,0.173],[0.501,0.239],[0.737,0.228],[0.763,0.513],[0.483,0.761],[0.183,0.526]]],
- ["ソラ","ソラ","Sora the cat",[[0.352,0.166],[0.554,0.285],[0.768,0.23],[0.79,0.54],[0.49,0.762],[0.213,0.512]]],
- ["ピヨ","ピヨ","Piyo the chick",[[0.542,0.193],[0.794,0.484],[0.67,0.754],[0.51,0.786],[0.35,0.754],[0.208,0.484]]],
+ ["ララ","ララ","Lala the rabbit",[[0.267,0.124],[0.423,0.434],[0.609,0.092],[0.807,0.656],[0.527,0.924],[0.218,0.656]]],
+ ["マチャ","マチャ","Macha the panda",[[0.176,0.111],[0.494,0.211],[0.83,0.167],[0.884,0.609],[0.476,0.89],[0.153,0.609]]],
+ ["ゴン","ゴン","Gon the bear",[[0.232,0.149],[0.504,0.232],[0.802,0.218],[0.835,0.579],[0.481,0.894],[0.1,0.596]]],
+ ["ソラ","ソラ","Sora the cat",[[0.282,0.092],[0.569,0.261],[0.872,0.182],[0.903,0.623],[0.479,0.937],[0.086,0.583]]],
+ ["ピヨ","ピヨ","Piyo the chick",[[0.56,0.108],[0.909,0.51],[0.737,0.883],[0.516,0.927],[0.296,0.883],[0.099,0.51]]],
  ["鈴","すず","bell",[[0.178,0.408],[0.315,0.105],[0.645,0.069],[0.864,0.589],[0.717,0.861],[0.421,0.925]]],
  ["凧","たこ","kite",[[0.267,0.365],[0.499,0.068],[0.735,0.367],[0.546,0.622],[0.485,0.931],[0.461,0.766]]],
  ["折り鶴","おりづる","paper crane",[[0.07,0.377],[0.264,0.363],[0.829,0.217],[0.929,0.528],[0.531,0.782],[0.326,0.548]]],
@@ -78,8 +78,8 @@ function skyNowBox(log, n, g){   // the right side: how far today is, and the co
   const mark=(ok,w)=>`<span>${ok?"✔":"○"} ${w}</span>`, steps=d=>`<div class="did">${mark(d.read,"Read")}${mark(d.write,"Write")}${(d===t?needKata():!d.nk)?mark(d.kata,"Katakana"):""}</div>`;
   sky.spr=sky.spr||skySprite(); const lit=sky.url=sky.url||{glow:sky.spr.glow.toDataURL(),rays:sky.spr.rays.toDataURL()}, flash=k=>`style="animation-delay:-${(k*.83%3.2).toFixed(2)}s"`, svg=`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><pattern id="skyInk" width="40" height="40" patternUnits="userSpaceOnUse"><image href="sky/crayon.png?v=${APP_VER}" width="40" height="40"/></pattern><image id="skyGlow" href="${lit.glow}" x="-20" y="-20" width="40" height="40"/><image id="skyRays" href="${lit.rays}" x="-26" y="-26" width="52" height="52"/></defs>
     ${n?SKY_DUST.slice(0,Math.min(26,6+n)).map(([a,b,k],q)=>`<g transform="translate(${(a*200).toFixed(1)} ${(b*255).toFixed(1)}) scale(${(k*.27).toFixed(2)})"><use href="#skyGlow"/><use href="#skyRays" class="tw" ${flash(q)}/></g>`).join(""):""}
-    ${full?`<svg x="0" y="0" width="200" height="200" viewBox="${i%8*320} ${(i>>3)*320} 320 320"><image href="sky/figures.webp?v=${APP_VER}" width="2560" height="1280"/></svg>`:""}
-    <${full?"polygon":"polyline"} points="${on.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="url(#skyInk)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="${full?.45:.95}"/>
+    ${full?`<svg x="0" y="0" width="200" height="200" viewBox="${i<5?`${i*720} 0 720 720`:`${i%8*400} ${(i>>3)*400} 400 400`}"><image href="sky/${i<5?"faces":"figures"}.webp?v=${APP_VER}" width="${i<5?3600:3200}" height="${i<5?720:1600}"/></svg>`:""}
+    <${full?"polygon":"polyline"} points="${on.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="url(#skyInk)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="${full?.25:.95}"/>
     ${P.map((p,q)=>q<have?`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><use href="#skyGlow"/><use href="#skyRays" class="tw" ${flash(q*1.3)}/></g>`:`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="none" stroke="#E4ECFF" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.4 3.4"/>`).join("")}</svg>`;
   const name=full?`<span lang="ja">${f[0]}${f[0]!==f[1]?` (${f[1]})`:""}</span> · ${f[2]}`:"";
   let tx; if (pick) tx=`<b>${niceDate(skyDay)}</b><p>${pick.story?`<span lang="ja">${esc(pick.story.replace(/\s*\(Grade \d\)\s*$/,""))}</span>`:""}${idx>=0?`${pick.story?" · ":""}star ${idx%SKY_STEP+1} of ${SKY_STEP}${full?", "+name:""}`:""}</p>${steps(pick)}<button class="chip" type="button" data-today>Back to today</button>`;
@@ -95,7 +95,7 @@ $("calBox").addEventListener("click",e=>{ const b=e.target.closest("button"); if
 // ---- the window
 const sky={ n:0, g:1, cam:null, to:null, from:null, t0:0, sel:-1, far:false, raf:0, drop:null, img:{}, spr:null, drag:null };
 const skyStill=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-function skyLoad(){ for (const [k,f] of [["land","land.jpg"],["fig","figures.webp"],["friends","friends.webp"],["grain","crayon.png"]]) if (!sky.img[k]){ const im=new Image(); im.onload=()=>{ im.ok=true; skyAsk(); }; im.onerror=()=>{ delete sky.img[k]; }; im.src="sky/"+f+"?v="+APP_VER; sky.img[k]=im; } }
+function skyLoad(){ for (const [k,f] of [["land","land.jpg"],["fig","figures.webp"],["friends","friends.webp"],["faces","faces.webp"],["grain","crayon.png"]]) if (!sky.img[k]){ const im=new Image(); im.onload=()=>{ im.ok=true; skyAsk(); }; im.onerror=()=>{ delete sky.img[k]; }; im.src="sky/"+f+"?v="+APP_VER; sky.img[k]=im; } }
 function skySprite(){   // light, not crayon: the glow of a star, and the rays that flash out of it
   const mk=f=>{ const c=document.createElement("canvas"), S=c.width=c.height=256, x=c.getContext("2d"); x.globalCompositeOperation="lighter"; x.translate(S/2,S/2); f(x,S/2); return c; };
   const ball=(x,h,...st)=>{ const q=x.createRadialGradient(0,0,0,0,0,h); st.forEach(([o,c])=>q.addColorStop(o,c)); x.fillStyle=q; x.fillRect(-h,-h,h*2,h*2); };
@@ -132,8 +132,8 @@ function skyDraw(now){
     const dim=sky.far||sky.ms||wk===sky.sel ? 1 : py>h*.7 ? 0 : .3; if (!dim) continue;   // up close, the neighbours step back and none hangs over the sea
     const have=Math.min(SKY_STEP,lit-wk*SKY_STEP), full=have===SKY_STEP, P=SKY_FIG[skyFig(wk,sky.g)][3].map((_,i)=>{ const s=skyStar(wk,i,sky.g); return [X(s[0]),Y(s[1])]; });
     let show=full?1:0; if (full && sky.drop && sky.drop.hit && wk===weeks-1) show=still?1:Math.max(0,Math.min(1,(now-sky.drop.hit-500)/1500));
-    if (show && I.fig.ok){ const f=skyFig(wk,sky.g); x.globalAlpha=dim*show; x.drawImage(I.fig,(f%8)*320,(f>>3)*320,320,320,px-S/2,py-S/2,S,S); }
-    x.lineWidth=Math.max(1.5,Math.min(6,4*cam.z)); x.strokeStyle=skyCrayon(x,"#DCE8FF"); x.globalAlpha=(show?.4:.85)*dim; x.beginPath(); P.slice(0,Math.max(0,have)).forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); if (show) x.closePath(); x.stroke();
+    if (show && I.fig.ok){ const f=skyFig(wk,sky.g); x.globalAlpha=dim*show; if (f<5 && I.faces.ok) x.drawImage(I.faces,f*720,0,720,720,px-S/2,py-S/2,S,S); else x.drawImage(I.fig,(f%8)*400,(f>>3)*400,400,400,px-S/2,py-S/2,S,S); }
+    x.lineWidth=Math.max(1.5,Math.min(6,4*cam.z)); x.strokeStyle=skyCrayon(x,"#DCE8FF"); x.globalAlpha=(show?.22:.85)*dim; x.beginPath(); P.slice(0,Math.max(0,have)).forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); if (show) x.closePath(); x.stroke();
     P.forEach((p,i)=>{ if (i<have) dot(p[0],p[1],1,dim,still?.6:skyFlash(now,wk*2.1+i*1.3)); else if (!sky.far){ x.globalAlpha=.85; x.lineWidth=2.5; x.strokeStyle=skyCrayon(x,"#DCE8FF"); x.setLineDash([4,6]); x.beginPath(); x.arc(p[0],p[1],10,0,7); x.stroke(); x.setLineDash([]); } });
   }
   if (sky.g===6 && lit>=SKY_MAX){   // the end of the sixth grade: the five friends are joined, wherever they are
