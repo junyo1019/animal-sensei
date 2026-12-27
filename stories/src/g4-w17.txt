@@ -1,5 +1,5 @@
 @ g4w17a | おじいちゃんの 町へ | 4
-{年末|ねんまつ|year end}、マチャは {電車|でんしゃ|train}に {乗って|のって|rode}、おじいちゃんの {町|まち|town}へ {行きました|いきました|went}。{駅|えき|station}には、{町|まち|town}の パンフレットが {置いて|おいて|placed} ありました。「{星|ほし|stars}が {一番|いちばん|most} きれいに {見える|みえる|can see} {町|まち|town}」。マチャは パンフレットを {開きました|ひらきました|opened}。{星|ほし|star}を {見る|みる|watch} {場所|ばしょ|places}、{星|ほし|star}の {観察会|かんさつかい|observation event}の {日|ひ|dates}、そして {町|まち|town}の {昔話|むかしばなし|old tale}。「{空|そら|sky}から {来た|きた|came} {子|こ|child}」と いう {題|だい|title}が {目|め|eyes}に {入りました|はいりました|caught}。
+{秋|あき|autumn}の {連休|れんきゅう|long weekend}、マチャは {電車|でんしゃ|train}に {乗って|のって|rode}、おじいちゃんの {町|まち|town}へ {行きました|いきました|went}。{駅|えき|station}には、{町|まち|town}の パンフレットが {置いて|おいて|placed} ありました。「{星|ほし|stars}が {一番|いちばん|most} きれいに {見える|みえる|can see} {町|まち|town}」。マチャは パンフレットを {開きました|ひらきました|opened}。{星|ほし|star}を {見る|みる|watch} {場所|ばしょ|places}、{星|ほし|star}の {観察会|かんさつかい|observation event}の {日|ひ|dates}、そして {町|まち|town}の {昔話|むかしばなし|old tale}。「{空|そら|sky}から {来た|きた|came} {子|こ|child}」と いう {題|だい|title}が {目|め|eyes}に {入りました|はいりました|caught}。
 Q マチャは 何に 乗って 行きましたか。 | バス | *電車 | 車 | Look at the first sentence.
 Q パンフレットには 町を どう しょうかいして いましたか。 | 海が きれいな 町 | *星が 一番 きれいに 見える 町 | 花が 多い 町 | Look at the words in 「」.
 Q マチャの 目に 入った 昔話の 題は 何ですか。 | 星の 王さま | *空から 来た 子 | 光る 森 | Look at the last sentence.
@@ -23,7 +23,7 @@ Q おじいちゃんは 森で 何を 拾いましたか。 | 星の 石 | *小�
 Q 話の 続きは いつ 聞けますか。 | 明日 | *六年生に なったら | 来年の 夏 | Look at the last sentence.
 W 家族から 聞いた 昔の 話を 一つ 書きましょう。 | 母は 子どもの ころ、毎日 川で 魚を とって 遊んで いたそうです。
 @ g4w17e | 作文の 日:星の 町の パンフレット | 4
-{金曜日|きんようび|Friday}、マチャは {新聞|しんぶん|newspaper}に のせる 「{星|ほし|star}の {町|まち|town}の しょうかい」を {三|さん|three}つの だんらくで {書きました|かきました|wrote}。{初め|はじめ|first}に、{町|まち|town}の とくちょう。{中|なか|middle}に、パンフレットで {分かった|わかった|learned} こと。{冬|ふゆ|winter}が {一番|いちばん|best} {星|ほし|stars}の よく {見える|みえる|can see} {季節|きせつ|season}で、{観察会|かんさつかい|observation events}も ある こと。{終わり|おわり|end}に、{自分|じぶん|own}の {感想|かんそう|impression}。「{数え切れない|かぞえきれない|countless} {星|ほし|stars}の {下|した|under}で、ぼくは {一人|ひとり|alone}じゃないと {感じた|かんじた|felt}。」{来週|らいしゅう|next week}、マチャは {町|まち|town}に {帰り|かえり|return}、{新聞|しんぶん|newspaper}の {新年号|しんねんごう|New Year issue}を {作ります|つくります|make}。
+{金曜日|きんようび|Friday}、マチャは {新聞|しんぶん|newspaper}に のせる 「{星|ほし|star}の {町|まち|town}の しょうかい」を {三|さん|three}つの だんらくで {書きました|かきました|wrote}。{初め|はじめ|first}に、{町|まち|town}の とくちょう。{中|なか|middle}に、パンフレットで {分かった|わかった|learned} こと。{冬|ふゆ|winter}が {一番|いちばん|best} {星|ほし|stars}の よく {見える|みえる|can see} {季節|きせつ|season}で、{観察会|かんさつかい|observation events}も ある こと。{終わり|おわり|end}に、{自分|じぶん|own}の {感想|かんそう|impression}。「{数え切れない|かぞえきれない|countless} {星|ほし|stars}の {下|した|under}で、ぼくは {一人|ひとり|alone}じゃないと {感じた|かんじた|felt}。」{来週|らいしゅう|next week}、マチャは {町|まち|town}に {帰り|かえり|return}、{新聞|しんぶん|newspaper}の {秋号|あきごう|autumn issue}を {作ります|つくります|make}。
 Q マチャは 何を 書きましたか。 | 手紙 | *星の 町の しょうかい | 日記 | Look at the first sentence.
 Q 「中」の だんらくには 何を 書きましたか。 | 感想 | *パンフレットで 分かった こと | 町の 人の 名前 | Look for 中に.
 Q マチャの 感想は 何ですか。 | 寒かった | *星の 下で 一人じゃないと 感じた | もう 来たくない | Look at the words in 「」.
