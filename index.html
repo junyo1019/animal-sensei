@@ -259,6 +259,24 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .skyp .chip{background:#22385A;color:#fff;border-color:#4A6A98}.skyp .chip.go{background:var(--sun);color:var(--sun-ink)}
 .skywin{position:fixed;inset:0;z-index:60;background:rgba(15,30,45,.55);display:flex;align-items:center;justify-content:center;padding:14px}
 .skywin[hidden]{display:none}
+/* ---------- Word cards (cards/cards.js): always white, with matcha green lines */
+.wccard{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #7FB069;border-radius:20px;padding:12px 16px;margin:0 0 12px;color:#1F2A33}
+.wccard[hidden],.kqcard[hidden]{display:none}
+.wccard .ic{width:38px;height:38px} .wccard .tx{flex:1;font-weight:700;font-size:14px;line-height:1.35} .wccard .tx b{font-family:var(--display);font-size:19px;display:block}
+.wccard button.go{font-size:17px;padding:12px 18px;background:#4F8A3C;color:#fff;border-color:#4F8A3C}
+.wci{width:100%;height:100%;fill:none;stroke:#4F8A3C;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+.wcp{background:#fff;color:#1F2A33;border-radius:26px;width:min(720px,100%);max-height:100%;overflow:auto;padding:20px 24px 26px;text-align:center}
+.wctop{display:flex;align-items:center;justify-content:space-between} .wcstars{display:flex;gap:8px} .wcstars i{width:30px;height:30px;opacity:.35} .wcstars i.now{opacity:1} .wcstars i.on{opacity:1} .wcstars i.on .wci{fill:#CFE3BF}
+.wcx{width:44px;height:44px;padding:11px;border:0;background:none;cursor:pointer}
+.wclead{font-weight:700;font-size:17px;color:#55606A;margin:14px 0 6px}
+.wcword{font-family:var(--model);font-size:clamp(44px,9vw,84px);line-height:1.3;margin:12px 0} .wcword.end{font-family:var(--display);color:#4F8A3C}
+.wcsent{font-family:var(--model);font-size:30px;line-height:1.7;margin:18px 0} .wcsent b{color:#3C7A2A;border-bottom:3px solid #7FB069}
+.wcread{font-family:var(--model);font-size:30px;color:#3C7A2A}
+.wcmean{display:flex;align-items:center;justify-content:center;gap:16px;font-weight:700;font-size:22px;margin:10px 0} .wcmean img{width:150px;height:104px;object-fit:cover;border-radius:14px}
+.wcrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.wcrow button{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:10px 22px;border-radius:16px;border:2px solid #7FB069;background:#fff;color:#2F6120;font:700 19px var(--display);cursor:pointer}
+.wcrow button .wci{width:26px;height:26px} .wcrow button.go{background:#4F8A3C;border-color:#4F8A3C;color:#fff} .wcrow button.go .wci{stroke:#fff}
+.wcmsg{min-height:24px;margin:12px 0 0;font-weight:700;color:#55606A} .wcknown{font-size:18px} .wcknown b{color:#4F8A3C;font-size:24px}
 /* ---------- Kanji Check (daily quiz) */
 .kqcard{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#FFF4CC,#E4F3E8);border:3px solid var(--sun);border-radius:20px;padding:12px 16px;margin:0 0 12px;color:#1F2A33}
 .kqcard .ic{font-size:34px}
@@ -449,7 +467,7 @@ textarea{width:100%;font:inherit;font-family:var(--model);font-size:18px;padding
 #gbar button{background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:800}
 body.demo #syncChip,body.demo #syncBox,body.demo #openSafari{display:none!important}
 body.demo::after{content:"見本の画面です。記録は保存されません。";position:fixed;left:8px;bottom:8px;z-index:95;background:rgba(31,42,51,.82);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;pointer-events:none}
-body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree #syncChip,body.gfree #openSafari,body.gfree #syncBox,body.gfree .toprow,body.gfree .rtop,body.gfree #skyCard,body.gfree #kqCard,body.gfree #storyProg,body.gfree #storyCards,body.gfree #quiz,body.gfree #calBox,body.gfree #writeQ,body.gfree #addBox{display:none!important}
+body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree #syncChip,body.gfree #openSafari,body.gfree #syncBox,body.gfree .toprow,body.gfree .rtop,body.gfree #skyCard,body.gfree #kqCard,body.gfree #wcCard,body.gfree #storyProg,body.gfree #storyCards,body.gfree #quiz,body.gfree #calBox,body.gfree #writeQ,body.gfree #addBox{display:none!important}
 /* icons (see ICONS): matcha line with a little yellow; on coloured buttons the line takes the button's text colour */
 m-i{display:inline-block;width:1.4em;height:1.4em;vertical-align:-.34em;flex:none;--iy:#FFD24A;color:#17633A}
 m-i[hidden]{display:none}
@@ -499,7 +517,8 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 </div>
 
 <div class="skywin" id="sky" hidden role="dialog" aria-modal="true" aria-label="Our Starry Sky"><div class="skyp"><canvas id="skyCanvas" aria-hidden="true"></canvas><div class="skyhd"><h2 id="skyTitle"></h2><span id="skyGrade"></span><button class="chip" id="skyX" type="button">✕ Close</button></div><div class="skyft"><div id="skyInfo" aria-live="polite"></div><button class="chip go" id="skyFar" type="button">Whole sky</button></div></div></div>
-<div class="kq" id="kq" hidden role="dialog" aria-label="Quiz"><div class="kqp" id="kqp"></div></div>
+<div class="kq" id="wc" hidden role="dialog" aria-label="Word cards"><div class="wcp" id="wcp"></div></div>
+<div class="kq" id="kq" hidden role="dialog" aria-label="Kanji check"><div class="kqp" id="kqp"></div></div>
 <div class="kqconf" id="kqConf"></div>
 <div class="toprow ready" id="topRow">
 <nav class="tabs" role="tablist">
@@ -575,21 +594,10 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
     <div class="plan" id="plan"></div>
   </div>
   <div class="skycard" id="skyCard"><div class="ic">⭐</div><div class="tx" id="skyCardTx"><b>Our Starry Sky</b></div><button class="chip go" id="skyOpen" type="button">See the sky</button></div>
-  <div class="kqcard" id="kqCard"><div class="ic">🎯</div><div class="tx" id="kqCardTx"><b>Quiz</b>1 quick question</div><button class="chip go" id="kqStart" type="button">▶ Start</button></div>
+  <div class="wccard" id="wcCard"><div class="ic" id="wcCardIc"></div><div class="tx" id="wcCardTx"><b>Word cards</b></div><button class="chip go" id="wcStart" type="button">Start</button></div>
+  <div class="kqcard" id="kqCard"><div class="ic">🎯</div><div class="tx" id="kqCardTx"><b>Kanji check</b>1 quick question</div><button class="chip go" id="kqStart" type="button">▶ Start</button></div>
   <div class="sprog" id="storyProg"></div>
   <div class="scards" id="storyCards" aria-label="Stories"></div>
-
-  <section class="quiz" id="quiz" hidden>
-    <h2>Yesterday's words · say it out loud</h2>
-    <div class="qword" id="qword"></div>
-    <div class="qread" id="qread" hidden></div>
-    <div class="row">
-      <button class="chip" id="qShow" type="button">👀 Show the reading</button>
-      <button class="chip ok" id="qYes" type="button" hidden>✅ I got it</button>
-      <button class="chip no" id="qNo" type="button" hidden>🙈 Not yet</button>
-    </div>
-    <div class="hint" id="qLeft"></div>
-  </section>
 
   <section class="reader">
     <div class="rmain">
@@ -3075,8 +3083,9 @@ const rb = t => { $("rbubble").textContent=t; };
 // ---------- tabs
 // ---------- the 15-minute clock: one big countdown, plus a countdown for each step of the day
 let PLAN=[];
-function setPlan(){ const k=needKata(); PLAN=[{id:"read",name:"Read",tab:"read",min:9},{id:"write",name:"Write",tab:"write",min:k?4:5},...(k?[{id:"kata",name:"Katakana",tab:"write",min:1}]:[]),{id:"wrap",name:"Wrap up",tab:"read",min:1}]; if (clk && clk.step>=PLAN.length) clk.step=PLAN.length-1; }
-// one lesson is 15 minutes for every family and every grade: one story, one question, one quiz, one piece of writing
+const wcReady=()=>typeof wcDay==="function";   // cards/cards.js has loaded
+function setPlan(){ const k=needKata(), c=wcReady() && wcDay().list.length>0; PLAN=[...(c?[{id:"cards",name:"Word cards",tab:"read",min:2}]:[]),{id:"read",name:"Read",tab:"read",min:TOTAL_MIN-(c?2:0)-(k?1:0)-5},{id:"write",name:"Write",tab:"write",min:4},...(k?[{id:"kata",name:"Katakana",tab:"write",min:1}]:[]),{id:"wrap",name:"Wrap up",tab:"read",min:1}]; if (clk && clk.step>=PLAN.length) clk.step=PLAN.length-1; }
+// one lesson is 15 minutes for every family and every grade: word cards or a kanji check, one story, one question, one piece of writing
 const TOTAL_MIN=15;
 function applyLen(){ try{ $("clockStart").innerHTML=`<span class="tri"></span><span class="tx">START<small>Press this first · ${TOTAL_MIN} min</small></span>`; }catch(e){} }
 let clk = store.get("pq.clock", null);   // {start, step, stepStart, paused}
@@ -3134,8 +3143,8 @@ function tick(){
   const sec=Math.ceil(tl); if (tl>0 && tl<=180 && sec!==lastTick){ lastTick=sec; if (sec===180) { beep(1200,0.12,0.25); setTimeout(()=>beep(1200,0.12,0.25),200); setTimeout(()=>beep(1200,0.12,0.25),400); } else beep(sec<=10?1400:1000, sec<=10?0.1:0.05, sec<=10?0.25:0.08); }
   if (tl<=0 && !clkChimed.end){ clkChimed.end=true; ding("end"); rb(`Time's up! You focused for ${TOTAL_MIN} minutes. ⭐`); cheer("Time is up! You focused the whole time. Great work! See you tomorrow!"); }
 }
-function gotoStep(i){ if (!clk) return; clk.step=Math.min(PLAN.length-1,i); clk.stepStart=Date.now(); store.set("pq.clock",clk); clkChimed[clk.step]=false; $("clockNext").classList.remove("go"); renderSteps(); const p=PLAN[clk.step]; showTab(p.tab); rb(`${p.name}: ${p.min} minutes. Go!`); if (p.id==="kata") startKatakana(); tick(); }
-$("clockStart").onclick=()=>{ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); }catch(e){} clk={start:Date.now(),step:0,stepStart:Date.now(),ms:{}}; clkChimed={}; store.set("pq.clock",clk); timeMarksWarm(); clkButtons(); renderSteps(); showTab("read"); rb(`Let's go! ${TOTAL_MIN} minutes of focus. Start with reading.`); cheer(`Let's go! Fifteen minutes starts now.`); autoRead(); tick(); };
+function gotoStep(i){ if (!clk) return; clk.step=Math.min(PLAN.length-1,i); clk.stepStart=Date.now(); store.set("pq.clock",clk); clkChimed[clk.step]=false; $("clockNext").classList.remove("go"); renderSteps(); const p=PLAN[clk.step]; showTab(p.tab); rb(`${p.name}: ${p.min} minutes. Go!`); if (p.id==="kata") startKatakana(); if (p.id==="cards" && wcPending()) wcOpen(); tick(); }
+$("clockStart").onclick=()=>{ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); }catch(e){} clk={start:Date.now(),step:0,stepStart:Date.now(),ms:{}}; clkChimed={}; store.set("pq.clock",clk); timeMarksWarm(); clkButtons(); renderSteps(); showTab("read"); rb(`Let's go! ${TOTAL_MIN} minutes of focus. ${PLAN[0].id==="cards"?"Start with your word cards.":"Start with reading."}`); cheer(`Let's go! Fifteen minutes starts now.`); if (wcReady() && wcPending()) wcOpen(); else autoRead(); tick(); };
 $("clockNext").onclick=()=>{ if (!clk) return; if (clk.step>=PLAN.length-1){ $("clockReset").click(); return; } gotoStep(clk.step+1); };
 $("clockPause").onclick=()=>{ if (!clk) return;
   if (clk.paused){ const d=Date.now()-clk.paused; clk.start+=d; clk.stepStart+=d; delete clk.paused; rb("Welcome back! The timer is running again."); }
@@ -3250,10 +3259,11 @@ function kqRecord(w, r, ok){
   x.r=r; st[w]=x; rstore.set("kq",st);
 }
 function renderKqCard(){
+  if (wcReady()){ $("kqCard").hidden=!wcDay().kanji; renderWcCard(); }
   const tx=$("kqCardTx"), btn=$("kqStart"); if (!tx) return; const d=rstore.get("kqDays",{})[today()], sk=kqStreak(), m=kqMastered();
   const extra=`${sk?` · 🔥 ${sk} day${sk>1?"s":""} in a row`:""}${m?` · 🏅 ${m} kanji mastered`:""}`;
-  if (d){ tx.innerHTML=`<b>Quiz ✔ ${d.score} pts</b>Done today${extra}. Play again for practice?`; btn.textContent="↻ Play again"; }
-  else { tx.innerHTML=`<b>Quiz</b>1 quick question${extra}`; btn.textContent="▶ Start"; }
+  if (d){ tx.innerHTML=`<b>Kanji check ✔ ${d.score} pts</b>Done today${extra}. Play again for practice?`; btn.textContent="↻ Play again"; }
+  else { tx.innerHTML=`<b>Kanji check</b>1 quick question${extra}`; btn.textContent="▶ Start"; }
 }
 // sounds: small tones made in the page, no files needed
 let kqAC=null;
@@ -3418,10 +3428,10 @@ $("passageSel").onchange=()=>{ autoArmed=true; loadPassage($("passageSel").value
 let autoArmed=false, autoTimer=null;
 document.addEventListener("pointerdown",()=>{ autoArmed=true; },{once:false});
 function autoRead(){
-  if (!rp || $("readTab").hidden || reading) return;
+  if (!rp || $("readTab").hidden || reading || (wcReady() && wcPending())) return;   /* word cards first */
   const key="auto."+rp.id; if (rstore.get(key,null)===today()) return;
   clearTimeout(autoTimer);
-  autoTimer=setTimeout(()=>{ if (!autoArmed || $("readTab").hidden || reading) return; rstore.set(key,today()); $("shadow").click(); }, 700);
+  autoTimer=setTimeout(()=>{ if (!autoArmed || $("readTab").hidden || reading || (wcReady() && wcPending())) return; rstore.set(key,today()); $("shadow").click(); }, 700);
 }
 
 const smallKana=h=>h.replace(/[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ]/g,c=>`<span class="sk">${c}</span>`);
@@ -3458,7 +3468,7 @@ function loadPassage(id){ try{ showArt(id); }catch(e){}
   const sessions = rstore.get("sess."+rp.id, []);
   const day = sessions.length ? 2 : 1;   /* one story a day: read, then questions, then writing, all today */
   setStartLabel();
-  $("plan").textContent = "Today's story · ① Macha reads, then you read → ② 1 question → ③ write → ④ 1 quiz";
+  planLine();
   const qaNow=rstore.get("qa."+rp.id,{}), wrNow=rstore.get("wr."+rp.id,null);
   const showQ = sessions.length>0 || Object.keys(qaNow).length>0;                                                   /* questions already started: keep them open */
   const showW = !!qaNow.wrote || !!(wrNow && ((Array.isArray(wrNow.s) && wrNow.s.length) || (Array.isArray(wrNow.cells) && wrNow.cells.length))) || (showQ && allAnswered());   /* the written answer never disappears */
@@ -3557,19 +3567,8 @@ function markCard(o, right, gave){
   if (right && c.last!==today()){ c.streak++; c.level=Math.min(3,c.level+1); } else if (!right){ c.streak=0; c.level=0; }
   c.last=today(); c.due=daysFrom(today(), [1,2,4,7][c.level]); rstore.set("cards",cards); return c;
 }
-function dueCards(){ const cards=rstore.get("cards",{}); const t=today(); return Object.values(cards).filter(c=>c.due<=t && c.last!==t && c.streak<3).slice(0,3); }
-let qQueue=[], qCur=null;
-function showQuiz(){
-  qQueue=dueCards(); $("quiz").hidden = qQueue.length===0; if (!qQueue.length) return; nextQ();
-}
-function nextQ(){
-  qCur=qQueue.shift(); if (!qCur){ $("quiz").hidden=true; rb("Word check done. Now let's read!"); cheer("Word check done. Let's read!"); return; }
-  $("qword").textContent=qCur.s; $("qread").hidden=true; $("qread").textContent=qCur.r+" · "+qCur.en;
-  $("qShow").hidden=false; $("qYes").hidden=true; $("qNo").hidden=true; $("qLeft").textContent=`${qQueue.length} more after this`;
-}
-$("qShow").onclick=()=>{ $("qread").hidden=false; speakJa(qCur.r); $("qShow").hidden=true; $("qYes").hidden=false; $("qNo").hidden=false; };
-$("qYes").onclick=()=>{ const c=markCard(qCur,true); if (c && c.streak>=3){ cheer("You learned "+qCur.r+"!"); } nextQ(); };
-$("qNo").onclick=()=>{ markCard(qCur,false); nextQ(); };
+function planLine(){ $("plan").textContent = "Today · "+[...(wcReady()&&wcDay().list.length?["word cards"]:[]),"Macha reads, then you read","1 question","write",...(wcReady()&&wcDay().kanji?["1 kanji check"]:[])].map((x,i)=>"①②③④⑤"[i]+" "+x).join(" → "); }
+function showQuiz(){ try{ renderKqCard(); }catch(e){} }   // the words are asked in the word cards (cards/cards.js)
 
 // ---------- shadowing: Macha reads sentence by sentence
 let shadowK=0, shadowPaused=false, shadowOn=false, shadowSents=[];
@@ -4431,5 +4430,7 @@ document.addEventListener("visibilitychange",async()=>{ if(document.visibilitySt
 </script>
 
 <script src="sky/sky.js?v=20261226a"></script>
+<script src="cards/words.js?v=20261227a"></script>
+<script src="cards/cards.js?v=20261227a"></script>
 <script>if (SKY_SAMPLE && DEMO){ const s=document.createElement("script"); s.src="sky/sample.js"; document.body.appendChild(s); }</script>
 </body></html>
