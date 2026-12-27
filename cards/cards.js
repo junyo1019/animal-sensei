@@ -1,5 +1,7 @@
 // ==================== Word cards: two minutes of yesterday's words before today's story ====================
 // A word read right comes back after 3 days and again a week after the first time, then it is learned.
+// Only the mic can say a word was read: no button counts as reading. Where the mic can't hear, the child goes on with "Next";
+// that word gets no star and is not counted, it just comes back in 3 days (at most three times).
 // A word not read yet comes back the next day. After three misses it is shown inside its sentence from the story.
 // Grades 1-2: word cards every day, no kanji check. Grade 3: cards and kanji check take turns. Grades 4-6: kanji check 4 days out of 5.
 const WC_MAX=5, WC_NEW=3, WC_WAIT=[3,4], WC_SENT=3;
@@ -46,7 +48,8 @@ function wcPick(g){
 }
 function wcRecord(c, ok){
   const st=rstore.get("wc",{}), x=st[c.w]||{r:c.r, en:c.en, k:c.k, p:c.p, n:0, miss:0}; x.g=gradeOf(); x.last=today();
-  if (ok){ const wait=WC_WAIT[x.n]; x.n++; x.due=wait?kqAddDays(today(),wait):null; }   // no date: learned
+  if (ok===null){ x.h=(x.h||0)+1; x.due=x.h<3?kqAddDays(today(),3):null; }
+  else if (ok){ const wait=WC_WAIT[x.n]; x.n++; x.due=wait?kqAddDays(today(),wait):null; }   // no date: learned
   else { x.n=0; x.miss++; x.due=kqAddDays(today(),1); }
   st[c.w]=x; rstore.set("wc",st);
 }
@@ -68,24 +71,24 @@ function wcFront(){
   const c=wc.d.list[wc.i], b=$("wcp"); if (!c){ wcEnd(); return; }
   const miss=(rstore.get("wc",{})[c.w]||{}).miss||0, sent=miss>=WC_SENT?wcSentence(c):"";
   b.innerHTML=wcHead()+`<p class="wclead">Read it out loud</p>${sent?`<div class="wcsent" lang="ja">${sent}</div>`:`<div class="wcword" lang="ja">${esc(c.w)}</div>`}
-    <div class="wcrow">${SR?`<button type="button" id="wcMic">${wcIcon("mic")}Say it</button>`:""}<button type="button" class="go" id="wcYes">${wcIcon("ok")}I read it</button><button type="button" id="wcNo">${wcIcon("later")}Not yet</button></div><p class="wcmsg" id="wcMsg"></p>`;
-  $("wcX").onclick=wcClose; $("wcYes").onclick=()=>wcBack(true); $("wcNo").onclick=()=>wcBack(false); if (SR) $("wcMic").onclick=()=>wcListen(c);
+    <div class="wcrow">${SR?`<button type="button" class="go" id="wcMic">${wcIcon("mic")}Say it</button>`:""}<button type="button" id="wcSkip"${SR?" hidden":""}>${wcIcon("sound")}Next</button><button type="button" id="wcNo">${wcIcon("later")}Not yet</button></div><p class="wcmsg" id="wcMsg"></p>`;
+  $("wcX").onclick=wcClose; $("wcSkip").onclick=()=>wcBack(null); wc.tries=0; $("wcNo").onclick=()=>wcBack(false); if (SR) $("wcMic").onclick=()=>wcListen(c);
 }
 function wcListen(c){
-  wcStopMic(); const msg=t=>{ const m=$("wcMsg"); if (m) m.textContent=t; };
+  wcStopMic(); const msg=t=>{ const m=$("wcMsg"); if (m) m.textContent=t; }, noMic=()=>{ wc.rec=null; msg("The mic can't listen here. Say it, then tap Next."); const k=$("wcSkip"); if (k) k.hidden=false; };
   try{ audioMode("auto"); const r=new SR(); wc.rec=r; r.lang="ja-JP"; r.interimResults=true; r.maxAlternatives=3; let got=false;
     r.onresult=e=>{ for (let i=e.resultIndex;i<e.results.length;i++) for (let j=0;j<e.results[i].length;j++) if (!got && wcHeard(c,e.results[i][j].transcript)){ got=true; wcBack(true); return; } };
-    r.onerror=()=>{ wc.rec=null; msg("The mic can't listen here. Say it, then tap a button."); };
-    r.onend=()=>{ if (wc.rec===r){ wc.rec=null; msg("I didn't catch it. Try again, or tap a button."); } };
+    r.onerror=e=>{ if (e.error!=="no-speech" && e.error!=="aborted") noMic(); };
+    r.onend=()=>{ if (wc.rec===r){ wc.rec=null; msg("I didn't catch it. Say it one more time!"); if (++wc.tries>=3) $("wcSkip").hidden=false; } };
     r.start(); msg("Listening…");
-  }catch(e){ wc.rec=null; msg("The mic can't listen here. Say it, then tap a button."); }
+  }catch(e){ noMic(); }
 }
 function wcBack(ok){
   wcStopMic(); const c=wc.d.list[wc.i], b=$("wcp"), pic=c.p?artURL(c.p):""; if (wc.res[wc.i]!==undefined) return; wc.res[wc.i]=ok;
   if (!wc.practice){ wcRecord(c,ok); wc.d.res=wc.res.slice(); rstore.set("wcDay",wc.d); }
   if (ok) kqSnd.ok();
-  b.innerHTML=wcHead()+`<p class="wclead">${ok?"You read it!":"Listen. It will come back tomorrow."}</p><div class="wcword" lang="ja">${esc(c.w)}</div>
-    ${kqHasKanji(c.w)?`<div class="wcread" lang="ja">${esc(c.r)}</div>`:""}<div class="wcmean">${pic?`<img src="${esc(pic)}" alt="">`:""}<span>${esc(c.en)}</span></div>
+  b.innerHTML=wcHead()+`<p class="wclead">${ok?"You read it!":ok===null?"Listen. Did you say it the same way?":"Listen. It will come back tomorrow."}</p><div class="wcword" lang="ja">${esc(c.w)}</div>
+    ${kqHasKanji(c.w)?`<div class="wcread" lang="ja">${esc(c.r)}</div>`:""}${pic?`<div class="wcmean"><img src="${esc(pic)}" alt=""></div>`:""}
     <p class="wclead">Now say it one more time</p><div class="wcrow"><button type="button" id="wcHear">${wcIcon("sound")}Listen again</button><button type="button" class="go" id="wcNext">${wcIcon("ok")}Done</button></div>`;
   const im=b.querySelector(".wcmean img"); if (im) im.onerror=()=>im.remove();
   const say=()=>speakJaThen(c.r); $("wcX").onclick=wcClose; $("wcHear").onclick=say; $("wcNext").onclick=()=>{ try{ speechSynthesis.cancel(); }catch(e){} wc.i++; wcFront(); };
@@ -95,7 +98,7 @@ function wcEnd(){
   const right=wc.res.filter(Boolean).length, n=wc.d.list.length, known=wcKnown();
   if (!wc.practice){ wc.d.done=true; rstore.set("wcDay",wc.d); try{ markDay("cards"); }catch(e){} }
   wc.d.done=true;
-  $("wcp").innerHTML=wcHead()+`<div class="wcword end">${right} / ${n}</div><p class="wclead">${right===n?"You read them all!":"Good work! The others will come back tomorrow."}</p>${known?`<p class="wcknown">Words you can read: <b>${known}</b></p>`:""}<div class="wcrow"><button type="button" class="go" id="wcGo">Today's story</button></div>`;
+  $("wcp").innerHTML=wcHead()+`<div class="wcword end">${right} / ${n}</div><p class="wclead">${right===n?"You read them all!":"Good work! The others will come back."}</p>${known?`<p class="wcknown">Words you can read: <b>${known}</b></p>`:""}<div class="wcrow"><button type="button" class="go" id="wcGo">Today's story</button></div>`;
   $("wcX").onclick=wcClose; if (right===n) kqSnd.win();
   $("wcGo").onclick=()=>{ const first=!wc.practice||!!wc.d.sample; wcClose(); if (clk && !clk.paused && PLAN[clk.step].id==="cards") gotoStep(clk.step+1); if (first) autoRead(); };
 }
