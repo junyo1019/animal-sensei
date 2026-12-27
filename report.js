@@ -1,16 +1,16 @@
 // The parent report. index.html fills it with the child's own records; guide/ shows the same page with sample numbers.
-// d = { sample, name, level, days:[{label,read,write,kata}], stories:[{date,title,acc,sec,pass}], stumbles:[[word,reading]], known, practising:[[word,reading]], wrote }
+// d = { sample, name, level, days:[{label,full,part}], stories:[{date,title,acc,sec,pass}], stumbles:[[word,reading]], known, practising:[[word,reading]], wrote }
 function parentReportHTML(d){
   const e=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const studied=d.days.filter(x=>x.read||x.write||x.kata).length, words=l=>l.map(([w,r])=>`<span class="prw" lang="ja"><small>${e(r)}</small>${e(w)}</span>`).join("");
-  const dot=x=>{ const n=(x.read?1:0)+(x.write?1:0)+(x.kata?1:0); return `<div class="prd ${n===3?"full":n?"part":""}"><i>${n===3?"✓":n?n:""}</i>${e(x.label)}</div>`; };
+  const studied=d.days.filter(x=>x.full||x.part).length, words=l=>l.map(([w,r])=>`<span class="prw" lang="ja"><small>${e(r)}</small>${e(w)}</span>`).join("");
+  const dot=x=>`<div class="prd ${x.full?"full":x.part?"part":""}"><i>${x.full?"✓":x.part?"–":""}</i>${e(x.label)}</div>`;
   return `<div class="prep">${d.sample?`<div class="prs">見本（数字は例です）</div>`:""}
   <div class="prh"><b>保護者レポート</b><span>${e(d.name)} · Level ${e(d.level)} · この7日間</span></div>
   <div class="prn"><div><b>${studied}<small>日</small></b>学習した日</div><div><b>${d.stories.length}<small>話</small></b>音読したお話</div><div><b>${d.wrote}<small>日</small></b>書く練習をした日</div><div><b>${d.known}<small>語</small></b>覚えた漢字の言葉<br>（これまで）</div></div>
-  <div class="prdays">${d.days.map(dot).join("")}</div><p class="prx">✓ は、読む・書く・カタカナの3つが終わった日です。数字は、終わった数です。</p>
+  <div class="prdays">${d.days.map(dot).join("")}</div><p class="prx">✓ は、読む練習と書く練習が終わった日です。– は、途中までの日です。</p>
   <h4>音読の記録</h4>${d.stories.length?`<table><tr><th>日</th><th>お話</th><th>聞き取れた言葉</th><th>時間</th></tr>${d.stories.map(s=>`<tr><td>${e(s.date)}</td><td lang="ja">${e(s.title)}</td><td>${s.acc==null?"保護者が確認":e(s.acc)+"%"}</td><td>${Math.floor(s.sec/60)}分${s.sec%60}秒</td></tr>`).join("")}</table>`:`<p>この7日間の記録は、まだありません。</p>`}
   <h4>音読でつまった言葉</h4><p>${d.stumbles.length?words(d.stumbles):"ありません。"}</p>
-  <h4>漢字チェックで練習中の言葉</h4><p>${d.practising.length?words(d.practising):"ありません。"}</p>
+  <h4>クイズで練習中の漢字</h4><p>${d.practising.length?words(d.practising):"ありません。"}</p>
   <p class="prx">「聞き取れた言葉」は、マイクが聞き取った目安です。周りの音や話し方で変わります。</p></div>`;
 }
 (function(){ const s=document.createElement("style"); s.textContent=`
