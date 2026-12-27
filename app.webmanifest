@@ -1,0 +1,22 @@
+{
+ "name": "アニマル先生",
+ "short_name": "アニマル先生",
+ "description": "海外で育つ子の日本語",
+ "lang": "ja",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#EEF5EC",
+ "theme_color": "#EEF5EC",
+ "icons": [
+  {
+   "src": "macha-icon.png?v=4",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "macha-icon-512.png?v=4",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
