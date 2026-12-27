@@ -4207,7 +4207,7 @@ function reportData(){
   for (const p of list) for (const s of rstore.get("sess."+p.id,[])) if (keys.includes(s.date)){ stories.push({k:s.date,date:lab(s.date),title:p.title.replace(/\s*\(Grade \d\)\s*$/,""),acc:s.acc,sec:s.sec}); (s.stumbles||[]).forEach(w=>st.add(w)); }
   stories.sort((a,b)=>a.k<b.k?-1:1); const kq=Object.entries(rstore.get("kq",{})), pair=w=>[w,read.get(w)||""];
   return { name:profiles[who].name, level:gradeOf(), days:keys.map(k=>({label:lab(k),full:dayFull(log[k]),part:!!(log[k]&&(log[k].read||log[k].write||log[k].kata))})), stories,
-    stumbles:[...st].filter(kqHasKanji).slice(0,20).map(pair), known:kqMastered(), practising:kq.filter(([,x])=>x.box<3).sort((a,b)=>b[1].wrong-a[1].wrong).slice(0,20).map(([w,x])=>[w,x.r||read.get(w)||""]), wrote:keys.filter(k=>(log[k]||{}).write).length };
+    stumbles:[...st].filter(kqHasKanji).slice(0,20).map(pair), words:typeof wcKnown==="function"?wcKnown():0, again:Object.entries(rstore.get("wc",{})).filter(([,x])=>!x.n).sort((a,b)=>b[1].miss-a[1].miss).slice(0,20).map(([w,x])=>[w,x.r===w?"":x.r]), known:kqMastered(), practising:kq.filter(([,x])=>x.box<3).sort((a,b)=>b[1].wrong-a[1].wrong).slice(0,20).map(([w,x])=>[w,x.r||read.get(w)||""]), wrote:keys.filter(k=>(log[k]||{}).write).length };
 }
 $("calBox").addEventListener("click",e=>{ if (!e.target.closest("[data-rep]") || typeof parentReportHTML!=="function") return;
   const b=document.createElement("div"); b.id="repBox"; b.setAttribute("role","dialog"); b.setAttribute("aria-label","Parent report"); b.innerHTML=`<div>${parentReportHTML(reportData())}<button type="button" class="prc">とじる Close</button></div>`;
@@ -4383,7 +4383,7 @@ function gWelcome(){
   <h2>日本語より英語の方が得意な<br>お子さまのために。</h2>
   <p>海外で暮らす小学生のための、日本語学習プログラム。<br><b>操作は英語で。練習するのは、日本語を読む力と書く力。</b></p>
   <p class="en">The buttons are in English. The practice is reading and writing Japanese.</p>
-  <p>1日に、お話、質問、クイズ、書く練習を1つずつ。パンダのマチャのお話を聞いて、声に出して読みます。</p>
+  <p>毎日の最初に、昨日のお話の言葉をカードで思い出します（約2分）。そのあと、パンダのマチャのお話を聞いて、声に出して読み、質問に1つ答えて、書く練習をします。</p>
   <h3>5分の無料レッスンを試す（登録なし）</h3>
   <p>お子さまの今の日本語に合うレベルを選ぶと、すぐに始まります。</p>
   <div class="glv">${gLevelBtns()}</div>
@@ -4392,7 +4392,7 @@ function gWelcome(){
   ${gSteps()}
   <h3>保護者の方へ</h3>
   <div class="gdocs"><a href="guide/#report" target="_blank" rel="noopener">保護者レポートの見本</a><a href="guide/#kanji" target="_blank" rel="noopener">学年と漢字の対応表</a><a href="guide/#faq" target="_blank" rel="noopener">よくある質問</a></div>
-  <ul class="gl"><li>毎日15分。4つとも1つずつなので、終わりがはっきりしています。</li><li>15分なら、お子さまの隣で見てあげられます。</li><li>終わったら、好きなことをしよう。毎日の約束にしやすい長さです。</li></ul>
+  <ul class="gl"><li>毎日15分。やることが決まっているので、終わりがはっきりしています。</li><li>15分なら、お子さまの隣で見てあげられます。</li><li>終わったら、好きなことをしよう。毎日の約束にしやすい長さです。</li></ul>
   <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日15分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari).</b> A Japanese proverb that means “to keep going is strength.” Small steps taken every day turn into real ability over time.</p></div>
   ${gTerms()}
   <div class="glinks"><button type="button" id="gHave">コードをお持ちの方 ▸</button></div>
@@ -4418,7 +4418,7 @@ function gCTA(){
   <p class="en">${done?"Lesson complete! That was day one.":"The full 15-minute lesson is next."}</p>
   <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>今日の5分が最初の一歩です。毎日15分を1年、2年と続けた先に、「読める」「書ける」日本語があります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” Today was the first step.</p></div>
   <p><b>LINEで友だち追加</b>すると、15分のフルレッスンを<b>1日無料</b>で体験できるコードが届きます。</p>
-  <ul class="gl"><li>お話、質問、クイズ、書く練習を1つずつ。1日15分です。</li><li>先生の予約も送り迎えもいりません。好きな時間にできます。</li><li>15分なら、お子さまの隣で見てあげられます。</li><li>読んだ日は、自分だけの星空に星が1つともります。</li></ul>
+  <ul class="gl"><li>お話、質問、書く練習。1日15分です。2日目からは、前の日の言葉をカードで思い出します。</li><li>先生の予約も送り迎えもいりません。好きな時間にできます。</li><li>15分なら、お子さまの隣で見てあげられます。</li><li>読んだ日は、自分だけの星空に星が1つともります。</li></ul>
   ${gSale()?`<div class="gsale"><span>オープン記念 · 1か月パス</span><b>${Math.floor((1-GATE.price.promo.m1/GATE.price.regular.m1)*100)}%オフ</b><span>${gEndDay().y}年${gEndDay().d}まで</span></div>`:""}
   ${gLineBtn("LINEで友だち追加して、1日体験コードを受け取る")}
   <p class="gsmall">コードが届いたら、ここに入力してください。</p>${gCodeBox("PANDA-XXXX")}
@@ -4448,7 +4448,7 @@ function gPlans(blocking, fromCTA){
     <div>${promo?`<span class="tag">${off1}%オフ</span>`:""}<div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?(gSale()?`${gEndDay().next}からは $${R.m1}`:`通常 $${R.m1}`):"1回払い"}</div>${gPayBtn(L.m1,"1か月","m1",P.m1)}</div>
     <div class="best"><span class="tag">${promo?off3+"%オフ · ":""}いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?(gSale()?`${gEndDay().next}からは $${R.m3}<br>`:`通常 $${R.m3}<br>`):""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div>${gPayBtn(L.m3,"3か月","m3",P.m3)}</div>
   </div>
-  <ul class="gl"><li>ボタンや説明はすべて英語。英語の方が得意な子どもが、自分で進められます。</li><li>1日15分。どのレベルも同じ長さです。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li><li><a href="guide/#faq" target="_blank" rel="noopener">よくある質問</a>と<a href="guide/#report" target="_blank" rel="noopener">保護者レポートの見本</a>もご覧ください。</li>${gSale()?`<li>${gEndDay().d}までに始めたご家庭は、最初の1年間ずっとこの価格で続けられます。</li>`:""}</ul>
+  <ul class="gl"><li>ボタンや説明はすべて英語。英語の方が得意な子どもが、自分で進められます。</li><li>1日15分。どのレベルも同じ長さです。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>読めなかった言葉は、翌日のことばカードにもう一度出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li><li><a href="guide/#faq" target="_blank" rel="noopener">よくある質問</a>と<a href="guide/#report" target="_blank" rel="noopener">保護者レポートの見本</a>もご覧ください。</li>${gSale()?`<li>${gEndDay().d}までに始めたご家庭は、最初の1年間ずっとこの価格で続けられます。</li>`:""}</ul>
   <div class="gerr" id="gPayErr" role="alert"></div>
   ${gTerms()}
   ${direct?`<p><b>お支払いが終わると、パスがすぐに開きます。</b>PayPalの画面のあと、このページに自動でもどります。</p>`:""}

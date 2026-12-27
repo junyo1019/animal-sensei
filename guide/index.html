@@ -57,7 +57,8 @@ details{border-top:1px solid #CFDDD0;padding:10px 0} summary{cursor:pointer;font
 <p class="small">学年ごとの漢字は、文部科学省の学年別漢字配当表（2020年度から）によります。文部科学省の認定や推薦を受けたものではありません。</p></section>
 
 <section id="faq"><h2>よくある質問</h2>
-<details><summary>1日にどのくらいかかりますか。</summary><p>15分です。お話、質問、クイズ、書く練習を1つずつします。どのレベルも同じ長さです。かかる時間は、お子さまの読む速さで少し変わります。</p></details>
+<details><summary>1日にどのくらいかかりますか。</summary><p>15分です。毎日の最初に、ことばカードを約2分。そのあと、お話、質問、書く練習を1つずつします。漢字チェックは3年生（Level 3）から入ります。どのレベルも同じ長さです。かかる時間は、お子さまの読む速さで少し変わります。</p></details>
+<details><summary>「ことばカード」とは何ですか。</summary><p>昨日までのお話に出てきた言葉を、カードで思い出す短い復習です。1日に多くて5枚です。読めた言葉は数日後にもう一度、読めなかった言葉は翌日にもう一度出てきます。お話を丸ごと読み直さなくても、読める言葉が増えていきます。</p></details>
 <details><summary>無料でどこまで試せますか。</summary><p>5分の無料レッスンは、登録なしですぐに始められます。LINEで友だち追加をすると、15分のフルレッスンを1日無料で体験できるコードが届きます。1日体験は1家庭につき1回です。</p></details>
 <details><summary>きょうだいで使えますか。</summary><p>はい。1つのパスで、きょうだい2人まで追加料金なしで使えます。レベルも記録も、1人ずつ分かれます。</p></details>
 <details><summary>支払ったあと、いつから使えますか。</summary><p>PayPalでのお支払いが終わると、パスがその場で開きます。別の端末では、画面に出るコードか、PayPalの領収書の取引番号（Transaction ID）で開けます（6台まで）。</p></details>
@@ -76,9 +77,9 @@ details{border-top:1px solid #CFDDD0;padding:10px 0} summary{cursor:pointer;font
 <script src="../report.js"></script>
 <script>
 if (/\/new\/?$/.test(document.referrer.split(/[?#]/)[0])) document.getElementById("go").href="../new/";   // opened from the sample address: go back to the sample
-document.getElementById("sample").innerHTML=parentReportHTML({sample:true,name:"Player 1",level:2,wrote:4,known:5,
+document.getElementById("sample").innerHTML=parentReportHTML({sample:true,name:"Player 1",level:2,wrote:4,words:32,known:0,practising:[],
   days:["月","火","水","木","金","土","日"].map((label,i)=>({label,full:i<4,part:i===4})),
   stories:[["月","はじめての 自てん車",78,75],["火","算数の テスト",84,71],["水","マチャと 二かいだての バス",81,74],["木","マチャと そうじロボット",88,72],["金","マチャの プログラミング",91,66]].map(([date,title,acc,sec])=>({date,title,acc,sec})),
-  stumbles:[["公園","こうえん"],["引き算","ひきざん"],["時計","とけい"],["教室","きょうしつ"]],practising:[["算数","さんすう"],["一番","いちばん"],["学校","がっこう"]]});
+  stumbles:[["公園","こうえん"],["引き算","ひきざん"],["時計","とけい"],["教室","きょうしつ"]],again:[["がっこう",""],["ゆっくり",""],["きょうしつ",""]]});
 </script>
 </body></html>
