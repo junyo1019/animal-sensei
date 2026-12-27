@@ -2,7 +2,7 @@
 // Nothing new is saved: the stars are counted from the day log (a day with today's reading done = one star), so records made
 // before this existed count too, and the family sync works as it is. A missed day never takes a star away.
 // Every grade has its own sky with 32 constellations (192 stars, about one school year of stories).
-// Pictures: figures.webp is a sheet of 8 x 4 cells, drawn in crayon, in the order of SKY_FIG. land.jpg, stars.jpg and star.png are made from the strokes of the story picture g2w07c; friends.webp is the cast sheet of the stories.
+// Pictures: figures.webp is a sheet of 8 x 4 cells, drawn in crayon, in the order of SKY_FIG. land.jpg is made from the strokes of the story picture g2w07c; the stars are not drawn in crayon, they are light (skySprite); friends.webp is the cast sheet of the stories.
 const SKY_FIG=[   // [Japanese, reading, English, the six stars inside the cell (0 to 1)]; the first five are the friends
  ["ララ","ララ","Lala the rabbit",[[0.326,0.161],[0.441,0.391],[0.579,0.137],[0.727,0.556],[0.519,0.755],[0.289,0.556]]],
  ["マチャ","マチャ","Macha the panda",[[0.216,0.132],[0.502,0.215],[0.774,0.175],[0.803,0.529],[0.504,0.753],[0.206,0.557]]],
@@ -76,10 +76,11 @@ function skyNowBox(log, n, g){   // the right side: how far today is, and the co
   const t=log[today()]||{}, pick=skyDay&&log[skyDay], idx=pick?skyStars().indexOf(skyDay):-1, wk=pick&&idx>=0 ? idx/SKY_STEP|0 : n===0||n>=SKY_MAX||(n%SKY_STEP===0&&t.read) ? Math.max(0,Math.ceil(n/SKY_STEP)-1) : n/SKY_STEP|0;
   const have=Math.min(SKY_STEP,n-wk*SKY_STEP), full=have===SKY_STEP, f=SKY_FIG[skyFig(wk,g)], P=f[3].map(p=>[p[0]*200,p[1]*200]), on=P.slice(0,have), i=skyFig(wk,g);
   const mark=(ok,w)=>`<span>${ok?"✔":"○"} ${w}</span>`, steps=d=>`<div class="did">${mark(d.read,"Read")}${mark(d.write,"Write")}${(d===t?needKata():!d.nk)?mark(d.kata,"Katakana"):""}</div>`;
-  const ink=`href="sky/star.png?v=${APP_VER}"`, svg=`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><pattern id="skyInk" width="40" height="40" patternUnits="userSpaceOnUse"><image href="sky/crayon.png?v=${APP_VER}" width="40" height="40"/></pattern></defs>
+  sky.spr=sky.spr||skySprite(); const lit=sky.url=sky.url||{glow:sky.spr.glow.toDataURL(),rays:sky.spr.rays.toDataURL()}, flash=k=>`style="animation-delay:-${(k*.83%3.2).toFixed(2)}s"`, svg=`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><pattern id="skyInk" width="40" height="40" patternUnits="userSpaceOnUse"><image href="sky/crayon.png?v=${APP_VER}" width="40" height="40"/></pattern><image id="skyGlow" href="${lit.glow}" x="-20" y="-20" width="40" height="40"/><image id="skyRays" href="${lit.rays}" x="-26" y="-26" width="52" height="52"/></defs>
+    ${n?SKY_DUST.slice(0,Math.min(26,6+n)).map(([a,b,k],q)=>`<g transform="translate(${(a*200).toFixed(1)} ${(b*255).toFixed(1)}) scale(${(k*.27).toFixed(2)})"><use href="#skyGlow"/><use href="#skyRays" class="tw" ${flash(q)}/></g>`).join(""):""}
     ${full?`<svg x="0" y="0" width="200" height="200" viewBox="${i%8*320} ${(i>>3)*320} 320 320"><image href="sky/figures.webp?v=${APP_VER}" width="2560" height="1280"/></svg>`:""}
     <${full?"polygon":"polyline"} points="${on.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="url(#skyInk)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="${full?.45:.95}"/>
-    ${P.map((p,q)=>q<have?`<svg x="${(p[0]-13).toFixed(1)}" y="${(p[1]-13).toFixed(1)}" width="26" height="26" viewBox="${(wk+q)%3===2?100:0} 0 100 100"><image ${ink} width="200" height="100"/></svg>`:`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="none" stroke="#E4ECFF" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.4 3.4"/>`).join("")}</svg>`;
+    ${P.map((p,q)=>q<have?`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><use href="#skyGlow"/><use href="#skyRays" class="tw" ${flash(q*1.3)}/></g>`:`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="none" stroke="#E4ECFF" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.4 3.4"/>`).join("")}</svg>`;
   const name=full?`<span lang="ja">${f[0]}${f[0]!==f[1]?` (${f[1]})`:""}</span> · ${f[2]}`:"";
   let tx; if (pick) tx=`<b>${niceDate(skyDay)}</b><p>${pick.story?`<span lang="ja">${esc(pick.story.replace(/\s*\(Grade \d\)\s*$/,""))}</span>`:""}${idx>=0?`${pick.story?" · ":""}star ${idx%SKY_STEP+1} of ${SKY_STEP}${full?", "+name:""}`:""}</p>${steps(pick)}<button class="chip" type="button" data-today>Back to today</button>`;
   else tx=`<b>${n>=SKY_MAX?"Your sky is full of stars!":full?"You finished a constellation!":`Star ${have} of ${SKY_STEP}`}</b><p>${full?name:t.read?`${skyDays(skyLeft(n))} to finish this constellation.`:n===0?"Finish today's reading to light your first star.":"Finish today's reading to light a star."}</p>${steps(t)}<button class="chip" type="button" data-sky>Whole sky · ${n} star${n===1?"":"s"}</button>`;
@@ -92,15 +93,20 @@ $("calBox").addEventListener("click",e=>{ const b=e.target.closest("button"); if
   renderSkyCal(); const f=D.mon?`[data-mon="${D.mon}"]`:D.day?`[data-day="${D.day}"]`:"[data-sky]"; try{ $("calBox").querySelector(f).focus({preventScroll:true}); }catch(err){} });
 
 // ---- the window
-const sky={ n:0, g:1, cam:null, to:null, from:null, t0:0, sel:-1, far:false, raf:0, drop:null, img:{}, spr:null, mw:null, drag:null };
+const sky={ n:0, g:1, cam:null, to:null, from:null, t0:0, sel:-1, far:false, raf:0, drop:null, img:{}, spr:null, drag:null };
 const skyStill=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-function skyLoad(){ for (const [k,f] of [["land","land.jpg"],["stars","stars.jpg"],["fig","figures.webp"],["friends","friends.webp"],["star","star.png"],["grain","crayon.png"]]) if (!sky.img[k]){ const im=new Image(); im.onload=()=>{ im.ok=true; sky.mw=null; skyAsk(); }; im.onerror=()=>{ delete sky.img[k]; }; im.src="sky/"+f+"?v="+APP_VER; sky.img[k]=im; } }
-function skySprite(){   // the two crayon stars of the story pictures, each on a soft light
-  return [0,1].map(k=>{ const c=document.createElement("canvas"), S=c.width=c.height=200, x=c.getContext("2d"), h=S/2, q=x.createRadialGradient(h,h,0,h,h,h);
-    q.addColorStop(0,"rgba(255,240,190,.55)"); q.addColorStop(.45,"rgba(255,236,180,.16)"); q.addColorStop(1,"rgba(255,236,180,0)"); x.fillStyle=q; x.fillRect(0,0,S,S); x.drawImage(sky.img.star,k*100,0,100,100,20,20,160,160); return c; }); }
+function skyLoad(){ for (const [k,f] of [["land","land.jpg"],["fig","figures.webp"],["friends","friends.webp"],["grain","crayon.png"]]) if (!sky.img[k]){ const im=new Image(); im.onload=()=>{ im.ok=true; skyAsk(); }; im.onerror=()=>{ delete sky.img[k]; }; im.src="sky/"+f+"?v="+APP_VER; sky.img[k]=im; } }
+function skySprite(){   // light, not crayon: the glow of a star, and the rays that flash out of it
+  const mk=f=>{ const c=document.createElement("canvas"), S=c.width=c.height=256, x=c.getContext("2d"); x.globalCompositeOperation="lighter"; x.translate(S/2,S/2); f(x,S/2); return c; };
+  const ball=(x,h,...st)=>{ const q=x.createRadialGradient(0,0,0,0,0,h); st.forEach(([o,c])=>q.addColorStop(o,c)); x.fillStyle=q; x.fillRect(-h,-h,h*2,h*2); };
+  const ray=(x,h,a,len,wide)=>{ x.save(); x.rotate(a); x.scale(len,wide); ball(x,h,[0,"rgba(255,255,255,1)"],[.25,"rgba(255,248,220,.75)"],[.6,"rgba(255,236,180,.25)"],[1,"rgba(255,230,170,0)"]); x.restore(); };
+  return { glow:mk((x,h)=>ball(x,h,[0,"rgba(255,255,255,1)"],[.1,"rgba(255,255,250,1)"],[.17,"rgba(255,244,200,.75)"],[.38,"rgba(255,226,140,.28)"],[.7,"rgba(255,222,140,.07)"],[1,"rgba(255,220,140,0)"])),
+    rays:mk((x,h)=>{ ray(x,h,0,1,.035); ray(x,h,Math.PI/2,1,.035); ray(x,h,Math.PI/4,.45,.03); ray(x,h,-Math.PI/4,.45,.03); }) }; }
+const skyFlash=(now,k)=>Math.pow(.5+.5*Math.sin(now/620+k*2.4),6);   // each star flashes in its own time
+const SKY_DUST=Array.from({length:170},(_,i)=>{ const f=v=>v-Math.floor(v); return [f(i*.61803+.13), f(i*.75488+.31)*.74, .5+f(i*.5698)*.9]; });   // the many small stars behind
 function skyCrayon(x, rgb){   // a line of crayon: the paper shows through
   const I=sky.img.grain; if (!I.ok) return rgb; const k="ink"+rgb; if (!sky[k]){ const c=document.createElement("canvas"); c.width=c.height=128; const g=c.getContext("2d"); g.drawImage(I,0,0,128,128); g.globalCompositeOperation="source-in"; g.fillStyle=rgb; g.fillRect(0,0,128,128); sky[k]=x.createPattern(c,"repeat"); } return sky[k]; }
-function skySize(){ const c=$("skyCanvas"), w=c.clientWidth, h=c.clientHeight, d=Math.min(2,devicePixelRatio||1); if (c.width!==Math.round(w*d) || c.height!==Math.round(h*d)){ c.width=Math.round(w*d); c.height=Math.round(h*d); sky.mw=null; } return [w,h,d]; }
+function skySize(){ const c=$("skyCanvas"), w=c.clientWidth, h=c.clientHeight, d=Math.min(2,devicePixelRatio||1); if (c.width!==Math.round(w*d) || c.height!==Math.round(h*d)){ c.width=Math.round(w*d); c.height=Math.round(h*d); } return [w,h,d]; }
 function skyClamp(m){ const [w]=skySize(), lim=(v,half,max)=> half*2>=max ? max/2 : Math.max(half,Math.min(max-half,v));
   if (sky.far){ m.x=lim(m.x,w/2/m.z,SKY_W); } return m; }
 function skyNear(week){ const [w,h]=skySize(), [x,y]=skyPlace(week); return {x, y, z:Math.min(h*.8*.74, w*.76)/SKY_CELL}; }
@@ -116,11 +122,10 @@ function skyDraw(now){
   const cover=(im,g)=>{ const s=Math.max(w/im.width,h/im.height); g.drawImage(im,(w-im.width*s)/2,h-im.height*s,im.width*s,im.height*s); };
   if (I.land.ok) cover(I.land,x);
   if (SKY_TINT[sky.g]){ x.globalCompositeOperation="color"; x.globalAlpha=.3; const t=x.createLinearGradient(0,0,0,h*.82); t.addColorStop(0,SKY_TINT[sky.g]); t.addColorStop(.75,SKY_TINT[sky.g]); t.addColorStop(1,SKY_TINT[sky.g]+"00"); x.fillStyle=t; x.fillRect(0,0,w,h*.82); }
-  // the many small stars behind come out as the year goes on
-  if (I.stars.ok && !sky.mw){ const c=sky.mw=document.createElement("canvas"); c.width=cv.width; c.height=cv.height; const g=c.getContext("2d"); g.scale(d,d); cover(I.stars,g); g.globalCompositeOperation="destination-in"; const q=g.createLinearGradient(0,h*.4,0,h*.76); q.addColorStop(0,"#000"); q.addColorStop(1,"transparent"); g.fillStyle=q; g.fillRect(0,0,w,h); }
-  const n=sky.n, lit=n-(sky.drop&&!sky.drop.hit?1:0);
-  x.lineCap=x.lineJoin="round"; x.globalCompositeOperation="lighter"; if (sky.mw && lit>1){ x.globalAlpha=.6*Math.pow(lit/SKY_MAX,.6); x.drawImage(sky.mw,0,0,w,h); } x.globalCompositeOperation="source-over";
-  if (!sky.spr && I.star.ok) sky.spr=skySprite(); const R=Math.max(7,Math.min(40,30*cam.z)), dot=(px,py,k,a,v)=>{ if (!sky.spr) return; x.globalAlpha=Math.min(1,a); x.drawImage(sky.spr[v?1:0],px-R*k,py-R*k,R*2*k,R*2*k); };
+  const n=sky.n, lit=n-(sky.drop&&!sky.drop.hit?1:0); sky.spr=sky.spr||skySprite(); x.lineCap=x.lineJoin="round";
+  const R=Math.max(9,Math.min(46,34*cam.z)), dot=(px,py,k,a,f=.5)=>{ const G=R*k, L=R*k*(1.15+.75*f); x.globalCompositeOperation="lighter"; x.globalAlpha=Math.max(0,Math.min(1,a)); x.drawImage(sky.spr.glow,px-G,py-G,G*2,G*2); x.globalAlpha*=.45+.55*f; x.drawImage(sky.spr.rays,px-L,py-L,L*2,L*2); x.globalCompositeOperation="source-over"; };
+  // the many small stars behind come out as the year goes on, and twinkle
+  if (lit>1) SKY_DUST.slice(0,Math.ceil(SKY_DUST.length*Math.pow(lit/SKY_MAX,.7))).forEach(([a,b,k],i)=>{ const f=still?.4:skyFlash(now,i*1.7), z=(5+4*f)*k; x.globalCompositeOperation="lighter"; x.globalAlpha=.35+.6*f; x.drawImage(sky.spr.glow,a*w-z,b*h-z,z*2,z*2); if (f>.3){ x.globalAlpha=f; x.drawImage(sky.spr.rays,a*w-z*1.5,b*h-z*1.5,z*3,z*3); } x.globalCompositeOperation="source-over"; });
   const weeks=Math.ceil(n/SKY_STEP), S=SKY_CELL*cam.z;
   for (let wk=0; wk<weeks; wk++){
     const [cx,cy]=skyPlace(wk), px=X(cx), py=Y(cy); if (px<-S||px>w+S||py<-S||py>h+S) continue;
@@ -129,7 +134,7 @@ function skyDraw(now){
     let show=full?1:0; if (full && sky.drop && sky.drop.hit && wk===weeks-1) show=still?1:Math.max(0,Math.min(1,(now-sky.drop.hit-500)/1500));
     if (show && I.fig.ok){ const f=skyFig(wk,sky.g); x.globalAlpha=dim*show; x.drawImage(I.fig,(f%8)*320,(f>>3)*320,320,320,px-S/2,py-S/2,S,S); }
     x.lineWidth=Math.max(1.5,Math.min(6,4*cam.z)); x.strokeStyle=skyCrayon(x,"#DCE8FF"); x.globalAlpha=(show?.4:.85)*dim; x.beginPath(); P.slice(0,Math.max(0,have)).forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); if (show) x.closePath(); x.stroke();
-    P.forEach((p,i)=>{ if (i<have) dot(p[0],p[1],1,dim*(still?1:.88+.12*Math.sin(now/700+wk*2.1+i*1.7)),(wk+i)%3===2); else if (!sky.far){ x.globalAlpha=.85; x.lineWidth=2.5; x.strokeStyle=skyCrayon(x,"#DCE8FF"); x.setLineDash([4,6]); x.beginPath(); x.arc(p[0],p[1],10,0,7); x.stroke(); x.setLineDash([]); } });
+    P.forEach((p,i)=>{ if (i<have) dot(p[0],p[1],1,dim,still?.6:skyFlash(now,wk*2.1+i*1.3)); else if (!sky.far){ x.globalAlpha=.85; x.lineWidth=2.5; x.strokeStyle=skyCrayon(x,"#DCE8FF"); x.setLineDash([4,6]); x.beginPath(); x.arc(p[0],p[1],10,0,7); x.stroke(); x.setLineDash([]); } });
   }
   if (sky.g===6 && lit>=SKY_MAX){   // the end of the sixth grade: the five friends are joined, wherever they are
     x.globalAlpha=.8; x.lineWidth=Math.max(2.5,6*cam.z); x.strokeStyle=skyCrayon(x,"#FFD45E"); for (let i=0;i<4;i++){ let best=null; for (let a=0;a<6;a++) for (let b=0;b<6;b++){ const p=skyStar(SKY_FRIEND_WEEKS[i],a,6), q=skyStar(SKY_FRIEND_WEEKS[i+1],b,6), l=Math.hypot(p[0]-q[0],p[1]-q[1]); if (!best||l<best[0]) best=[l,p,q]; } x.beginPath(); x.moveTo(X(best[1][0]),Y(best[1][1])); x.lineTo(X(best[2][0]),Y(best[2][1])); x.stroke(); } }

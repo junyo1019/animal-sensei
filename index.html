@@ -260,6 +260,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .skycal .now{display:flex;flex-direction:column;background:#FCFBF6;color:#22385A;border-left:2px solid #D9E2EC}
 .skycal .pic{flex:1;display:flex;flex-direction:column;align-items:center;min-height:300px;padding:10px 12px 6px;background:#2C508E url(sky/land.jpg) center bottom/cover}
 .skycal .pic>svg{flex:1;min-height:150px;width:100%}
+.skycal .tw{animation:skytw 3.2s ease-in-out infinite}@keyframes skytw{0%,100%{transform:scale(.55);opacity:.55}50%{transform:scale(1.15);opacity:1}}
+@media (prefers-reduced-motion:reduce){.skycal .tw{animation:none}}
 .skycal .pic img{display:block;width:auto;height:84px;margin-top:4px}
 .skycal .now .tx{padding:12px 16px 14px}
 .skycal .now .tx b{display:block;font-family:var(--display);font-size:19px}.skycal .now .tx p{margin:2px 0 8px;font-size:14px}
