@@ -476,7 +476,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
   <label class="grade"><span>Japanese</span><select id="gradeSel" aria-label="Japanese grade"><option value="1">1st Grade</option><option value="2">2nd Grade</option><option value="3">3rd Grade</option><option value="4">4th Grade</option><option value="5">5th Grade</option><option value="6">6th Grade</option></select></label>
-  <div class="stamp half" id="stamp" title="Today's progress">📅 Read · Write · Katakana</div>
+  <div class="stamp half" id="stamp" title="Today's progress">📅 Read · Write</div>
   <div class="stars">⭐ <b id="starCount">0</b> stars</div>
   <button class="chip" id="syncChip" type="button" title="Save and share progress across devices">☁️ Sync</button>
   <button class="chip" id="openSafari" type="button">🧭 Open in Safari</button>
@@ -598,7 +598,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-face.png?v=20261226a" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-brand.png?v=20261226a" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -1155,10 +1155,10 @@ $("check").onclick=()=>{
     const d=pdata(); d.done[k[0]]=true; d.stars=(d.stars||0)+1; savep(d);
     renderStars(); renderGrid(); const p=$("pop"); p.classList.remove("on"); void p.offsetWidth; p.classList.add("on");
     $("s2").className="step done";
-    bubble.innerHTML = `<span class="big ok">Awesome!</span>You wrote ${k[0]} ${peeks?`with ${peeks} peek${peeks>1?"s":""}`:"from memory"}. ⭐ Star earned.${cur<LIST.length-1?" Next word in a moment…":""}<br>${detail}`;
+    bubble.innerHTML = `<span class="big ok">Awesome!</span>You wrote ${k[0]} ${peeks?`with ${peeks} peek${peeks>1?"s":""}`:"from memory"}. ⭐ Star earned.${wmode!=="kana"&&cur<LIST.length-1?" Next word in a moment…":""}<br>${detail}`;
     const setWas=!!(rp && rstore.get("wset."+rp.id,{}).done);
     cheer("Awesome! You earned a star!"); markSetDone(); markKataDone();
-    { const at=cur, setNow=!!(rp && rstore.get("wset."+rp.id,{}).done); if (at<LIST.length-1) setTimeout(()=>{ if (cur===at && !$("writeTab").hidden) show(at+1); }, (setNow && !setWas) ? 5500 : 2300); }   /* longer when "all of today's words done" is on screen */   /* on to the next word by itself, after the star has been seen */
+    { const at=cur, setNow=!!(rp && rstore.get("wset."+rp.id,{}).done); if (wmode!=="kana" && at<LIST.length-1) setTimeout(()=>{ if (cur===at && !$("writeTab").hidden) show(at+1); }, (setNow && !setWas) ? 5500 : 2300); }   /* longer when "all of today's words done" is on screen */   /* on to the next word by itself, after the star has been seen */
   } else if (!bad.length && guideOn){
     bubble.innerHTML = `<span class="big mid">Looking good!</span>Stars are for writing without the example. Turn it off and try once more.<br>${detail}`;
     cheer("Looking good! Now try it without the example.");
@@ -1204,8 +1204,8 @@ function show(i){
   say(`This is ${k[0]}, it sounds like "${romajiOf(k)}". Trace the gray letter, then tap Check!`);
 }
 // ---- Write tab modes: words from the story you read, or the kana chart
-const WORDS_PER_DAY = 8;
-// Daily Katakana: words the girls already know in English, two a day, in the same vertical boxes
+const WORDS_PER_DAY = 1;   // the 15-minute day has one of everything
+// Daily Katakana: words the girls already know in English, one a day, in the same vertical boxes
 const KATA = [["ハワイ","Hawaii"],["アメリカ","America"],["パン","bread"],["バス","bus"],["ケーキ","cake"],["ジュース","juice"],["ミルク","milk"],["アイスクリーム","ice cream"],["パイナップル","pineapple"],["バナナ","banana"],
  ["トマト","tomato"],["サラダ","salad"],["ピザ","pizza"],["ハンバーガー","hamburger"],["ホットドッグ","hot dog"],["チョコレート","chocolate"],["クッキー","cookie"],["ドーナツ","donut"],["サンドイッチ","sandwich"],["スープ","soup"],
  ["テレビ","TV"],["タブレット","tablet"],["ゲーム","game"],["カメラ","camera"],["ピアノ","piano"],["ギター","guitar"],["ロボット","robot"],["ロケット","rocket"],["ボール","ball"],["サッカー","soccer"],
@@ -1214,10 +1214,15 @@ const KATA = [["ハワイ","Hawaii"],["アメリカ","America"],["パン","bread
  ["ズボン","pants"],["スニーカー","sneakers"],["ジャケット","jacket"],["ポケット","pocket"],["リボン","ribbon"],["ペット","pet"],["ライオン","lion"],["パンダ","panda"],["ペンギン","penguin"],["コアラ","koala"],
  ["クリスマス","Christmas"],["バレンタイン","Valentine"],["ハロウィン","Halloween"],["パーティー","party"],["プレゼント","present"],["バースデー","birthday"],["ママ","mom"],["パパ","dad"],["ファミリー","family"],["フレンド","friend"],
  ["ティーチャー","teacher"],["スクール","school"],["クラス","class"],["テスト","test"],["エネルギー","energy"],["ウィークエンド","weekend"],["チーム","team"],["キャプテン","captain"],["チャンス","chance"],["ニュース","news"]];
+// Katakana follows school: grade 1 starts it in the second term (after 14 weeks of 5 stories), grade 2 goes on with it, and from grade 3 it is only read and written inside the stories
+const KATA_START=70;
+KATA.sort((a,b)=>a[0].length-b[0].length);   // short words first
+function needKata(){ const g=gradeOf(); return g===2 || (g===1 && typeof rp!=="undefined" && !!rp && visiblePassages().indexOf(rp)>=KATA_START); }
 function dailyKatakana(){
+  if (!needKata()) return [];
   const key="kata.day"; let st=rstore.get(key,{date:null,start:0,done:false});
-  if (st.date!==today()){ if (st.done) st.start=(st.start+4)%KATA.length; st.date=today(); st.done=false; rstore.set(key,st); }
-  return [0,1,2,3].map(i=>{ const w=KATA[(st.start+i)%KATA.length]; return [w[0],0,w[0],kataToHira(w[0]),w[1],"w","kata"]; });
+  if (st.date!==today()){ if (st.done) st.start=(st.start+1)%KATA.length; st.date=today(); st.done=false; rstore.set(key,st); }
+  const w=KATA[st.start%KATA.length]; return [[w[0],0,w[0],kataToHira(w[0]),w[1],"w","kata"]];
 }
 function markKataDone(){ const kw=LIST.filter(k=>k[6]==="kata"); const done=pdata().done; if (kw.length && kw.every(k=>done[k[0]])){ const st=rstore.get("kata.day",{date:today(),start:0,done:false}); st.done=true; rstore.set("kata.day",st); markDay("kata"); } }
 function startKatakana(){ if ($("writeTab").hidden) showTab("write"); const i=LIST.findIndex(k=>k[6]==="kata"); if (i>=0) show(i); rb("Daily Katakana! You know these words in English. Write them in katakana!"); }
@@ -1230,27 +1235,28 @@ function storyWords(P){
   }
   return out;
 }
-// today's set: a few words from the story; the next day moves on to the next few, until the story is used up, then it starts over
+// today's word: the first word of the story that has no star yet; the same word stays for the whole day
 function buildStoryList(){
   const ps=(typeof visiblePassages==="function")?visiblePassages():[]; const P=(typeof rp!=="undefined"&&rp)?rp:ps[0]; if (!P) return [];
-  const all=storyWords(P); if (!all.length) return [];
-  const key="wset."+P.id; let st=rstore.get(key,{date:null,start:0,done:false});
-  if (st.date!==today()){ if (st.done) st.start=(st.start+WORDS_PER_DAY)%all.length; st.date=today(); st.done=false; rstore.set(key,st); }
-  const out=[]; for (let i=0;i<Math.min(WORDS_PER_DAY,all.length);i++) out.push(all[(st.start+i)%all.length]);
-  const dayN=Math.floor(st.start/WORDS_PER_DAY)+1, days=Math.ceil(all.length/WORDS_PER_DAY);
-  $("wmInfo").textContent=`Today's words · set ${dayN} of ${days}`;
-  for (const k of dailyKatakana()) out.push(k);
-  return out;
+  const all=storyWords(P).filter(k=>k[4]!=="katakana"); const out=[];   // kanji words only: katakana has its own practice
+  if (all.length){
+    const key="wset."+P.id; let st=rstore.get(key,{date:null,w:null,done:false}); const old=pdata().done;
+    if (st.date!==today() || !all.some(k=>k[0]===st.w)){ st={date:today(), w:(all.find(k=>!old[k[0]])||all[0])[0], done:false}; rstore.set(key,st); }
+    out.push(all.find(k=>k[0]===st.w));
+  }
+  $("wmInfo").textContent="Today's word";
+  return out.concat(dailyKatakana());
 }
 function markSetDone(){
-  const P=rp; if (!P) return; const done=pdata().done; const words=LIST.filter(k=>k[5]==="w" && k[6]!=="kata");
-  if (words.length && words.every(k=>done[k[0]])){ const key="wset."+P.id; const st=rstore.get(key,{date:today(),start:0,done:false}); if (!st.done){ st.done=true; rstore.set(key,st); rstore.set("wdone."+P.id,true); try{ renderCards(); }catch(e){} markDay("write"); setTimeout(()=>{ bubble.innerHTML=`<span class="big ok">All of today's words done! 🎉</span>Tomorrow there will be new words from the story. You can still do the ？ question now.`; cheer("All of today's words are done! New words tomorrow."); },1200); } }
+  const P=rp; if (!P) return; if (wmode==="kana"){ rstore.set("wdone."+P.id,true); try{ renderCards(); }catch(e){} markDay("write"); return; }   /* a story with no words to write: one hiragana letter is the day's writing */
+  const done=pdata().done; const words=LIST.filter(k=>k[5]==="w" && k[6]!=="kata");
+  if (words.length && words.every(k=>done[k[0]])){ const key="wset."+P.id; const st=rstore.get(key,{date:today(),start:0,done:false}); if (!st.done){ st.done=true; rstore.set(key,st); rstore.set("wdone."+P.id,true); try{ renderCards(); }catch(e){} markDay("write"); setTimeout(()=>{ bubble.innerHTML=`<span class="big ok">Today's word is done! 🎉</span>Tomorrow there will be a new word.`; cheer("Today's word is done! A new word tomorrow."); },1200); } }
 }
 function setWMode(m){
-  wmode="story"; LIST=buildStoryList(); if (!LIST.length){ LIST=KANALIST; wmode="kana"; $("wmInfo").textContent="Kana practice"; }
+  wmode="story"; LIST=buildStoryList(); if (!LIST.length){ LIST=KANALIST; wmode="kana"; $("wmInfo").textContent="Today's letter"; }
   const P=(typeof rp!=="undefined"&&rp)?rp:null;
-  $("gridTitle").textContent = wmode==="story" ? "TODAY'S WORDS · tap a word"+(P?" · "+P.title:"") : "YOUR KANA MAP · 46 letters";
-  show(0);
+  $("gridTitle").textContent = wmode==="story" ? "TODAY'S WORD"+(P?" · "+P.title:"") : "YOUR KANA MAP · 46 letters";
+  const old=pdata().done; show(wmode==="kana" ? Math.max(0,LIST.findIndex(k=>!old[k[0]])) : 0);
 }
 function romajiOf(k){ const map={"あ":"a","い":"i","う":"u","え":"e","お":"o","か":"ka","き":"ki","く":"ku","け":"ke","こ":"ko","さ":"sa","し":"shi","す":"su","せ":"se","そ":"so","た":"ta","ち":"chi","つ":"tsu","て":"te","と":"to","な":"na","に":"ni","ぬ":"nu","ね":"ne","の":"no","は":"ha","ひ":"hi","ふ":"fu","へ":"he","ほ":"ho","ま":"ma","み":"mi","む":"mu","め":"me","も":"mo","や":"ya","ゆ":"yu","よ":"yo","ら":"ra","り":"ri","る":"ru","れ":"re","ろ":"ro","わ":"wa","を":"wo","ん":"n"}; return map[k[0]]||""; }
 $("prev").onclick=()=>show(cur-1); $("next").onclick=()=>show(cur+1);
@@ -3068,7 +3074,8 @@ const rb = t => { $("rbubble").textContent=t; };
 
 // ---------- tabs
 // ---------- the 15-minute clock: one big countdown, plus a countdown for each step of the day
-const PLAN=[{id:"read",name:"Read",tab:"read",min:9},{id:"write",name:"Write",tab:"write",min:4},{id:"kata",name:"Katakana",tab:"write",min:1},{id:"wrap",name:"Wrap up",tab:"read",min:1}];
+let PLAN=[];
+function setPlan(){ const k=needKata(); PLAN=[{id:"read",name:"Read",tab:"read",min:9},{id:"write",name:"Write",tab:"write",min:k?4:5},...(k?[{id:"kata",name:"Katakana",tab:"write",min:1}]:[]),{id:"wrap",name:"Wrap up",tab:"read",min:1}]; if (clk && clk.step>=PLAN.length) clk.step=PLAN.length-1; }
 // one lesson is 15 minutes for every family and every grade: one story, one question, one quiz, one piece of writing
 const TOTAL_MIN=15;
 function applyLen(){ try{ $("clockStart").innerHTML=`<span class="tri"></span><span class="tx">START<small>Press this first · ${TOTAL_MIN} min</small></span>`; }catch(e){} }
@@ -3081,7 +3088,7 @@ $("clockSound").textContent=clkSound?"🔔":"🔕";
 function fmt(sec){ sec=Math.max(0,Math.round(sec)); return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"); }
 function fmtMin(sec){ sec=Math.max(0,Math.ceil(sec)); return sec>0&&sec<60?fmt(sec):String(Math.ceil(sec/60)); }   /* the ring shows whole minutes, and seconds only in the last minute */
 function renderSteps(){
-  const box=$("clockSteps"); box.innerHTML="";
+  setPlan(); const box=$("clockSteps"); box.innerHTML="";
   PLAN.forEach((p,i)=>{ const d=document.createElement("div"); d.className="st"+(clk&&i===clk.step?" now":"")+(clk&&i<clk.step?" done":""); d.id="st"+i;
     d.innerHTML=`<span>${p.name}</span><b>${clk&&i===clk.step?fmt(stepLeft()):p.min+":00"}</b>`; d.onclick=()=>{ if (clk) gotoStep(i); }; box.appendChild(d); });
 }
@@ -3145,6 +3152,7 @@ function showTab(name){
   store.set("pq.tab", name);
   if (!w){ renderPassageList(); loadPassage(pickPassageId()); showQuiz(); }
   else { if (!rp){ renderPassageList(); loadPassage(pickPassageId()); } setWMode("story"); requestAnimationFrame(size); }
+  renderStamp(); if (!clk) renderSteps();
 }
 $("tabWrite").onclick=()=>showTab("write"); $("tabRead").onclick=()=>{ showTab("read"); autoRead(); };
 
@@ -3363,7 +3371,7 @@ $("kqStart").onclick=kqOpen;
 renderKqCard();
 
 // what is finished for one story: 📖 read, ❓ questions, ✏️ writing
-function storyStarred(p){ try{ const all=storyWords(p).filter(k=>k[6]!=="kata" && !isQ(k)), done=pdata().done||{}; const n=all.filter(k=>done[k[0]]).length; return all.length>0 && n>=Math.min(WORDS_PER_DAY, all.length); }catch(e){ return false; } }   /* a day's worth of this story's words already have their star */
+function storyStarred(p){ return !!rstore.get("wdone."+p.id,false); }   /* the writing for this story has been done */
 function storyStatus(p){
   const sess=rstore.get("sess."+p.id,[]), qa=rstore.get("qa."+p.id,{});
   const read=sess.length>0, qs=(p.qs||[]).length>0 && dayQs(p).every(i=>i in qa), ws=rstore.get("wset."+p.id,null),
@@ -4150,20 +4158,21 @@ $("wcheck").onclick=async ()=>{
 };
 
 // ---------- grown-up report
-// ---------- the daily stamp: Read + Write + Katakana all done → a red "DONE" stamp with the date, kept forever
+// ---------- the daily stamp: Read + Write (+ Katakana, where the grade has it) all done → a red "DONE" stamp with the date, kept forever
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function niceDate(d){ const [y,m,dd]=d.split("-"); return `${MONTHS[+m-1]} ${+dd}, ${y}`; }
 function dayLog(){ return rstore.get("days",{}); }
+function dayFull(d){ return !!(d && d.read && d.write && (d.kata || d.nk)); }   // nk: a day of a grade that has no katakana practice
 function markDay(part, extra){
-  const log=dayLog(); const d=log[today()]||{}; d[part]=true; if (extra) Object.assign(d,extra); log[today()]=d; rstore.set("days",log);
-  const full=d.read&&d.write&&d.kata;
+  const log=dayLog(); const d=log[today()]||{}; d[part]=true; if (needKata()) delete d.nk; else d.nk=true; if (extra) Object.assign(d,extra); log[today()]=d; rstore.set("days",log);
+  const full=dayFull(d);
   if (full && !d.stamped){ d.stamped=new Date().toISOString(); rstore.set("days",log); bigStamp(); cheer("All done for today! Stamp!"); }
   renderStamp();
 }
 function renderStamp(){
-  const d=dayLog()[today()]||{}; const el=$("stamp"); const full=d.read&&d.write&&d.kata;
+  const d=dayLog()[today()]||{}; const el=$("stamp"); const full=dayFull(d);
   if (full){ el.className="stamp"; el.textContent=`✔ DONE · ${niceDate(today())}`; }
-  else { el.className="stamp half"; el.innerHTML=`📅 <button type="button" data-go="read">${d.read?"✔":"○"} Read</button> · <button type="button" data-go="write">${d.write?"✔":"○"} Write</button> · <button type="button" data-go="write">${d.kata?"✔":"○"} Katakana</button>`; }
+  else { el.className="stamp half"; el.innerHTML=`📅 <button type="button" data-go="read">${d.read?"✔":"○"} Read</button> · <button type="button" data-go="write">${d.write?"✔":"○"} Write</button>${needKata()?` · <button type="button" data-go="write">${d.kata?"✔":"○"} Katakana</button>`:""}`; }
 }
 $("stamp").addEventListener("click",e=>{ const b=e.target.closest("button[data-go]"); if (!b) return; try{ showTab(b.dataset.go); if (b.dataset.go==="read") autoRead(); }catch(err){}
   try{ const t=$("tabRead").getBoundingClientRect(), cb=$("clock").getBoundingClientRect().bottom; window.scrollBy({top:t.top-Math.max(0,Math.min(cb,innerHeight*0.35))-12, behavior:"smooth"}); }catch(err){} });
@@ -4171,13 +4180,13 @@ function bigStamp(){ const b=$("stampBig"); b.innerHTML=`DONE!<small>${niceDate(
 function renderCalendar(){
   const log=dayLog(); const now=new Date(); const y=now.getFullYear(), m=now.getMonth();
   const first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate();
-  let h=`<p><b>${MONTHS[m]} ${y}</b> · ${Object.values(log).filter(x=>x.read&&x.write&&x.kata).length} full days so far</p><div class="cal">`;
+  let h=`<p><b>${MONTHS[m]} ${y}</b> · ${Object.values(log).filter(dayFull).length} full days so far</p><div class="cal">`;
   for (const w of ["S","M","T","W","T","F","S"]) h+=`<div class="h">${w}</div>`;
   for (let i=0;i<first;i++) h+=`<div></div>`;
-  for (let dd=1;dd<=days;dd++){ const key=`${y}-${String(m+1).padStart(2,"0")}-${String(dd).padStart(2,"0")}`; const d=log[key]; const full=d&&d.read&&d.write&&d.kata; const part=d&&(d.read||d.write||d.kata);
+  for (let dd=1;dd<=days;dd++){ const key=`${y}-${String(m+1).padStart(2,"0")}-${String(dd).padStart(2,"0")}`; const d=log[key]; const full=dayFull(d); const part=d&&(d.read||d.write||d.kata);
     h+=`<div class="d ${full?"full":part?"part":""} ${key===today()?"today":""}"><b>${dd}</b>${full?"<small>DONE</small>":part?`<small>${(d.read?"R":"")+(d.write?"W":"")+(d.kata?"K":"")}</small>`:""}</div>`; }
   h+=`</div>`;
-  const hist=Object.entries(log).filter(([k,v])=>v.read&&v.write&&v.kata).sort().reverse().slice(0,30);
+  const hist=Object.entries(log).filter(([k,v])=>dayFull(v)).sort().reverse().slice(0,30);
   if (hist.length) h+=`<p>Finished days: ${hist.map(([k,v])=>`${niceDate(k)}${v.story?" ("+esc(v.story)+")":""}`).join(" · ")}</p>`;
   return h;
 }
@@ -4394,7 +4403,7 @@ function gRoute(){
 function gAfterDay(part){
   if (!gateActive) return; const a=gAccess(); if (!a || a.k!=="trial" || Date.now()>a.until) return;
   if (part==="read" && !a.day){ a.day=today(); a.until=Math.min(a.until, gEndOfDay(0)); store.set("pq.access",a); }   // the trial is one study day
-  const d=dayLog()[today()]||{}; if (d.read && d.write && d.kata && lsGet("as.tmr",null)!==today()){ lsSet("as.tmr",today()); setTimeout(()=>{ if ($("gate").hidden) gPlans(false); }, 5000); }
+  const d=dayLog()[today()]||{}; if (dayFull(d) && lsGet("as.tmr",null)!==today()){ lsSet("as.tmr",today()); setTimeout(()=>{ if ($("gate").hidden) gPlans(false); }, 5000); }
 }
 (async ()=>{
   if (!gateActive) return;
