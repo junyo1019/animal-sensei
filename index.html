@@ -165,14 +165,18 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .toprow.ready{display:flex;flex-direction:column;gap:14px}
 .toprow.ready .clock{order:-1;width:min(480px,100%)}
 .toprow.ready .dial{display:none}
-.toprow.ready .ctl{justify-content:center;gap:8px}
-.toprow.ready .ctl .go{flex:1 1 230px;display:flex;align-items:center;justify-content:center;gap:12px;min-height:76px;padding:8px 18px;border-radius:24px;background:#1F7A45;color:#fff;font-size:30px;line-height:1.1;box-shadow:0 5px 0 #14532F;animation:startpulse 1.6s ease-in-out infinite}
-.toprow.ready .ctl .go:active{transform:translateY(4px);box-shadow:0 1px 0 #14532F}
-.ctl .go .tri{flex:none;width:0;height:0;border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent #fff}
-.ctl .go small{display:block;font-family:var(--body);font-size:15px;font-weight:800;margin-top:3px}
-.ctl .go .tx{text-align:left}
-@keyframes startpulse{50%{box-shadow:0 5px 0 #14532F,0 0 0 9px rgba(31,122,69,.2)}}
-@media (prefers-reduced-motion:reduce){.toprow.ready .ctl .go{animation:none}}
+.toprow.ready .ctl{justify-content:center;align-items:center;gap:8px}
+#clockStart{position:relative;flex:1 1 230px;display:flex;align-items:center;justify-content:center;gap:12px;min-height:128px;padding:0 12px 0 146px;border:0;border-radius:40px;background:url(start/bubble.webp?v=1) right center/calc(100% - 122px) 108px no-repeat;color:#fff;font-size:34px;line-height:1;text-shadow:0 1px 3px rgba(30,70,20,.55)}   /* Macha, in the hand-drawn face, says "15 minutes START" */
+#clockStart[hidden]{display:none}
+#clockStart::before{content:"";position:absolute;left:0;top:7px;width:122px;height:114px;background:url(start/face.webp?v=1) center/contain no-repeat;transform-origin:50% 90%;animation:startnod 2.4s ease-in-out infinite}
+#clockStart:active{transform:scale(.97)}
+#clockStart .num{font-size:1.95em;line-height:.9}
+#clockStart .tx{display:flex;flex-direction:column;text-align:left}
+#clockStart small{font-size:.58em;margin:0 0 2px}
+#clockStart .tri{flex:none;width:0;height:0;border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent #fff}
+@keyframes startnod{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-5deg)}85%{transform:rotate(5deg)}}
+@media (max-width:560px){#clockStart{background-size:calc(100% - 94px) 100px;padding:0 8px 0 106px;font-size:28px;gap:7px}#clockStart::before{width:98px;top:14px;height:96px}#clockStart .tri{display:none}}
+@media (prefers-reduced-motion:reduce){#clockStart::before{animation:none}}
 @media (max-width:700px){.toprow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}}
 .tabs button{padding:8px 18px;border-radius:999px;font-family:var(--display);font-size:16px;font-weight:600;color:var(--muted)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
@@ -546,7 +550,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 <div class="clock" id="clock" aria-live="off">
   <div class="dial" id="clockDial"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pmid" cx="18" cy="18" r="12"/></svg><div><div class="lbl" id="clockLbl">TODAY · 15 MIN</div><div class="big" id="clockBig">15</div></div></div>
   <div class="steps" id="clockSteps" hidden></div>
-  <div class="ctl"><button type="button" class="go" id="clockStart"><span class="tri"></span><span class="tx">START<small>Press this first · 15 min</small></span></button><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockPause" hidden>⏸ Pause</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
+  <div class="ctl"><button type="button" class="go" id="clockStart"><span class="num">15</span><span class="tx"><small>minutes</small> START</span><span class="tri"></span></button><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockPause" hidden>⏸ Pause</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
 </div>
 </div>
 <div class="tbanner" id="tBanner" aria-live="polite" hidden></div>
@@ -3118,7 +3122,7 @@ const wcReady=()=>typeof wcDay==="function";   // cards/cards.js has loaded
 function setPlan(){ const k=needKata(), c=wcReady() && wcDay().list.length>0; PLAN=[...(c?[{id:"cards",name:"Word cards",tab:"read",min:2}]:[]),{id:"read",name:"Read",tab:"read",min:TOTAL_MIN-(c?2:0)-(k?1:0)-5},{id:"write",name:"Write",tab:"write",min:4},...(k?[{id:"kata",name:"Katakana",tab:"write",min:1}]:[]),{id:"wrap",name:"Wrap up",tab:"read",min:1}]; if (clk && clk.step>=PLAN.length) clk.step=PLAN.length-1; }
 // one lesson is 15 minutes for every family and every grade: word cards or a kanji check, one story, one question, one piece of writing
 const TOTAL_MIN=15;
-function applyLen(){ try{ $("clockStart").innerHTML=`<span class="tri"></span><span class="tx">START<small>Press this first · ${TOTAL_MIN} min</small></span>`; }catch(e){} }
+function applyLen(){ try{ $("clockStart").innerHTML=`<span class="num">${TOTAL_MIN}</span><span class="tx"><small>minutes</small> START</span><span class="tri"></span>`; }catch(e){} }
 let clk = store.get("pq.clock", null);   // {start, step, stepStart, paused}
 let clkTimer=null; let clkChimed={}; let clkSound=store.get("pq.clockSound",true); let lastTick=-1; let ac=null;
 function beep(f,dur,vol){ if (!clkSound) return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==="suspended") ac.resume(); const o=ac.createOscillator(), g=ac.createGain(); o.type="square"; o.frequency.value=f; o.connect(g); g.connect(ac.destination); const t=ac.currentTime; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.start(t); o.stop(t+dur+0.02); }catch(e){} }
