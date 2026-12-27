@@ -50,13 +50,45 @@ function skyStar(week, i, g){ const [x,y]=skyPlace(week), p=SKY_FIG[skyFig(week,
 function skyLeft(n){ return SKY_STEP-n%SKY_STEP; }
 function skyDays(k){ return k+" more day"+(k===1?"":"s"); }
 
-// ---- the card on the Read page
-function renderSkyCard(){
-  const tx=$("skyCardTx"); if (!tx) return; const n=skyCount(), k=n%SKY_STEP, done=!!(dayLog()[today()]||{}).read;
-  const line = n>=SKY_MAX ? "Your sky is full of stars!" : done ? (k===0 ? "You finished a constellation today!" : `Today's star is shining. ${skyDays(skyLeft(n))} to finish this constellation.`)
-    : n===0 ? "Finish today's reading to light your first star." : `Finish today's reading to light a star. ${skyDays(skyLeft(n))} to finish this constellation.`;
-  tx.innerHTML=`<b>Our Starry Sky · ${n} star${n===1?"":"s"}</b>${line}<span class="six" aria-hidden="true">${Array.from({length:SKY_STEP},(_,i)=>`<i class="${i<k||(n&&k===0&&(done||n>=SKY_MAX))?"on":""}"></i>`).join("")}</span>`;
+// ---- the calendar at the bottom of the Read page: the days of a month as stars, and the constellation they are making
+let skyMonth=null, skyDay=null;   // the month shown ("2026-12"; null = this month) and the day tapped
+function skyStars(){ const g=gradeOf(); return Object.entries(dayLog()).filter(([k,d])=>d.read && skyDayGrade(d)===g).map(([k])=>k).sort().slice(0,SKY_MAX); }   // the days of this grade's stars, oldest first
+function skyCalendar(){
+  const log=dayLog(), now=today(), cur=now.slice(0,7), ym=skyMonth||cur, [y,m]=ym.split("-").map(Number), g=gradeOf(), stars=skyStars(), nth=new Map(stars.map((k,i)=>[k,i]));
+  const first=Object.keys(log).sort()[0]||now, lead=new Date(y,m-1,1).getDay(), days=new Date(y,m,0).getDate(), rows=Math.ceil((lead+days)/7), key=d=>`${ym}-${String(d).padStart(2,"0")}`;
+  let cells="", lines=""; const at=k=>{ const p=lead+(+k.slice(8))-1; return [p%7+.5,(p/7|0)+.56]; };
+  for (let i=0;i<lead;i++) cells+="<span></span>";
+  for (let d=1;d<=days;d++){ const k=key(d), v=log[k], n=nth.get(k), full=dayFull(v), fin=n!=null && n%SKY_STEP===SKY_STEP-1, any=v&&(v.read||v.write||v.kata), f=fin?skyFig(n/SKY_STEP|0,g):0;
+    const say=`${niceDate(k)}${full?", all done":v&&v.read?", read":any?", started":""}${fin?", constellation finished: "+SKY_FIG[f][2]:""}`;
+    const cls=`d${full?" full":v&&v.read?" read":any?" some":""}${fin?" fin":""}${k===now?" today":k>now?" off":""}`, in_=`<b>${d}</b>${any?`<i${fin?` style="background-position:${(f%8)/7*100}% ${(f>>3)/3*100}%"`:""}></i>`:""}`;
+    cells+=any?`<button type="button" class="${cls}" data-day="${k}" aria-label="${esc(say)}" aria-pressed="${skyDay===k}">${in_}</button>`:`<span class="${cls}">${in_}</span>`; }
+  // a line joins the stars of one constellation; where the week or the month turns, it runs out at the edge and comes in again
+  const seg=(a,b)=>{ lines+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; };
+  stars.forEach((k,i)=>{ if (i%SKY_STEP===0) return; const p=stars[i-1], inK=k.startsWith(ym), inP=p.startsWith(ym); if (!inK && !inP) return;
+    const a=inP&&at(p), b=inK&&at(k); if (a&&b&&(a[1]===b[1])) seg(a,b); else { if (a) seg(a,[7,a[1]]); if (b) seg([0,b[1]],b); } });
+  return `<div class="skycal" style="--fig:url(sky/figures.jpg?v=${APP_VER})"><div class="mon"><h2>Our Starry Sky</h2><div class="mhd"><button type="button" data-mon="-1" aria-label="Month before"${ym<=first.slice(0,7)?" disabled":""}>‹</button><span>${MONTHS[m-1]} ${y}</span><button type="button" data-mon="1" aria-label="Next month"${ym>=cur?" disabled":""}>›</button></div>
+    <div class="dow" aria-hidden="true">${["S","M","T","W","T","F","S"].map(w=>`<span>${w}</span>`).join("")}</div>
+    <div class="days"><svg viewBox="0 0 7 ${rows}" preserveAspectRatio="none" stroke="#BBD2FF" stroke-width=".035" opacity=".6" aria-hidden="true">${lines}</svg>${cells}</div>
+    <div class="key"><span><i></i>Read</span><span class="g"><i></i>All done</span></div></div>${skyNowBox(log,stars.length,g)}</div>`;
 }
+function skyNowBox(log, n, g){   // the right side: how far today is, and the constellation being made (or the day that was tapped)
+  const t=log[today()]||{}, pick=skyDay&&log[skyDay], idx=pick?skyStars().indexOf(skyDay):-1, wk=pick&&idx>=0 ? idx/SKY_STEP|0 : n===0||n>=SKY_MAX||(n%SKY_STEP===0&&t.read) ? Math.max(0,Math.ceil(n/SKY_STEP)-1) : n/SKY_STEP|0;
+  const have=Math.min(SKY_STEP,n-wk*SKY_STEP), full=have===SKY_STEP, f=SKY_FIG[skyFig(wk,g)], P=f[3].map(p=>[p[0]*200,p[1]*200]), on=P.slice(0,have), i=skyFig(wk,g);
+  const mark=(ok,w)=>`<span>${ok?"✔":"○"} ${w}</span>`, steps=d=>`<div class="did">${mark(d.read,"Read")}${mark(d.write,"Write")}${(d===t?needKata():!d.nk)?mark(d.kata,"Katakana"):""}</div>`;
+  const svg=`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="skyGlow"><stop offset="0" stop-color="#FFF7DC"/><stop offset=".22" stop-color="#FFF1C4"/><stop offset=".4" stop-color="#FFE39A" stop-opacity=".4"/><stop offset="1" stop-color="#9DBDF8" stop-opacity="0"/></radialGradient></defs>
+    ${full?`<svg x="0" y="0" width="200" height="200" viewBox="${i%8*320} ${(i>>3)*320} 320 320" style="mix-blend-mode:screen"><image href="sky/figures.jpg?v=${APP_VER}" width="2560" height="1280"/></svg>`:""}
+    <${full?"polygon":"polyline"} points="${on.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="#BBD2FF" stroke-width="1.5" opacity=".7"/>
+    ${P.map((p,q)=>q<have?`<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="url(#skyGlow)"/>`:`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="none" stroke="#C5D8F8" stroke-dasharray="2 2"/>`).join("")}</svg>`;
+  const name=full?`<span lang="ja">${f[0]}${f[0]!==f[1]?` (${f[1]})`:""}</span> · ${f[2]}`:"";
+  let tx; if (pick) tx=`<b>${niceDate(skyDay)}</b><p>${pick.story?`<span lang="ja">${esc(pick.story.replace(/\s*\(Grade \d\)\s*$/,""))}</span>`:""}${idx>=0?`${pick.story?" · ":""}star ${idx%SKY_STEP+1} of ${SKY_STEP}${full?", "+name:""}`:""}</p>${steps(pick)}<button class="chip" type="button" data-today>Back to today</button>`;
+  else tx=`<b>${n>=SKY_MAX?"Your sky is full of stars!":full?"You finished a constellation!":`Star ${have} of ${SKY_STEP}`}</b><p>${full?name:t.read?`${skyDays(skyLeft(n))} to finish this constellation.`:n===0?"Finish today's reading to light your first star.":"Finish today's reading to light a star."}</p>${steps(t)}<button class="chip" type="button" data-sky>Whole sky · ${n} star${n===1?"":"s"}</button>`;
+  return `<div class="now">${svg}<div class="tx" aria-live="polite">${tx}</div></div>`;
+}
+function renderSkyCal(){ const c=$("calBox"); if (c) c.innerHTML=renderCalendar(); }
+$("calBox").addEventListener("click",e=>{ const b=e.target.closest("button"); if (!b) return; const D=b.dataset;
+  if (D.mon){ const [y,m]=(skyMonth||today().slice(0,7)).split("-").map(Number), d=new Date(y,m-1+ +D.mon,1); skyMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; if (skyMonth===today().slice(0,7)) skyMonth=null; skyDay=null; }
+  else if (D.day) skyDay=skyDay===D.day?null:D.day; else if ("today" in D){ skyDay=null; skyMonth=null; } else { if ("sky" in D) skyOpen(false,true); return; }
+  renderSkyCal(); const f=D.mon?`[data-mon="${D.mon}"]`:D.day?`[data-day="${D.day}"]`:"[data-sky]"; try{ $("calBox").querySelector(f).focus({preventScroll:true}); }catch(err){} });
 
 // ---- the window
 const sky={ n:0, g:1, cam:null, to:null, from:null, t0:0, sel:-1, far:false, raf:0, drop:null, img:{}, spr:null, mw:null, drag:null };
@@ -109,7 +141,7 @@ function skyDraw(now){
   if (I.friends.ok){ const fh=Math.min(h*.15,w*.2), fw=fh*I.friends.width/I.friends.height; x.drawImage(I.friends,(w-fw)/2,gy-fh*.9,fw,fh); }
   if (!still || sky.ms) skyAsk();
 }
-function skyLanded(){ const full=sky.n%SKY_STEP===0; try{ full?kqSnd.win():kqSnd.ok(); }catch(e){} skyInfo(); renderSkyCard();
+function skyLanded(){ const full=sky.n%SKY_STEP===0; try{ full?kqSnd.win():kqSnd.ok(); }catch(e){} skyInfo(); renderSkyCal();
   if (full) setTimeout(()=>{ if (!$("sky").hidden && sky.sel>=0) skySay(); },1500); }
 function skySay(){ try{ speakNow(SKY_FIG[skyFig(sky.sel,sky.g)][1],"ja-JP"); }catch(e){} }
 function skyInfo(){   // the words under the sky
@@ -121,13 +153,13 @@ function skyInfo(){   // the words under the sky
   else if (whole){ const f=SKY_FIG[skyFig(wk,sky.g)]; box.innerHTML=`<b><span class="jp" lang="ja">${f[0]}</span>${f[0]!==f[1]?` <span class="yo" lang="ja">${f[1]}</span>`:""}</b>${f[2]} <button class="chip" id="skyHear" type="button">🔊 Hear it</button>`; $("skyHear").onclick=skySay; }
   else box.innerHTML=`<b>Star ${n-cur*SKY_STEP} of ${SKY_STEP}</b>${skyDays(skyLeft(n))} to finish this constellation. What will it be?`;
 }
-function skyOpen(arrive){   // arrive=true: today's star has just been earned
-  try{ stopShadow(); }catch(e){} skyLoad(); sky.g=gradeOf(); sky.n=skyCount(); sky.drop=null; sky.cam=null; sky.ms=0; sky.far=false; sky.sel=Math.max(0,Math.ceil(sky.n/SKY_STEP)-1);
+function skyOpen(arrive, far){   // arrive: today's star has just been earned; far: start with the whole sky
+  try{ stopShadow(); }catch(e){} skyDay=null; skyMonth=null; skyLoad(); sky.g=gradeOf(); sky.n=skyCount(); sky.drop=null; sky.cam=null; sky.ms=0; sky.far=false; sky.sel=Math.max(0,Math.ceil(sky.n/SKY_STEP)-1);
   $("skyTitle").textContent="Our Starry Sky"; $("skyGrade").textContent=$("gradeSel").selectedOptions[0]?.textContent||""; $("sky").hidden=false;
-  skyGo(skyNear(sky.sel),0); if (arrive && sky.n){ sky.drop={t0:performance.now()+700,hit:0}; if (skyStill()){ sky.drop.hit=1; skyLanded(); } } skyInfo(); skyAsk(); $("skyX").focus({preventScroll:true}); }
-function skyClose(){ $("sky").hidden=true; sky.drop=null; renderSkyCard(); }
+  sky.far=!!far && sky.n>0; skyGo(sky.far?skyFarCam(sky.sel):skyNear(sky.sel),0); if (arrive && sky.n){ sky.drop={t0:performance.now()+700,hit:0}; if (skyStill()){ sky.drop.hit=1; skyLanded(); } } skyInfo(); skyAsk(); $("skyX").focus({preventScroll:true}); }
+function skyClose(){ $("sky").hidden=true; sky.drop=null; renderSkyCal(); }
 function skyToggle(){ sky.far=!sky.far; skyGo(sky.far?skyFarCam(sky.sel):skyNear(sky.sel),1300); skyInfo(); }
-$("skyOpen").onclick=()=>skyOpen(false); $("skyX").onclick=skyClose; $("skyFar").onclick=skyToggle;
+$("skyX").onclick=skyClose; $("skyFar").onclick=skyToggle;
 $("sky").addEventListener("click",e=>{ if (e.target===$("sky")) skyClose(); });
 document.addEventListener("keydown",e=>{ if (e.key==="Escape" && !$("sky").hidden) skyClose(); });
 addEventListener("resize",()=>{ if (!$("sky").hidden){ skyGo(sky.far?skyFarCam(sky.sel):skyNear(sky.sel),0); sky.cam=sky.to; sky.ms=0; skyAsk(); } });
@@ -137,4 +169,4 @@ addEventListener("resize",()=>{ if (!$("sky").hidden){ skyGo(sky.far?skyFarCam(s
   c.onpointercancel=()=>{ sky.drag=null; };
   c.onpointerup=e=>{ const g=sky.drag; sky.drag=null; if (!g || g.moved || !sky.far) return; const b=c.getBoundingClientRect(), wx=(e.clientX-b.left-b.width/2)/sky.cam.z+sky.cam.x, wy=(e.clientY-b.top-b.height*.4)/sky.cam.z+sky.cam.y;
     let best=-1, bd=SKY_CELL*.75; for (let k=0;k<Math.ceil(sky.n/SKY_STEP);k++){ const p=skyPlace(k), l=Math.hypot(p[0]-wx,p[1]-wy); if (l<bd){ bd=l; best=k; } } if (best>=0){ sky.sel=best; skyToggle(); } }; }
-renderSkyCard();
+renderSkyCal();
