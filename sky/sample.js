@@ -16,7 +16,7 @@
     show(); look(); skyOpen(true); if (a==="192") setTimeout(()=>{ if (!$("sky").hidden && !sky.far) skyToggle(); },4200); };
   // two START buttons to compare (start/start.css); a press goes on to the small clock as in the app, choosing a design goes back to the start
   const css=document.createElement("link"); css.rel="stylesheet"; css.href="start/start.css"; document.head.appendChild(css);
-  applyLen=()=>{ $("clockStart").innerHTML=`<span class="tri"></span><span class="tx">START<small>${TOTAL_MIN} min</small></span>`; };
+  applyLen=()=>{ $("clockStart").innerHTML=`<span class="num">${TOTAL_MIN}</span><span class="tx"><small>minutes</small> START</span><span class="tri"></span>`; };
   const start=k=>{ $("sky").hidden=true; if (wc.open) wcClose(); document.body.classList.toggle("st-bubble",k==="bubble"); document.body.classList.toggle("st-line",k==="line"); bar.querySelectorAll("[data-st]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.st===k)); $("clockReset").onclick(); showTab("read"); scrollTo(0,0); };
   start(/[?&]start=line\b/.test(location.search)?"line":"bubble");
   show(); if (!WC_SAMPLE) setTimeout(look,600);   // with the word cards (?sample=sky&sample=cards) the app starts at the top
