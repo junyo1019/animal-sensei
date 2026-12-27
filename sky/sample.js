@@ -14,5 +14,6 @@
     if (skyCount()>=SKY_MAX){ skyOpen(false,true); return; }
     if (d.read) next(); if (a==="read") day(false); else for (let i=0;i<+a && skyCount()<SKY_MAX;i++){ if (i) next(); day(true); }
     show(); look(); skyOpen(true); if (a==="192") setTimeout(()=>{ if (!$("sky").hidden && !sky.far) skyToggle(); },4200); };
+  const G=(/[?&]g=([1-6])\b/.exec(location.search)||[])[1]; if (G){ $("gradeSel").value=G; $("gradeSel").onchange(); }   // &g=1 opens the sample in that grade
   show(); if (!WC_SAMPLE) setTimeout(look,600);   // with the word cards (?sample=sky&sample=cards) the app starts at the top
 }
