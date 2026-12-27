@@ -4449,7 +4449,7 @@ function gPlans(blocking, fromCTA){
     <div>${promo?`<span class="tag">${off1}%オフ</span>`:""}<div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?(gSale()?`${gEndDay().next}からは $${R.m1}`:`通常 $${R.m1}`):"1回払い"}</div>${gPayBtn(L.m1,"1か月","m1",P.m1)}</div>
     <div class="best"><span class="tag">${promo?off3+"%オフ · ":""}いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?(gSale()?`${gEndDay().next}からは $${R.m3}<br>`:`通常 $${R.m3}<br>`):""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div>${gPayBtn(L.m3,"3か月","m3",P.m3)}</div>
   </div>
-  <ul class="gl"><li>ボタンや説明はすべて英語。英語の方が得意な子どもが、自分で進められます。</li><li>1日15分。どのレベルも同じ長さです。</li><li>1日1話、新しいお話に進みます。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li><li><a href="guide/#faq" target="_blank" rel="noopener">よくある質問</a>と<a href="guide/#report" target="_blank" rel="noopener">保護者レポートの見本</a>もご覧ください。</li>${gSale()?`<li>${gEndDay().d}までに始めたご家庭は、最初の1年間ずっとこの価格で続けられます。</li>`:""}</ul>
+  <ul class="gl"><li>ボタンや説明はすべて英語。英語の方が得意な子どもが、自分で進められます。</li><li>1日15分。どのレベルも同じ長さです。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li><li><a href="guide/#faq" target="_blank" rel="noopener">よくある質問</a>と<a href="guide/#report" target="_blank" rel="noopener">保護者レポートの見本</a>もご覧ください。</li>${gSale()?`<li>${gEndDay().d}までに始めたご家庭は、最初の1年間ずっとこの価格で続けられます。</li>`:""}</ul>
   <div class="gerr" id="gPayErr" role="alert"></div>
   ${gTerms()}
   ${direct?`<p><b>お支払いが終わると、パスがすぐに開きます。</b>PayPalの画面のあと、このページに自動でもどります。</p>`:""}
