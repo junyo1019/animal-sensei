@@ -2,7 +2,7 @@
 // Nothing new is saved: the stars are counted from the day log (a day with today's reading done = one star), so records made
 // before this existed count too, and the family sync works as it is. A missed day never takes a star away.
 // Every grade has its own sky with 32 constellations (192 stars, about one school year of stories).
-// Pictures: figures.webp is a sheet of 8 x 4 cells, drawn in crayon, in the order of SKY_FIG. land.jpg is made from the strokes of the story picture g2w07c; the stars are not drawn in crayon, they are light (skySprite); friends.webp is the cast sheet of the stories.
+// Pictures: figures.webp is a sheet of 8 x 4 cells, drawn in crayon, in the order of SKY_FIG. land.jpg is made from the strokes of the story picture g2w07c; the stars are not drawn in crayon, they are light (skySprite); friends.webp is the five friends from behind, Macha coloured as in the hand-drawn back view.
 const SKY_FIG=[   // [Japanese, reading, English, the six stars inside the cell (0 to 1)]; the first five are the friends
  ["ララ","ララ","Lala the rabbit",[[0.326,0.161],[0.441,0.391],[0.579,0.137],[0.727,0.556],[0.519,0.755],[0.289,0.556]]],
  ["マチャ","マチャ","Macha the panda",[[0.216,0.132],[0.502,0.215],[0.774,0.175],[0.803,0.529],[0.504,0.753],[0.206,0.557]]],
