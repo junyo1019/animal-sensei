@@ -4240,7 +4240,7 @@ try{ renderSync(); sync.start(); }catch(e){ console.error("sync init", e); }
 
 // =====================================================================
 // ENTRY GATE — for families who are new to Animal Sensei:
-//   free 5-minute lesson (no sign-up) → code from LINE opens the full 20-minute lesson for one day → pass code
+//   free 5-minute lesson (no sign-up) → code from LINE opens the full 15-minute lesson for one day → pass code
 // The founding family (a device that already held records, or one that joins their family code) never sees any of this.
 // GATE.on=false keeps it switched off for everyone. To try it: open the page in a private tab with ?preview=1 at the end of the address.
 // Codes are never stored here, only their fingerprints. Pass lengths are in days.
@@ -4315,8 +4315,8 @@ function gWelcome(){
   <h2>日本語より英語の方が得意な<br>お子さまのために。</h2>
   <p>海外で暮らす子どものための、日本語学習プログラム。</p>
   <p class="en">A Japanese program for kids growing up outside Japan.</p>
-  <ul class="gl"><li>毎日20分。好きな時間にできます。</li><li>20分なら、お子さまの隣で見てあげられます。</li><li>終わったら、好きなことをしよう。毎日の約束にしやすい長さです。</li><li>ボタンや説明はすべて英語です。英語の方が得意な子どもが、自分で進められます。</li></ul>
-  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日20分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari).</b> A Japanese proverb that means “to keep going is strength.” Small steps taken every day turn into real ability over time. That is why Animal Sensei is built around 20 minutes a day. Keep it up for a year or two, and the difference is big.</p></div>
+  <ul class="gl"><li>毎日15分。好きな時間にできます。</li><li>15分なら、お子さまの隣で見てあげられます。</li><li>終わったら、好きなことをしよう。毎日の約束にしやすい長さです。</li><li>ボタンや説明はすべて英語です。英語の方が得意な子どもが、自分で進められます。</li></ul>
+  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日15分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari).</b> A Japanese proverb that means “to keep going is strength.” Small steps taken every day turn into real ability over time. That is why Animal Sensei is built around 15 minutes a day. Keep it up for a year or two, and the difference is big.</p></div>
   <p>まずは<b>5分の無料レッスン</b>から。登録はいりません。お子さまのレベルを選んでください。</p>
   <div class="glv">${gLevelBtns()}</div>
   <p class="gsmall">迷ったら、ひとつ下の Level から。学年ではなく、今の日本語のレベルで選べます。<br>iPad かパソコンの Safari / Chrome がおすすめです。声に出して読むので、マイクを「許可」してください。</p>
@@ -4339,11 +4339,11 @@ function gFreeDone(){ const g=lsGet("as.gate",null)||{}; if (!g.done){ g.done=Da
 function gCTA(){
   const done=!!(lsGet("as.gate",null)||{}).done;
   gate.screen="cta"; gShow(`${gHead()}
-  <h2>${done?"できた！🎉 はじめてのレッスン完了":"続きは、20分のフルレッスンで"}</h2>
-  <p class="en">${done?"Lesson complete! That was day one.":"The full 20-minute lesson is next."}</p>
-  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>今日の5分が最初の一歩です。毎日20分を1年、2年と続けた先に、「読める」「書ける」日本語があります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” Today was the first step.</p></div>
-  <p><b>LINEで友だち追加</b>すると、20分のフルレッスンを<b>1日無料</b>で体験できるコードが届きます。</p>
-  <ul class="gl"><li>読む、書く、カタカナ、漢字チェック。毎日20分で終わります。</li><li>先生の予約も送り迎えもいりません。好きな時間にできます。</li><li>20分なら、お子さまの隣で見てあげられます。</li><li>読んだ日は、自分だけの星空に星が1つともります。</li></ul>
+  <h2>${done?"できた！🎉 はじめてのレッスン完了":"続きは、15分のフルレッスンで"}</h2>
+  <p class="en">${done?"Lesson complete! That was day one.":"The full 15-minute lesson is next."}</p>
+  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>今日の5分が最初の一歩です。毎日15分を1年、2年と続けた先に、「読める」「書ける」日本語があります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” Today was the first step.</p></div>
+  <p><b>LINEで友だち追加</b>すると、15分のフルレッスンを<b>1日無料</b>で体験できるコードが届きます。</p>
+  <ul class="gl"><li>お話、質問、クイズ、書きを1つずつ。1日15分のレッスンです。</li><li>先生の予約も送り迎えもいりません。好きな時間にできます。</li><li>15分なら、お子さまの隣で見てあげられます。</li><li>読んだ日は、自分だけの星空に星が1つともります。</li></ul>
   ${gSale()?`<div class="gsale"><span>🎉 オープン記念</span><b>50%オフ</b><span>2027年1月31日まで</span></div>`:""}
   ${gLineBtn("LINEで友だち追加して、1日体験コードを受け取る")}
   <p class="gsmall">コードが届いたら、ここに入力してください。</p>${gCodeBox("PANDA-XXXX")}
@@ -4366,13 +4366,13 @@ function gPlans(blocking, fromCTA){
   gate.screen=blocking?"wall":"plans"; gShow(`${gHead()}
   <h2>${title}</h2>
   ${preview}
-  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日20分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” A little every day adds up to a big difference in a year or two.</p></div>
+  <div class="kz"><b lang="ja">継続は力なり。</b><span class="kzr" lang="ja">けいぞくは ちからなり</span><p>毎日少しずつでも続ける。毎日15分の積み重ねが、1年後、2年後の大きな差になります。</p><p class="en"><b><span lang="ja">継続は力なり</span> (Keizoku wa chikara nari):</b> “to keep going is strength.” A little every day adds up to a big difference in a year or two.</p></div>
   ${promo?`<div class="gsale"><span>🎉 オープン記念</span><b>${off1}%オフ</b><span>${gSale()?"2027年1月31日まで":"最初の1年間は記念価格のまま"}</span></div>`:""}
   <div class="gpass">
     <div>${promo?`<span class="tag">${off1}%オフ</span>`:""}<div class="nm">1か月パス</div><div class="pr">$${P.m1}</div><div class="was">${promo?(gSale()?`2月1日からは $${R.m1}`:`通常 $${R.m1}`):"1回払い"}</div>${gPayBtn(L.m1,"1か月")}</div>
     <div class="best"><span class="tag">${off3}%オフ · いちばんお得</span><div class="nm">3か月パス</div><div class="pr">$${P.m3}</div><div class="was">${promo?(gSale()?`2月1日からは $${R.m3}<br>`:`通常 $${R.m3}<br>`)+`1か月 $${R.m1} × 3回分とくらべて · `:""}月あたり 約$${(P.m3/3).toFixed(1).replace(/\.0$/,"")}</div>${gPayBtn(L.m3,"3か月")}</div>
   </div>
-  <ul class="gl"><li>ボタンや説明はすべて英語。英語の方が得意な子どもが、自分で進められます。</li><li>1日の長さは20分が基本。25分も選べます。</li><li>新しいお話が毎週増えます。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li>${gSale()?"<li>1月31日までに始めたご家庭は、最初の1年間ずっとこの価格で続けられます。</li>":""}</ul>
+  <ul class="gl"><li>ボタンや説明はすべて英語。英語の方が得意な子どもが、自分で進められます。</li><li>1日15分。お話、質問、クイズ、書きを、1つずつ進めます。</li><li>きょうだい2人まで、追加料金なしで使えます。</li><li>まちがえた漢字は、覚えるまで何度も出てきます。</li><li>iPadでもパソコンでも、記録がつながります。</li><li>自動更新なしの1回払いです。</li>${gSale()?"<li>1月31日までに始めたご家庭は、最初の1年間ずっとこの価格で続けられます。</li>":""}</ul>
   ${gTerms()}
   ${online?`<p><b>お支払いのあと</b>、LINEで「支払いました」と、PayPalに登録しているお名前を送ってください。確認して、パスのコードをお送りします。</p>`:""}
   ${gLineBtn(online?"支払ったことをLINEで知らせる":"LINEで申し込む")}
