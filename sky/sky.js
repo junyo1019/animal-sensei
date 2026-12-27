@@ -53,14 +53,15 @@ function skyDays(k){ return k+" more day"+(k===1?"":"s"); }
 // ---- the calendar at the bottom of the Read page: the days of a month as stars, and the constellation they are making
 let skyMonth=null, skyDay=null;   // the month shown ("2026-12"; null = this month) and the day tapped
 function skyStars(){ const g=gradeOf(); return Object.entries(dayLog()).filter(([k,d])=>d.read && skyDayGrade(d)===g).map(([k])=>k).sort().slice(0,SKY_MAX); }   // the days of this grade's stars, oldest first
+const SKY_STAR=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6 13 14 1.7-10.4 9.7 2.8 14L24 35.4 11.6 42.4l2.8-14L4 18.7 18 17z"/></svg>`;
 function skyCalendar(){
   const log=dayLog(), now=today(), cur=now.slice(0,7), ym=skyMonth||cur, [y,m]=ym.split("-").map(Number), g=gradeOf(), stars=skyStars(), nth=new Map(stars.map((k,i)=>[k,i]));
   const first=Object.keys(log).sort()[0]||now, lead=new Date(y,m-1,1).getDay(), days=new Date(y,m,0).getDate(), rows=Math.ceil((lead+days)/7), key=d=>`${ym}-${String(d).padStart(2,"0")}`;
-  let cells="", lines=""; const at=k=>{ const p=lead+(+k.slice(8))-1; return [p%7+.5,(p/7|0)+.56]; };
+  let cells="", lines=""; const at=k=>{ const p=lead+(+k.slice(8))-1; return [p%7+.5,(p/7|0)+.6]; };
   for (let i=0;i<lead;i++) cells+="<span></span>";
   for (let d=1;d<=days;d++){ const k=key(d), v=log[k], n=nth.get(k), full=dayFull(v), fin=n!=null && n%SKY_STEP===SKY_STEP-1, any=v&&(v.read||v.write||v.kata), f=fin?skyFig(n/SKY_STEP|0,g):0;
     const say=`${niceDate(k)}${full?", all done":v&&v.read?", read":any?", started":""}${fin?", constellation finished: "+SKY_FIG[f][2]:""}`;
-    const cls=`d${full?" full":v&&v.read?" read":any?" some":""}${fin?" fin":""}${k===now?" today":k>now?" off":""}`, in_=`<b>${d}</b>${any?`<i${fin?` style="background-position:${(f%8)/7*100}% ${(f>>3)/3*100}%"`:""}></i>`:""}`;
+    const cls=`d${full?" full":v&&v.read?" read":any?" some":""}${fin?" fin":""}${k===now?" today":k>now?" off":""}`, in_=`<b>${d}</b>${any?`<i${fin?` style="background-position:${(f%8)/7*100}% ${(f>>3)/3*100}%"`:""}>${fin||!(v.read||full)?"":SKY_STAR}</i>`:""}`;
     cells+=any?`<button type="button" class="${cls}" data-day="${k}" aria-label="${esc(say)}" aria-pressed="${skyDay===k}">${in_}</button>`:`<span class="${cls}">${in_}</span>`; }
   // a line joins the stars of one constellation; where the week or the month turns, it runs out at the edge and comes in again
   const seg=(a,b)=>{ lines+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; };
@@ -68,8 +69,8 @@ function skyCalendar(){
     const a=inP&&at(p), b=inK&&at(k); if (a&&b&&(a[1]===b[1])) seg(a,b); else { if (a) seg(a,[7,a[1]]); if (b) seg([0,b[1]],b); } });
   return `<div class="skycal" style="--fig:url(sky/figures.jpg?v=${APP_VER})"><div class="mon"><h2>Our Starry Sky</h2><div class="mhd"><button type="button" data-mon="-1" aria-label="Month before"${ym<=first.slice(0,7)?" disabled":""}>‹</button><span>${MONTHS[m-1]} ${y}</span><button type="button" data-mon="1" aria-label="Next month"${ym>=cur?" disabled":""}>›</button></div>
     <div class="dow" aria-hidden="true">${["S","M","T","W","T","F","S"].map(w=>`<span>${w}</span>`).join("")}</div>
-    <div class="days"><svg viewBox="0 0 7 ${rows}" preserveAspectRatio="none" stroke="#BBD2FF" stroke-width=".035" opacity=".6" aria-hidden="true">${lines}</svg>${cells}</div>
-    <div class="key"><span><i></i>Read</span><span class="g"><i></i>All done</span></div></div>${skyNowBox(log,stars.length,g)}</div>`;
+    <div class="days"><svg viewBox="0 0 7 ${rows}" preserveAspectRatio="none" stroke="#8FB0DC" stroke-width=".035" opacity=".8" aria-hidden="true">${lines}</svg>${cells}</div>
+    <div class="key"><span>${SKY_STAR}Read</span><span class="g">${SKY_STAR}All done</span></div></div>${skyNowBox(log,stars.length,g)}</div>`;
 }
 function skyNowBox(log, n, g){   // the right side: how far today is, and the constellation being made (or the day that was tapped)
   const t=log[today()]||{}, pick=skyDay&&log[skyDay], idx=pick?skyStars().indexOf(skyDay):-1, wk=pick&&idx>=0 ? idx/SKY_STEP|0 : n===0||n>=SKY_MAX||(n%SKY_STEP===0&&t.read) ? Math.max(0,Math.ceil(n/SKY_STEP)-1) : n/SKY_STEP|0;
