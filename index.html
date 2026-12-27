@@ -116,40 +116,32 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .wmode span{padding:6px 16px;font-family:var(--display);font-size:14px;font-weight:600;color:var(--sea)}
 .model .say .qtext{font-family:var(--model);font-size:22px;line-height:1.6;color:var(--ink);display:block;text-align:left}
 .model .ch.q{font-size:clamp(64px,10vw,96px)}
-.clock{position:sticky;top:6px;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.08);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;background:var(--paper);border-radius:22px;padding:10px 16px;margin:0 0 12px;border:3px solid transparent}
-.clock{--tc:#2563EB}.clock.on{border-color:var(--tc)}
-.clock.low{--tc:#EA7A00;border-color:var(--tc)}
+/* the timer: the ring stays in the corner wherever the page is scrolled, and its buttons sit beside the Read / Write tabs.
+   Bottom right, because the line being read is kept above the lowest 110px. Taps go through the ring to what is below it */
+.clock{--tc:#2563EB}
+.clock.low{--tc:#EA7A00}.clock.over{--tc:#D32F2F}
+.clock .dial{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;width:84px;height:84px;pointer-events:none;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px var(--paper),0 4px 16px rgba(0,0,0,.28)}
+.clock .pie{display:block;width:100%;height:100%}
+.clock .pie .pbg{fill:color-mix(in srgb,var(--ink) 12%,var(--paper))}
+.clock .pie .pfill{fill:none;stroke:var(--tc);stroke-width:17;transition:stroke-dasharray 1s linear}
+.clock .pie .pmid{fill:var(--paper)}
+.clock .big{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:34px;font-weight:800;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.clock .big.sec{font-size:21px}
 .clock.low .big{color:var(--tc)}
-.clock.over{border-color:#B3261E}.clock.over .big{color:#B3261E;animation:blink 1s steps(2,start) infinite}
+.clock.over .big{color:var(--tc);animation:blink 1s steps(2,start) infinite}
 @keyframes blink{to{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.clock.over .big{animation:none}}
-.clock .big{font-family:var(--display);font-weight:700;font-size:clamp(48px,7vw,76px);line-height:1;letter-spacing:.04em;color:var(--ink);font-variant-numeric:tabular-nums;min-width:4.2ch;font-weight:800}
-.clock .lbl{font-size:13px;font-weight:800;color:var(--ink);opacity:.75;letter-spacing:.08em}
+.clock .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* for screen readers */
 .clock .steps{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .clock .st{display:flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:14px;background:var(--bg);font-size:13px;font-weight:800;color:var(--muted);min-width:76px}
 .clock .st b{font-family:var(--display);font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
 .clock .st.now{background:var(--sun);color:var(--sun-ink)}.clock .st.now b{color:var(--sun-ink)}
 .clock .st.done{opacity:.45;text-decoration:line-through}
-.clock .ctl{display:flex;gap:6px;grid-column:3;justify-self:end}
-.clock .ctl button{padding:10px 14px;border-radius:14px;background:var(--bg);font-size:14px;font-weight:800}
-.clock .ctl .snd{font-size:18px;padding:8px 10px}
-.clock .ctl .go{background:var(--sun);color:var(--sun-ink);font-family:var(--display);font-size:16px;font-weight:700}
-.clock .bar{grid-column:1/-1;height:12px;border-radius:6px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
-.clock .bar i{display:block;height:100%;width:0;background:var(--tc);transition:width 1s linear}
-.clock .face{display:flex;align-items:center;gap:12px}
-.clock .pie{width:clamp(52px,7vw,72px);height:clamp(52px,7vw,72px);flex:none}
-.clock .pie .pbg{fill:color-mix(in srgb,var(--ink) 12%,transparent)}
-.clock .pie .pfill{fill:none;stroke:var(--tc);stroke-width:17;transition:stroke-dasharray 1s linear}
-.clock .pie .pring{fill:none;stroke:var(--ink);stroke-width:2}
-.clock.over{--tc:#D32F2F}
+.clock .ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.clock .ctl button{padding:8px 13px;border-radius:999px;background:var(--paper);font-size:14px;font-weight:800;white-space:nowrap}
+.clock .ctl .snd{font-size:16px;padding:8px 11px}
+.clock .ctl .go{background:var(--sun);color:var(--sun-ink);font-family:var(--display);font-size:15px;font-weight:700}
 .clock.paused .pie{opacity:.45}
-.clock .barwrap{grid-column:1/-1;position:relative;padding:11px 12px 3px 0}
-.clock .barwrap .bar{grid-column:auto}
-.clock .marks{position:absolute;left:0;right:12px;top:0;height:30px;pointer-events:none}
-.clock .marks span{position:absolute;top:0;transform:translateX(-50%);font-size:22px;line-height:30px;filter:grayscale(1);opacity:.35;transition:opacity .3s,filter .3s}
-.clock .marks span.on{filter:none;opacity:1}
-.clock .marks span.pop{animation:starpop .9s ease-out}
-@keyframes starpop{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(2.4) rotate(-12deg)}100%{transform:translateX(-50%) scale(1)}}
 .tbanner{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:60;pointer-events:none;background:var(--sun);color:var(--sun-ink);border-radius:26px;padding:16px 26px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;animation:tban 3.2s ease-in-out both}
 .tbanner .ts{font-size:30px;letter-spacing:.1em}
 .tbanner .tj{font-family:var(--display);font-weight:700;font-size:clamp(28px,7.5vw,46px);line-height:1.25;white-space:nowrap}
@@ -157,8 +149,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .tbanner .ts{white-space:nowrap}
 @media (max-width:560px){.tbanner{top:30%;padding:14px 18px}}
 @keyframes tban{0%{opacity:0;transform:translateX(-50%) scale(.7)}12%{opacity:1;transform:translateX(-50%) scale(1.06)}20%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(.96)}}
-@media (max-width:700px){.clock{grid-template-columns:1fr auto}.clock .steps{grid-column:1/-1}}
-@media (max-width:560px){.clock{grid-template-columns:1fr;gap:8px}.clock .ctl{grid-column:1/-1;justify-self:start;flex-wrap:wrap}.clock .ctl button{padding:8px 12px}}
+@media (max-width:560px){.clock .dial{width:70px;height:70px}.clock .big{font-size:28px}.clock .big.sec{font-size:18px}
+  .clock .ctl{gap:4px;justify-content:flex-end}.clock .ctl .w{display:none}.clock .ctl button{padding:8px 10px}}
 .stamp{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#FDE0DC;color:#B3261E;font-family:var(--display);font-weight:700;font-size:15px;border:2px solid #B3261E;transform:rotate(-3deg)}
 .stamp.half{background:var(--paper);color:var(--muted);border-color:var(--line);transform:none}
 .stamp button{font:inherit;color:inherit;background:none;border:0;padding:6px 2px;margin:-6px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
@@ -175,8 +167,25 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .cal .d b{font-size:14px}
 .cal .d small{font-size:9px}
 .tabs{display:flex;gap:6px;background:var(--paper);border-radius:999px;padding:4px;width:max-content;margin:0 auto 12px}
+.toprow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:0 0 12px}
+.toprow .tabs{grid-column:2;margin:0}
+/* before the start: one big green button, first on the page and the only green one, and no ring yet, so there is one thing to press */
+.toprow.ready{display:flex;flex-direction:column;gap:14px}
+.toprow.ready .clock{order:-1;width:min(480px,100%)}
+.toprow.ready .dial{display:none}
+.toprow.ready .ctl{justify-content:center;gap:8px}
+.toprow.ready .ctl .go{flex:1 1 230px;display:flex;align-items:center;justify-content:center;gap:12px;min-height:76px;padding:8px 18px;border-radius:24px;background:#1F7A45;color:#fff;font-size:30px;line-height:1.1;box-shadow:0 5px 0 #14532F;animation:startpulse 1.6s ease-in-out infinite}
+.toprow.ready .ctl .go:active{transform:translateY(4px);box-shadow:0 1px 0 #14532F}
+.ctl .go .tri{flex:none;width:0;height:0;border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent #fff}
+.ctl .go small{display:block;font-family:var(--body);font-size:15px;font-weight:800;margin-top:3px}
+.ctl .go .tx{text-align:left}
+@keyframes startpulse{50%{box-shadow:0 5px 0 #14532F,0 0 0 9px rgba(31,122,69,.2)}}
+@media (prefers-reduced-motion:reduce){.toprow.ready .ctl .go{animation:none}}
+@media (max-width:700px){.toprow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}}
 .tabs button{padding:8px 18px;border-radius:999px;font-family:var(--display);font-size:16px;font-weight:600;color:var(--muted)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+@media (max-width:560px){.toprow .tabs{gap:2px}.toprow .tabs button{padding:8px 13px}}
+@media (max-width:380px){.toprow .tabs button{padding:8px 9px;font-size:15px}}
 /* cloud sync box */
 .syncbox{background:var(--paper);border-radius:18px;padding:14px 16px;margin:0 auto 12px;max-width:620px;font-size:14px;font-weight:600}
 .syncbox .code{font-family:ui-monospace,Menlo,monospace;font-size:20px;letter-spacing:1px;background:var(--bg);padding:6px 12px;border-radius:10px;display:inline-block;user-select:all;-webkit-user-select:all}
@@ -440,7 +449,7 @@ textarea{width:100%;font:inherit;font-family:var(--model);font-size:18px;padding
 #gbar button{background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:800}
 body.demo #syncChip,body.demo #syncBox,body.demo #openSafari{display:none!important}
 body.demo::after{content:"見本の画面です。記録は保存されません。";position:fixed;left:8px;bottom:8px;z-index:95;background:rgba(31,42,51,.82);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;pointer-events:none}
-body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree #syncChip,body.gfree #openSafari,body.gfree #syncBox,body.gfree #clock,body.gfree .tabs,body.gfree .rtop,body.gfree #skyCard,body.gfree #kqCard,body.gfree #storyProg,body.gfree #storyCards,body.gfree #quiz,body.gfree #calBox,body.gfree #writeQ,body.gfree #addBox{display:none!important}
+body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree #syncChip,body.gfree #openSafari,body.gfree #syncBox,body.gfree .toprow,body.gfree .rtop,body.gfree #skyCard,body.gfree #kqCard,body.gfree #storyProg,body.gfree #storyCards,body.gfree #quiz,body.gfree #calBox,body.gfree #writeQ,body.gfree #addBox{display:none!important}
 /* icons (see ICONS): matcha line with a little yellow; on coloured buttons the line takes the button's text colour */
 m-i{display:inline-block;width:1.4em;height:1.4em;vertical-align:-.34em;flex:none;--iy:#FFD24A;color:#17633A}
 m-i[hidden]{display:none}
@@ -490,19 +499,20 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 </div>
 
 <div class="skywin" id="sky" hidden role="dialog" aria-modal="true" aria-label="Our Starry Sky"><div class="skyp"><canvas id="skyCanvas" aria-hidden="true"></canvas><div class="skyhd"><h2 id="skyTitle"></h2><span id="skyGrade"></span><button class="chip" id="skyX" type="button">✕ Close</button></div><div class="skyft"><div id="skyInfo" aria-live="polite"></div><button class="chip go" id="skyFar" type="button">Whole sky</button></div></div></div>
-<div class="kq" id="kq" hidden role="dialog" aria-label="Kanji Check"><div class="kqp" id="kqp"></div></div>
+<div class="kq" id="kq" hidden role="dialog" aria-label="Quiz"><div class="kqp" id="kqp"></div></div>
 <div class="kqconf" id="kqConf"></div>
-<div class="clock" id="clock" aria-live="off">
-  <div class="face"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pring" cx="18" cy="18" r="17"/></svg><div><div class="lbl" id="clockLbl">TODAY · 25 MIN</div><div class="big" id="clockBig">25:00</div></div></div>
-  <div class="steps" id="clockSteps" hidden></div>
-  <div class="ctl"><button type="button" class="go" id="clockStart">▶ Start 25 min</button><select id="lenSel" hidden aria-label="Lesson length" style="font:inherit;font-weight:800;border-radius:999px;padding:8px 12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)"><option value="20">20 min</option><option value="25">25 min</option></select><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockPause" hidden>⏸ Pause</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
-  <div class="barwrap"><div class="bar"><i id="clockBar"></i></div><div class="marks" id="clockStars"></div></div>
-</div>
-<div class="tbanner" id="tBanner" aria-live="polite" hidden></div>
+<div class="toprow ready" id="topRow">
 <nav class="tabs" role="tablist">
   <button role="tab" id="tabRead" aria-selected="true" type="button">📖 Read</button>
   <button role="tab" id="tabWrite" aria-selected="false" type="button">✏️ Write</button>
 </nav>
+<div class="clock" id="clock" aria-live="off">
+  <div class="dial" id="clockDial"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pmid" cx="18" cy="18" r="12"/></svg><div><div class="lbl" id="clockLbl">TODAY · 15 MIN</div><div class="big" id="clockBig">15</div></div></div>
+  <div class="steps" id="clockSteps" hidden></div>
+  <div class="ctl"><button type="button" class="go" id="clockStart"><span class="tri"></span><span class="tx">START<small>Press this first · 15 min</small></span></button><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockPause" hidden>⏸ Pause</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
+</div>
+</div>
+<div class="tbanner" id="tBanner" aria-live="polite" hidden></div>
 
 <div id="writeTab" hidden>
 <div class="wmode" id="wmode"><span id="wmInfo">Today's words</span></div>
@@ -565,7 +575,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
     <div class="plan" id="plan"></div>
   </div>
   <div class="skycard" id="skyCard"><div class="ic">⭐</div><div class="tx" id="skyCardTx"><b>Our Starry Sky</b></div><button class="chip go" id="skyOpen" type="button">See the sky</button></div>
-  <div class="kqcard" id="kqCard"><div class="ic">🎯</div><div class="tx" id="kqCardTx"><b>Kanji Check</b>5 quick questions</div><button class="chip go" id="kqStart" type="button">▶ Start</button></div>
+  <div class="kqcard" id="kqCard"><div class="ic">🎯</div><div class="tx" id="kqCardTx"><b>Quiz</b>1 quick question</div><button class="chip go" id="kqStart" type="button">▶ Start</button></div>
   <div class="sprog" id="storyProg"></div>
   <div class="scards" id="storyCards" aria-label="Stories"></div>
 
@@ -613,7 +623,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 
   <section class="qs" id="qsLock" hidden>
     <h2>Questions 🔒</h2>
-    <p>Read the story, then tap <b>✅ Done</b>. Your 3 questions open right away!</p>
+    <p>Read the story, then tap <b>✅ Done</b>. Your question opens right away!</p>
   </section>
 
   <section class="qs" id="qs" hidden>
@@ -3057,14 +3067,11 @@ function stopWordListen(){ if (wrec){ try{ wrec.onend=null; wrec.abort(); }catch
 const rb = t => { $("rbubble").textContent=t; };
 
 // ---------- tabs
-// ---------- the 20-minute clock: one big countdown, plus a countdown for each step of the day
-const PLAN=[{id:"read",name:"Read",tab:"read",min:13},{id:"write",name:"Write",tab:"write",min:7},{id:"kata",name:"Katakana",tab:"write",min:3},{id:"wrap",name:"Wrap up",tab:"read",min:2}];
-// lesson length in minutes: the founding family keeps 25; families on a trial or a pass start at 20 and can choose 20 or 25
-const PLANS={20:[10,6,3,1],25:[13,7,3,2]}, LEN_WORD={20:"Twenty",25:"Twenty-five"};
-let TOTAL_MIN=25;
-function lessonLen(){ const a=lsGet("pq.access",null), fam=!a || a.k==="family"; const v=+lsGet("pq.len",0); if (!fam && PLANS[v]) return v; return fam ? 25 : 20; }
-function applyLen(){ const L=lessonLen(), m=PLANS[L]; PLAN.forEach((p,i)=>{ p.min=m[i]; }); TOTAL_MIN=L;
-  try{ $("clockStart").textContent=`▶ Start ${L} min`; const a=lsGet("pq.access",null), sel=$("lenSel"); sel.value=String(L); sel.hidden=!(a && a.k!=="family") || !!clk; }catch(e){} }
+// ---------- the 15-minute clock: one big countdown, plus a countdown for each step of the day
+const PLAN=[{id:"read",name:"Read",tab:"read",min:9},{id:"write",name:"Write",tab:"write",min:4},{id:"kata",name:"Katakana",tab:"write",min:1},{id:"wrap",name:"Wrap up",tab:"read",min:1}];
+// one lesson is 15 minutes for every family and every grade: one story, one question, one quiz, one piece of writing
+const TOTAL_MIN=15;
+function applyLen(){ try{ $("clockStart").innerHTML=`<span class="tri"></span><span class="tx">START<small>Press this first · ${TOTAL_MIN} min</small></span>`; }catch(e){} }
 let clk = store.get("pq.clock", null);   // {start, step, stepStart, paused}
 let clkTimer=null; let clkChimed={}; let clkSound=store.get("pq.clockSound",true); let lastTick=-1; let ac=null;
 function beep(f,dur,vol){ if (!clkSound) return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==="suspended") ac.resume(); const o=ac.createOscillator(), g=ac.createGain(); o.type="square"; o.frequency.value=f; o.connect(g); g.connect(ac.destination); const t=ac.currentTime; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.start(t); o.stop(t+dur+0.02); }catch(e){} }
@@ -3072,6 +3079,7 @@ $("clockSound").onclick=()=>{ clkSound=!clkSound; store.set("pq.clockSound",clkS
 $("clockSound").textContent=clkSound?"🔔":"🔕";
 
 function fmt(sec){ sec=Math.max(0,Math.round(sec)); return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"); }
+function fmtMin(sec){ sec=Math.max(0,Math.ceil(sec)); return sec>0&&sec<60?fmt(sec):String(Math.ceil(sec/60)); }   /* the ring shows whole minutes, and seconds only in the last minute */
 function renderSteps(){
   const box=$("clockSteps"); box.innerHTML="";
   PLAN.forEach((p,i)=>{ const d=document.createElement("div"); d.className="st"+(clk&&i===clk.step?" now":"")+(clk&&i<clk.step?" done":""); d.id="st"+i;
@@ -3080,10 +3088,10 @@ function renderSteps(){
 function clkNow(){ return (clk && clk.paused) ? clk.paused : Date.now(); }   /* while paused, time stands still at the moment Pause was pressed */
 function stepLeft(){ if (!clk) return 0; return PLAN[clk.step].min*60 - (clkNow()-clk.stepStart)/1000; }
 function totalLeft(){ if (!clk) return TOTAL_MIN*60; return TOTAL_MIN*60 - (clkNow()-clk.start)/1000; }
-function clkButtons(){ const on=!!clk; $("clockStart").hidden=on; $("clockNext").hidden=!on; $("clockReset").hidden=!on; $("clockPause").hidden=!on || totalLeft()<=0;
-  $("clockPause").textContent=(clk && clk.paused) ? "▶ Resume" : "⏸ Pause"; $("clockPause").classList.toggle("go", !!(clk && clk.paused)); }
+function clkButtons(){ const on=!!clk; $("topRow").classList.toggle("ready",!on); $("clockStart").hidden=on; $("clockNext").hidden=!on; $("clockReset").hidden=!on; $("clockPause").hidden=!on || totalLeft()<=0;
+  { const w=(clk && clk.paused) ? "Resume" : "Pause"; $("clockPause").innerHTML=(w==="Resume"?"▶":"⏸")+`<span class="w"> ${w}</span>`; $("clockPause").setAttribute("aria-label",w); } $("clockPause").classList.toggle("go", !!(clk && clk.paused)); }
 function ding(kind){ if (!clkSound) return; try{ const ac=new (window.AudioContext||window.webkitAudioContext)(); const notes=kind==="end"?[660,880,1100]:[880,660]; notes.forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0.0001,ac.currentTime+i*0.18); g.gain.exponentialRampToValueAtTime(0.3,ac.currentTime+i*0.18+0.02); g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+i*0.18+0.17); o.start(ac.currentTime+i*0.18); o.stop(ac.currentTime+i*0.18+0.2); }); }catch(e){} }
-/* every 5 minutes: a star lights up on the bar, a banner shows the time left, a chime plays and Macha says it in English */
+/* every 5 minutes: a banner shows the time left, a chime plays and Macha says it in English */
 const T_KANA={5:"ごふん",10:"じゅっぷん",15:"じゅうごふん",20:"にじゅっぷん"};
 function tLine(left){ const half=(left*2===TOTAL_MIN); return {
   jp:"あと "+left+(left%10===0?"ぷん":"ふん")+(left===5?"！":" だよ"),
@@ -3092,16 +3100,12 @@ function tLine(left){ const half=(left*2===TOTAL_MIN); return {
   big:left+" minutes left!", sub:(left===5?"Last push!":half?"Half way there!":"Keep going!"),
   sayEn:left+" minutes left! "+(left===5?"Last push!":half?"You're half way there!":"Keep going!") }; }
 function tMarks(){ const out=[]; for (let m=5;m<TOTAL_MIN;m+=5) out.push(m); return out; }   /* minutes passed at each star; the last star is the finish */
-function renderClockStars(){ const box=$("clockStars"); if (!box) return; const el=clk?Math.max(0,TOTAL_MIN*60-totalLeft()):0, ms=tMarks().concat([TOTAL_MIN]);
-  if (box.children.length!==ms.length || box.dataset.t!==String(TOTAL_MIN)){ box.dataset.t=String(TOTAL_MIN); box.innerHTML=ms.map(m=>`<span style="left:${100*m/TOTAL_MIN}%">${m===TOTAL_MIN?"🏁":"⭐"}</span>`).join(""); }
-  ms.forEach((m,i)=>box.children[i].classList.toggle("on", !!clk && el>=m*60)); }
 function renderPie(){ const f=$("clockPieFill"); if (!f) return; const C=2*Math.PI*8.5, fr=Math.max(0,Math.min(1,totalLeft()/(TOTAL_MIN*60))); f.setAttribute("stroke-dasharray",(C*fr).toFixed(2)+" "+C.toFixed(2)); }
 function micBusy(){ return !!reading || !!qrecStop || !!wrec || !!wreadStop || (shadowOn && !shadowPaused); }
 function chime3(){ if (!clkSound) return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==="suspended") ac.resume(); [784,988,1175].forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(); o.type="sine"; o.frequency.value=f; o.connect(g); g.connect(ac.destination); const t=ac.currentTime+i*0.16; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.3,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.5); o.start(t); o.stop(t+0.55); }); }catch(e){} }
 let tBanT=null;
 function timeMark(m){ const left=TOTAL_MIN-m, L=tLine(left), n=m/5, tot=tMarks().length+1;
   try{ const b=$("tBanner"); b.innerHTML=`<div class="ts">${"⭐".repeat(n)}${"☆".repeat(Math.max(0,tot-n))}</div><div class="tj">${L.big}</div><div class="te">${L.sub}</div>`; b.hidden=true; void b.offsetWidth; b.hidden=false; clearTimeout(tBanT); tBanT=setTimeout(()=>{ b.hidden=true; },3200); }catch(e){}
-  try{ const sp=$("clockStars").children[n-1]; if (sp){ sp.classList.remove("pop"); void sp.offsetWidth; sp.classList.add("pop"); } }catch(e){}
   chime3();
   if (!clkSound || micBusy()) return;   /* never talk over the child's reading or over Macha's own reading: the chime and the banner are enough then */
   setTimeout(async ()=>{ if (micBusy()) return;
@@ -3111,13 +3115,12 @@ function timeMarksCheck(){ if (!clk || clk.paused) return; const el=TOTAL_MIN*60
   for (const m of tMarks()){ if (el>=m*60 && !clk.ms[m]){ clk.ms[m]=1; ch=true; if (el-m*60<20) timeMark(m); } }   /* a star that was passed while the app was closed lights up quietly */
   if (ch) store.set("pq.clock",clk); }
 function tick(){
-  renderPie(); renderClockStars();
-  const c=$("clock"); if (!clk){ $("clockBig").textContent=fmt(TOTAL_MIN*60); $("clockLbl").textContent=`TODAY · ${TOTAL_MIN} MIN`; c.className="clock"; $("clockBar").style.width="0"; renderSteps(); return; }
+  renderPie();
+  const c=$("clock"); if (!clk){ $("clockBig").textContent=fmtMin(TOTAL_MIN*60); $("clockBig").classList.remove("sec"); $("clockLbl").textContent=`TODAY · ${TOTAL_MIN} MIN`; c.className="clock"; renderSteps(); return; }
   const tl=totalLeft(), sl=stepLeft(), p=PLAN[clk.step];
-  $("clockBig").textContent=fmt(tl); $("clockLbl").textContent=clk.paused?"PAUSED · tap ▶ Resume":tl>0?"FOCUS TIME · LEFT":"TIME'S UP";
+  $("clockBig").textContent=fmtMin(tl); $("clockBig").classList.toggle("sec",tl>0&&tl<=59); $("clockLbl").textContent=clk.paused?"PAUSED · tap ▶ Resume":tl>0?"FOCUS TIME · LEFT":"TIME'S UP";
   c.className="clock on"+(tl<=300&&tl>180?" low":"")+(tl<=180?" over":"")+(clk.paused?" paused":"");
-  if (clk.paused){ $("clockBar").style.width=Math.min(100, 100*(1-tl/(TOTAL_MIN*60)))+"%"; return; }   /* no ticking sounds and no "time's up" while paused */
-  $("clockBar").style.width=Math.min(100, 100*(1-tl/(TOTAL_MIN*60)))+"%";
+  if (clk.paused) return;   /* no ticking sounds and no "time's up" while paused */
   try{ timeMarksCheck(); }catch(e){}
   const b=document.querySelector("#st"+clk.step+" b"); if (b) b.textContent=fmt(Math.max(0,sl));
   // pip, pip, pip: a soft tick every second for the last 3 minutes, louder in the last 10 seconds
@@ -3125,9 +3128,8 @@ function tick(){
   if (tl<=0 && !clkChimed.end){ clkChimed.end=true; ding("end"); rb(`Time's up! You focused for ${TOTAL_MIN} minutes. ⭐`); cheer("Time is up! You focused the whole time. Great work! See you tomorrow!"); }
 }
 function gotoStep(i){ if (!clk) return; clk.step=Math.min(PLAN.length-1,i); clk.stepStart=Date.now(); store.set("pq.clock",clk); clkChimed[clk.step]=false; $("clockNext").classList.remove("go"); renderSteps(); const p=PLAN[clk.step]; showTab(p.tab); rb(`${p.name}: ${p.min} minutes. Go!`); if (p.id==="kata") startKatakana(); tick(); }
-$("clockStart").onclick=()=>{ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); }catch(e){} clk={start:Date.now(),step:0,stepStart:Date.now(),ms:{}}; clkChimed={}; store.set("pq.clock",clk); timeMarksWarm(); clkButtons(); renderSteps(); showTab("read"); rb(`Let's go! ${TOTAL_MIN} minutes of focus. Start with reading.`); cheer(`Let's go! ${LEN_WORD[TOTAL_MIN]} minutes starts now.`); try{ $("lenSel").hidden=true; }catch(e){} autoRead(); tick(); };
+$("clockStart").onclick=()=>{ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); }catch(e){} clk={start:Date.now(),step:0,stepStart:Date.now(),ms:{}}; clkChimed={}; store.set("pq.clock",clk); timeMarksWarm(); clkButtons(); renderSteps(); showTab("read"); rb(`Let's go! ${TOTAL_MIN} minutes of focus. Start with reading.`); cheer(`Let's go! Fifteen minutes starts now.`); autoRead(); tick(); };
 $("clockNext").onclick=()=>{ if (!clk) return; if (clk.step>=PLAN.length-1){ $("clockReset").click(); return; } gotoStep(clk.step+1); };
-$("lenSel").onchange=()=>{ const v=+$("lenSel").value; if (PLANS[v]){ store.set("pq.len",v); applyLen(); tick(); } };
 $("clockPause").onclick=()=>{ if (!clk) return;
   if (clk.paused){ const d=Date.now()-clk.paused; clk.start+=d; clk.stepStart+=d; delete clk.paused; rb("Welcome back! The timer is running again."); }
   else { clk.paused=Date.now(); try{ stopShadow(); }catch(e){} rb("Paused. Tap ▶ Resume when you are ready to go on."); }
@@ -3191,34 +3193,35 @@ function showArt(id){ const im=$("storyArt"), wrap=$("artWrap"); if (!im||!wrap)
   im.onload=()=>{ let out=null; try{ out=junBody(im); }catch(e){} im.onload=()=>{ placeFaces(id); wrap.hidden=false; }; if (out) im.src=out; else im.onload(); };
   im.src=u; }
 
-// ==================== Kanji Check: a daily 5-question quiz on kanji from the app's stories ====================
+// ==================== Quiz: one question a day on a kanji from the stories already read ====================
 // Spaced practice: a kanji answered right comes back later and later (1, 3, 7, 14, 30 days).
 // A kanji answered wrong, or "I don't know", comes back at the end of today's quiz and again tomorrow, until it is right several days in a row.
-const KQ_GAP=[0,1,3,7,14,30], KQ_N=5, KQ_SECS=12;
+const KQ_GAP=[0,1,3,7,14,30], KQ_N=1, KQ_SECS=12;
 function kqAddDays(d,n){ const t=new Date(d+"T12:00:00"); t.setDate(t.getDate()+n); return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); }
 function kqHasKanji(w){ return /[一-鿿々]/.test(w); }
 function kqWritable(w){ return /^[一-鿿々]+$/.test(w) && w.length<=3 && [...w].every(c=>{ try{ return !!soPoints(c); }catch(e){ return false; } }); }
 // A sentence ends at 。！？ or, where a story leaves out the 。 (sound words, noun endings, questions), at a full-width space.
 const sentenceEnd=s=>/[。！？　]$/.test(s.replace(/[ \n]+$/,""));
 function kqSentences(P){ const sents=[]; let cur=[]; for (const t of P.tokens){ const o=typeof t==="string"?{s:t}:{s:t[0],r:t[1]}; cur.push(o); if (sentenceEnd(o.s)){ sents.push(cur); cur=[]; } } if (cur.length) sents.push(cur); return sents; }
-function kqPool(){   // kanji words from stories already read in this grade first, then the rest of this grade's stories
-  const vis=visiblePassages(), readFirst=vis.filter(p=>rstore.get("sess."+p.id,[]).length).concat(vis.filter(p=>!rstore.get("sess."+p.id,[]).length));
+function kqRead(){ const read=visiblePassages().filter(p=>rstore.get("sess."+p.id,[]).length).reverse(), i=rp?read.indexOf(rp):-1; if (i>0) read.unshift(read.splice(i,1)[0]); return read; }   // today's story first, then the newest
+function kqStory(){   // a story without kanji (early grade 1): ask one of its own questions instead
+  const P=kqRead()[0]; if (!P || !(P.qs||[]).length) return [];
+  const q=P.qs[0]; return [{type:"story", w:P.id, r:q.opts[q.a], q, opts:q.opts.map((o,i)=>i).sort(()=>Math.random()-.5)}];
+}
+function kqPool(){   // kanji words from the stories this child has read
   const seen=new Map();
-  for (const P of readFirst) for (const sn of kqSentences(P)) for (const o of sn){ if (!o.r || !kqHasKanji(o.s) || seen.has(o.s)) continue; seen.set(o.s,{w:o.s, r:o.r, pid:P.id, sent:sn}); }
+  for (const P of kqRead()) for (const sn of kqSentences(P)) for (const o of sn){ if (!o.r || !kqHasKanji(o.s) || seen.has(o.s)) continue; seen.set(o.s,{w:o.s, r:o.r, pid:P.id, sent:sn}); }
   return [...seen.values()];
 }
 function kqPick(){
-  const pool=kqPool(), st=rstore.get("kq",{}), t=today(); if (!pool.length) return [];
+  const pool=kqPool(), st=rstore.get("kq",{}), t=today(); if (!pool.length) return kqStory();
   const due=pool.filter(x=>st[x.w] && st[x.w].due<=t).sort((a,b)=>(st[a.w].box-st[b.w].box)||(st[a.w].due<st[b.w].due?-1:1));
-  const fresh=pool.filter(x=>!st[x.w]);
+  const unseen=pool.filter(x=>!st[x.w]), pid=(unseen[0]||{}).pid, fresh=unseen.filter(x=>x.pid===pid).sort(()=>Math.random()-.5);   // any new kanji from the newest story that still has one
   const later=pool.filter(x=>st[x.w] && st[x.w].due>t).sort((a,b)=>(st[a.w].box-st[b.w].box)||(st[a.w].due<st[b.w].due?-1:1));
   const pick=[]; const add=x=>{ if (pick.length<KQ_N && !pick.includes(x)) pick.push(x); };
-  due.slice(0,4).forEach(add); fresh.slice(0,Math.max(1,KQ_N-pick.length)).forEach(add); due.forEach(add); fresh.forEach(add); later.forEach(add);
-  // question type: kanji that are new or still shaky are "pick the reading"; kanji that are getting solid are "write it"; at least 3 reading questions for confidence
+  due.forEach(add); fresh.forEach(add); later.forEach(add);
+  // question type: kanji that are new or still shaky are "pick the reading"; kanji that are getting solid are "write it"
   const qs=pick.map(x=>{ const b=(st[x.w]||{}).box||0; return {...x, type:(b>=2 && kqWritable(x.w))?"write":"read"}; });
-  let reads=qs.filter(q=>q.type==="read").length; for (const q of qs){ if (reads>=3) break; if (q.type==="write"){ q.type="read"; reads++; } }
-  for (let i=qs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [qs[i],qs[j]]=[qs[j],qs[i]]; }
-  qs.sort((a,b)=>(a.type==="read"?0:1)-(b.type==="read"?0:1));   // easy start: reading questions first
   return qs;
 }
 function kqChoices(q){   // the right reading and two believable wrong ones
@@ -3241,8 +3244,8 @@ function kqRecord(w, r, ok){
 function renderKqCard(){
   const tx=$("kqCardTx"), btn=$("kqStart"); if (!tx) return; const d=rstore.get("kqDays",{})[today()], sk=kqStreak(), m=kqMastered();
   const extra=`${sk?` · 🔥 ${sk} day${sk>1?"s":""} in a row`:""}${m?` · 🏅 ${m} kanji mastered`:""}`;
-  if (d){ tx.innerHTML=`<b>Kanji Check ✔ ${d.score} pts</b>Done today${extra}. Play again for practice?`; btn.textContent="↻ Play again"; }
-  else { tx.innerHTML=`<b>Kanji Check</b>${KQ_N} quick questions${extra}`; btn.textContent="▶ Start"; }
+  if (d){ tx.innerHTML=`<b>Quiz ✔ ${d.score} pts</b>Done today${extra}. Play again for practice?`; btn.textContent="↻ Play again"; }
+  else { tx.innerHTML=`<b>Quiz</b>1 quick question${extra}`; btn.textContent="▶ Start"; }
 }
 // sounds: small tones made in the page, no files needed
 let kqAC=null;
@@ -3255,7 +3258,7 @@ function kqSay(t){ try{ speakNow(t,"ja-JP"); }catch(e){} }
 
 const kq={ qs:[], i:0, pts:0, combo:0, best:0, res:[], retry:[], practice:false, timer:null, t0:0, wb:null };
 function kqOpen(){
-  const qs=kqPick(); if (!qs.length){ rb("Read a story first, then the Kanji Check will have kanji for you!"); return; }
+  const qs=kqPick(); if (!qs.length){ rb("Read a story first, then the quiz opens!"); return; }
   kq.practice=!!rstore.get("kqDays",{})[today()]; Object.assign(kq,{qs, i:0, pts:0, combo:0, best:0, res:[], retry:[]});
   try{ stopShadow(); }catch(e){} $("kq").hidden=false; kqShow();
 }
@@ -3274,7 +3277,12 @@ function kqBonus(){ const used=(Date.now()-kq.t0)/1000; return used<KQ_SECS ? Ma
 function kqShow(){
   const q=kq.qs[kq.i], P=$("kqp"); if (!q){ kqEnd(); return; } try{ stopShadow(); }catch(e){}
   const again=q.again?`<div class="kqlabel">🔁 One more try! You missed this one before.</div>`:"";
-  if (q.type==="read"){
+  if (q.type==="story"){
+    P.innerHTML=kqHead()+`<div class="kqtime"><i id="kqBar"></i></div>${again}<div class="kqlabel">Think about the story you read.</div><div class="kqsent" lang="ja">${rubyHTML(q.q.q)}</div>
+      <div class="kqopts">${q.opts.map(i=>`<button type="button" data-r="${esc(q.q.opts[i])}" lang="ja">${rubyHTML(q.q.opts[i])}</button>`).join("")}</div>
+      <div class="kqrow"><button class="chip" id="kqIdk" type="button">🤔 I don't know</button></div><div class="kqmsg" id="kqMsg"></div>`;
+    P.querySelectorAll(".kqopts button").forEach(b=>b.onclick=()=>kqAnswer(b.dataset.r===q.r, b));
+  } else if (q.type==="read"){
     P.innerHTML=kqHead()+`<div class="kqtime"><i id="kqBar"></i></div>${again}<div class="kqlabel">How do you read the kanji in the box?</div><div class="kqsent" lang="ja">${kqSentHTML(q,"read")}</div>
       <div class="kqopts">${kqChoices(q).map(r=>`<button type="button" data-r="${esc(r)}" lang="ja">${esc(r)}</button>`).join("")}</div>
       <div class="kqrow"><button class="chip" id="kqIdk" type="button">🤔 I don't know</button></div><div class="kqmsg" id="kqMsg"></div>`;
@@ -3298,10 +3306,10 @@ function kqAnswer(ok, btn, idk){
     msg.textContent=["せいかい！ Great!","やったね！ Nice!","すごい！ Super!","かんぺき！ Perfect!"][Math.floor(Math.random()*4)]+(kq.combo>=3?` 🔥 ${kq.combo} in a row!`:"");
   } else {
     kq.combo=0; kqSnd.ng(); msg.className="kqmsg ng";
-    msg.innerHTML=(idk?"That's OK! Let's learn it: ":"Not this time. ")+`<span lang="ja" style="font-family:var(--model);font-size:24px">${esc(q.w)} ＝ ${esc(q.r)}</span> · It will come back so you can get it next time.`;
-    if (!q.again) kq.retry.push({...q, again:true, answered:false, type:"read"});   // once more at the end of today's quiz
+    msg.innerHTML=(idk?"That's OK! Let's learn it: ":"Not this time. ")+`<span lang="ja" style="font-family:var(--model);font-size:24px">${q.type==="story"?rubyHTML(q.r):esc(q.w)+" ＝ "+esc(q.r)}</span>${q.type==="story"?"":" · It will come back so you can get it next time."}`;
+    if (!q.again) kq.retry.push({...q, again:true, answered:false, type:q.type==="story"?"story":"read"});   // once more at the end of today's quiz
   }
-  if (!q.again && !kq.practice) kqRecord(q.w, q.r, ok);
+  if (!q.again && !kq.practice && q.type!=="story") kqRecord(q.w, q.r, ok);
   if (q.again && ok && !kq.practice){ const st=rstore.get("kq",{}); if (st[q.w]) { st[q.w].fixed=today(); rstore.set("kq",st); } }
   kq.res[kq.i]=ok; kqSay(q.w===q.r?q.r:q.r);
   if (kq.i===kq.qs.length-1 && kq.retry.length){ kq.qs=kq.qs.concat(kq.retry); kq.retry=[]; }
@@ -3337,10 +3345,10 @@ function kqBoard(q){
   draw();
 }
 function kqEnd(){
-  clearInterval(kq.timer); const first=kq.res.slice(0,Math.min(KQ_N,kq.res.length)); const right=first.filter(Boolean).length, total=first.length;
+  clearInterval(kq.timer); const first=kq.res.slice(0,Math.min(KQ_N,kq.res.length)); const right=first.filter(Boolean).length, total=first.length, near=right>=Math.max(1,total-1);   /* a single wrong answer is not "almost all right" */
   if (!kq.practice){ const d=rstore.get("kqDays",{}); d[today()]={score:kq.pts, right, total}; rstore.set("kqDays",d); try{ markDay("kanji"); }catch(e){} }
-  const stars=right===total?3:right>=total-1?2:right>=Math.ceil(total/2)?1:0, sk=kqStreak(), m=kqMastered();
-  const title=right===total?"PERFECT! 🎉":right>=total-1?"Great job! 🌟":right>0?"Good try! 💪":"Keep going! 🐼";
+  const stars=right===total?3:near?2:right>=Math.ceil(total/2)?1:0, sk=kqStreak(), m=kqMastered();
+  const title=right===total?"PERFECT! 🎉":near?"Great job! 🌟":right>0?"Good try! 💪":"Keep going! 🐼";
   const st=rstore.get("kq",{}), weak=Object.entries(st).filter(([w,x])=>x.wrong>0 && x.box<3).map(([w,x])=>w).slice(0,8);
   $("kqp").innerHTML=`<div class="kqend"><div class="big">${title}</div><div class="stars">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div>
     <div class="st"><span>✅ ${right} / ${total}</span><span>🏆 ${kq.pts} pts</span><span>🔥 best combo ${kq.best}</span>${sk&&!kq.practice?`<span>📅 ${sk} day${sk>1?"s":""} in a row</span>`:""}<span>🏅 ${m} kanji mastered</span></div>
@@ -3349,7 +3357,7 @@ function kqEnd(){
     <div class="kqrow"><button class="chip go" id="kqDone" type="button">Done</button></div></div>`;
   $("kqDone").onclick=kqClose;
   if (right===total){ kqSnd.win(); kqConfetti(); try{ cheer("Perfect! All right!"); }catch(e){} } else { kqSnd.ok(); try{ cheer(right>0?"Good job! The ones you missed will come back to help you remember.":"Nice try! You will see these again soon."); }catch(e){} }
-  if (!kq.practice && right>=total-1){ const d=pdata(); d.stars=(d.stars||0)+1; savep(d); renderStars(); }
+  if (!kq.practice && near){ const d=pdata(); d.stars=(d.stars||0)+1; savep(d); renderStars(); }
 }
 $("kqStart").onclick=kqOpen;
 renderKqCard();
@@ -3358,7 +3366,7 @@ renderKqCard();
 function storyStarred(p){ try{ const all=storyWords(p).filter(k=>k[6]!=="kata" && !isQ(k)), done=pdata().done||{}; const n=all.filter(k=>done[k[0]]).length; return all.length>0 && n>=Math.min(WORDS_PER_DAY, all.length); }catch(e){ return false; } }   /* a day's worth of this story's words already have their star */
 function storyStatus(p){
   const sess=rstore.get("sess."+p.id,[]), qa=rstore.get("qa."+p.id,{});
-  const read=sess.length>0, qs=(p.qs||[]).length>0 && p.qs.every((q,i)=>i in qa), ws=rstore.get("wset."+p.id,null),
+  const read=sess.length>0, qs=(p.qs||[]).length>0 && dayQs(p).every(i=>i in qa), ws=rstore.get("wset."+p.id,null),
     wrote=!!qa.wrote || qa.write===true || !!rstore.get("wdone."+p.id,false) || (!!ws && (!!ws.done || ws.start>0)) || storyStarred(p);   /* ✏️ = a set of the story's words finished on the Write tab (any day), or the story answer written */
   const n=(read?1:0)+(qs?1:0)+(wrote?1:0), last=sess.length?sess[sess.length-1].date:null;
   return {read,qs,wrote,n,blue:sess.some(x=>x.blue||x.pass),date:last,st:n===3?"done":n>0?"part":"new"};
@@ -3442,7 +3450,7 @@ function loadPassage(id){ try{ showArt(id); }catch(e){}
   const sessions = rstore.get("sess."+rp.id, []);
   const day = sessions.length ? 2 : 1;   /* one story a day: read, then questions, then writing, all today */
   setStartLabel();
-  $("plan").textContent = "Today's story · ① Macha reads, then you read → ② 3 questions → ③ write";
+  $("plan").textContent = "Today's story · ① Macha reads, then you read → ② 1 question → ③ write → ④ 1 quiz";
   const qaNow=rstore.get("qa."+rp.id,{}), wrNow=rstore.get("wr."+rp.id,null);
   const showQ = sessions.length>0 || Object.keys(qaNow).length>0;                                                   /* questions already started: keep them open */
   const showW = !!qaNow.wrote || !!(wrNow && ((Array.isArray(wrNow.s) && wrNow.s.length) || (Array.isArray(wrNow.cells) && wrNow.cells.length))) || (showQ && allAnswered());   /* the written answer never disappears */
@@ -3798,7 +3806,9 @@ function finishRead(){
   if (Math.min(sessions.length,3)>=3 || allAnswered()) openWrite();
   renderReport();
 };
-function allAnswered(){ const a=rstore.get("qa."+rp.id,{}); return rp.qs.every((q,i)=>i in a); }
+/* one question a day: the last one, which needs the story read to the end. The first one is kept for the quiz. */
+const dayQs=p=>{ const n=(p.qs||[]).length; return n?[n-1]:[]; };
+function allAnswered(){ const a=rstore.get("qa."+rp.id,{}); return dayQs(rp).every(i=>i in a); }
 function openWrite(){ const w=$("writeQ"); if (!w.hidden) return; $("wfeedback").hidden=true; w.hidden=false; wbLoad(); wreadSetup(); }
 function giveStar(){ const d=pdata(); d.stars=(d.stars||0)+1; savep(d); renderStars(); const p=$("pop"); p.classList.remove("on"); void p.offsetWidth; p.classList.add("on"); }
 
@@ -3966,10 +3976,10 @@ function renderQuestions(){
   stopQListen();
   const box=$("qlist"); box.innerHTML="";
   const answered=rstore.get("qa."+rp.id,{}), readOK=rstore.get("qread."+rp.id,{});
-  rp.qs.forEach((q,qi)=>{
+  dayQs(rp).forEach(qi=>{ const q=rp.qs[qi];
     const toks=qTokens(q.q), chk=toks.filter(o=>o.kanji||o.kana);
     const d=document.createElement("div"); d.className="q";
-    d.innerHTML=`<div class="qt">${qi+1}. ${toks.map(o=>`<span class="qw" data-i="${o.i}">${o.ruby?`<span class="qk" data-r="${esc(o.r)}">${esc(o.s)}</span>`:esc(o.s)}</span>`).join("")}</div><div class="qread"><button type="button" class="chip go qmic">🎤 Read the question</button><span class="qmsg"></span></div><div class="opts"></div><div class="why" hidden></div>`;
+    d.innerHTML=`<div class="qt">${toks.map(o=>`<span class="qw" data-i="${o.i}">${o.ruby?`<span class="qk" data-r="${esc(o.r)}">${esc(o.s)}</span>`:esc(o.s)}</span>`).join("")}</div><div class="qread"><button type="button" class="chip go qmic">🎤 Read the question</button><span class="qmsg"></span></div><div class="opts"></div><div class="why" hidden></div>`;
     const ob=d.querySelector(".opts"), why=d.querySelector(".why"), mic=d.querySelector(".qmic"), msg=d.querySelector(".qmsg"), spans=[...d.querySelectorAll(".qw")];
     let tries=0;
     const isOpen=()=> !SR || !chk.length || !!rstore.get("qread."+rp.id,{})[qi];
@@ -4278,7 +4288,7 @@ function gWireCode(){
   const b=$("gCodeGo"); if (b) b.onclick=go; const i=$("gCodeIn"); if (i) i.onkeydown=e=>{ if (e.key==="Enter") go(); };
 }
 function gWelcomeIn(kind){ try{ const nx=kind==="trial" ? gNextStory() : null; if (nx){ rstore.set("lastP",nx.id); renderPassageList(); loadPassage(nx.id); showQuiz(); } window.scrollTo(0,0); }catch(e){}   // the trial starts on a new story, not on the free one again
-  try{ rb(kind==="trial" ? "Welcome! Today you get my full 20-minute lesson. Tap ▶ Start 20 min!" : "Welcome to Animal Sensei! Let's read a little every day. 継続は力なり!"); }catch(e){} }
+  try{ rb(kind==="trial" ? "Welcome! Today you get my full 15-minute lesson. Tap the big green START button!" : "Welcome to Animal Sensei! Let's read a little every day. 継続は力なり!"); }catch(e){} }
 
 function gStoryName(id){ const p=PASSAGES.find(x=>x.id===id); return p ? esc(p.title.replace(/\s*\(Grade \d\)\s*$/,"")) : ""; }
 function gLevelBtns(){ return [1,2,3,4,5,6].map(n=>GATE.levels.includes(n)
@@ -4303,7 +4313,7 @@ function gWelcome(){
   $("gate").querySelectorAll(".glv button[data-lv]").forEach(b=>b.onclick=()=>gEnterFree(+b.dataset.lv));
   $("gHave").onclick=()=>{ $("gHaveBox").hidden=false; try{ $("gCodeIn").focus(); }catch(e){} }; gWireCode();
 }
-// 2) the free lesson: one story, Macha reads → the child reads aloud → 3 questions
+// 2) the free lesson: one story, Macha reads → the child reads aloud → 1 question
 function gEnterFree(level, quiet){
   const g=lsGet("as.gate",null)||{}; g.free=level; g.t=g.t||Date.now(); lsSet("as.gate",g); gate.free=level;
   who=0; store.set("pq.who",0); if (!profiles[0]) profiles[0]={name:"Player 1"}; profiles[0].grade=level; store.set("pq.profiles",profiles);
@@ -4360,7 +4370,7 @@ function gPlans(blocking, fromCTA){
 // the thin bar at the top
 function gBar(){
   const bar=$("gbar"); if (!gateActive){ bar.hidden=true; return; } const s=gState();
-  if (gate.free){ bar.innerHTML=`<span>🎁 無料レッスン Free lesson</span><span>① 🐼 きく Listen → ② 🎤 よむ Read aloud → ③ ❓ クイズ 3 questions</span><span class="sp"></span><button type="button" id="gbarBtn">続きをやる ▶</button>`; bar.hidden=false; $("gbarBtn").onclick=gCTA; return; }
+  if (gate.free){ bar.innerHTML=`<span>🎁 無料レッスン Free lesson</span><span>① 🐼 きく Listen → ② 🎤 よむ Read aloud → ③ ❓ クイズ 1 question</span><span class="sp"></span><button type="button" id="gbarBtn">続きをやる ▶</button>`; bar.hidden=false; $("gbarBtn").onclick=gCTA; return; }
   if (s==="trial"){ bar.innerHTML=`<span>🎁 1日体験 · フルレッスン Full lesson, today</span><span class="sp"></span><button type="button" id="gbarBtn">明日の予告 ▶</button>`; bar.hidden=false; $("gbarBtn").onclick=()=>gPlans(false); return; }
   if (s==="pass"){ const left=Math.ceil((gAccess().until-Date.now())/86400000); if (left<=7){ bar.innerHTML=`<span>パスはあと ${left} 日です。継続は力なり！</span><span class="sp"></span><button type="button" id="gbarBtn">パスを続ける ▶</button>`; bar.hidden=false; $("gbarBtn").onclick=()=>gPlans(false); return; } }
   bar.hidden=true;
