@@ -94,7 +94,7 @@ $("calBox").addEventListener("click",e=>{ const b=e.target.closest("button"); if
 // ---- the window
 const sky={ n:0, g:1, cam:null, to:null, from:null, t0:0, sel:-1, far:false, raf:0, drop:null, img:{}, spr:null, drag:null };
 const skyStill=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-function skyLoad(){ for (const [k,f] of [["land","land.jpg"],["fig","figures.webp"],["friends","friends.webp"],["faces","faces.webp"],["grain","crayon.png"]]) if (!sky.img[k]){ const im=new Image(); im.onload=()=>{ im.ok=true; skyAsk(); }; im.onerror=()=>{ delete sky.img[k]; }; im.src="sky/"+f+"?v="+APP_VER; sky.img[k]=im; } }
+function skyLoad(){ for (const [k,f] of [["land","land.jpg"],["fig","figures.webp"],["friends","friends.webp"],["faces","faces.webp"],["grain","crayon.png"]]) if (!sky.img[k] || sky.img[k].bad){ const im=new Image(); im.onload=()=>{ im.ok=true; skyAsk(); }; im.onerror=()=>{ im.bad=true; }; im.src="sky/"+f+"?v="+APP_VER; sky.img[k]=im; } }
 function skySprite(){   // light, not crayon: the glow of a star, and the rays that flash out of it
   const mk=f=>{ const c=document.createElement("canvas"), S=c.width=c.height=256, x=c.getContext("2d"); x.globalCompositeOperation="lighter"; x.translate(S/2,S/2); f(x,S/2); return c; };
   const ball=(x,h,...st)=>{ const q=x.createRadialGradient(0,0,0,0,0,h); st.forEach(([o,c])=>q.addColorStop(o,c)); x.fillStyle=q; x.fillRect(-h,-h,h*2,h*2); };
