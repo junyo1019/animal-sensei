@@ -41,9 +41,10 @@ rt{font-size:.45em;color:var(--mut)}
 .save p{margin:0;flex:1 1 260px;font-size:15px}
 .small{font-size:13px;color:var(--mut);margin-top:24px}
 @media(max-width:600px){.ctl{grid-template-columns:1fr 1fr}#rec{grid-column:1/-1;order:-1}}
+body.spk2 header,body.spk2 .hd{background:#f6e3ef}#spk{font-weight:700}
 </style></head><body>
 <header><h1>マチャの声 録音スタジオ</h1>
-<span class="hd"><label>やり方 <select id="mode"><option value="whole">★ 新しい録音（短い文・7日分）</option><option value="short">前の録音：みじかく まねっこ</option><option value="macha">前の録音：文で まねっこ</option><option value="read">前の録音：自分で読む</option></select></label> <label>日にち <select id="day"></select></label></span></header>
+<span class="hd"><label>だれの声 <select id="spk"><option value="">下の子</option><option value="b">上の子</option></select></label> <label>やり方 <select id="mode"><option value="whole">★ 新しい録音（短い文・7日分）</option><option value="short">前の録音：みじかく まねっこ</option><option value="macha">前の録音：文で まねっこ</option><option value="read">前の録音：自分で読む</option></select></label> <label>日にち <select id="day"></select></label></span></header>
 <main>
 <div class="top"><span id="pos"></span><span><span id="mic">マイク：「録音」をおすとつながります</span> <select id="micSel" hidden aria-label="マイクをえらぶ"></select></span></div>
 <div class="card"><div class="grp" id="grp"></div><p class="sent" id="sent">よみこみ中…</p></div>
@@ -86,10 +87,11 @@ function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
 // ---- view
 const rubyHTML=r=>r.map(x=>typeof x==="string"?esc(x):`<ruby>${esc(x[0])}<rt>${esc(x[1])}</rt></ruby>`).join("");
 function show(){const s=list[k];if(!s)return;$("grp").textContent=s.group;$("sent").innerHTML=rubyHTML(s.ruby);
- $("pos").textContent=`${day}日目 ・ ${k+1} / ${list.length}`;$("prev").disabled=k===0;$("next").disabled=k===list.length-1;$("play").disabled=!have.has(s.id);
- $("dots").innerHTML=list.map((x,i)=>`<b data-i="${i}" class="${have.has(x.id)?"ok":""} ${i===k?"cur":""}">${i+1}</b>`).join("");
- const done=list.filter(x=>have.has(x.id)).length;$("saveInfo").textContent=done===list.length?"この日の文は全部録れました！「この日の分を保存」をおして、できたzipをGoogleドライブとパソコンに入れてください。":`この日は ${done} / ${list.length} 文 録れています。全部録ったら保存してください。`}
+ $("pos").textContent=`${day}日目 ・ ${k+1} / ${list.length}`;$("prev").disabled=k===0;$("next").disabled=k===list.length-1;$("play").disabled=!have.has(K(s.id));
+ $("dots").innerHTML=list.map((x,i)=>`<b data-i="${i}" class="${have.has(K(x.id))?"ok":""} ${i===k?"cur":""}">${i+1}</b>`).join("");
+ const done=list.filter(x=>have.has(K(x.id))).length;$("saveInfo").textContent=done===list.length?"この日の文は全部録れました！「この日の分を保存」をおして、できたzipをGoogleドライブとパソコンに入れてください。":`この日は ${done} / ${list.length} 文 録れています。全部録ったら保存してください。`}
 let mode="whole",DATA={},aud=null,heard=0,quiet=0,target="child",prompts=new Set();
+let spk="";try{spk=localStorage.getItem("macha-spk")||""}catch(e){}const K=id=>spk?spk+":"+id:id;
 try{mode=localStorage.getItem("macha-mode2")||"whole"}catch(e){}try{const q=new URLSearchParams(location.search).get("mode");if(q)mode=q}catch(e){}
 const mane=()=>mode!=="read";
 const PM=()=>mode==="short"||mode==="whole";
@@ -101,8 +103,8 @@ function hint(){const s=list[k];let t;
  $("msg").textContent=t;$("rec").textContent=recOn&&target==="child"?"■ 止める":(mane()?"● 聞いてまねする":"● 録音");
  $("model").hidden=!PM();$("model").textContent=recOn&&target==="prompt"?"■ お手本を止める":(s&&prompts.has(s.id)?"👨 お手本を録り直す":"👨 お手本を録る");
  $("listen").hidden=!(mode==="macha"||(PM()&&s&&prompts.has(s.id)))}
-function setDay(d){day=d;list=S.filter(s=>s.day===d);k=Math.max(0,list.findIndex(s=>!have.has(s.id)));show();hint()}
-function setMode(m){mode=m;try{localStorage.setItem("macha-mode2",m)}catch(e){}S=DATA[m==="short"?"short":m==="whole"?"whole":"full"]||[];days=[...new Set(S.map(s=>s.day))];$("day").innerHTML=days.map(d=>{const g=[...new Set(S.filter(s=>s.day===d).map(s=>s.group))].join("・");return`<option value="${d}">${d}日目 ${esc(g)}</option>`}).join("");if(!days.includes(day))day=days.find(d=>S.some(s=>s.day===d&&!have.has(s.id)))||days[0];$("day").value=day;setDay(day)}
+function setDay(d){day=d;list=S.filter(s=>s.day===d);k=Math.max(0,list.findIndex(s=>!have.has(K(s.id))));show();hint()}
+function setMode(m){mode=m;try{localStorage.setItem("macha-mode2",m)}catch(e){}S=DATA[m==="short"?"short":m==="whole"?"whole":"full"]||[];days=[...new Set(S.map(s=>s.day))];$("day").innerHTML=days.map(d=>{const g=[...new Set(S.filter(s=>s.day===d).map(s=>s.group))].join("・");return`<option value="${d}">${d}日目 ${esc(g)}</option>`}).join("");if(!days.includes(day))day=days.find(d=>S.some(s=>s.day===d&&!have.has(K(s.id))))||days[0];$("day").value=day;setDay(day)}
 // ---- mic
 let want="";try{want=localStorage.getItem("macha-mic")||""}catch(e){}
 const cons=id=>({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1,...(id?{deviceId:{exact:id}}:{})}});
@@ -131,22 +133,22 @@ async function stopRec(){const t=target;recOn=false;$("rec").classList.remove("o
  const n=chunks.reduce((a,c)=>a+c.length,0);if(n<rate*.6){hint();$("msg").textContent="短すぎました。もう一度録ってね。";return}
  const all=new Float32Array(n);let p=0;for(const c of chunks){all.set(c,p);p+=c.length}
  const s=list[k];if(t==="prompt"){await put("p:"+s.id,{pcm:all,rate,dev,at:new Date().toString()});prompts.add(s.id);hint();$("msg").textContent="お手本が録れました！ つぎに 子どもが「● 聞いてまねする」をおしてね。";return}
- await put(s.id,{pcm:all,rate,dev,at:new Date().toString()});have.add(s.id);show();hint();$("msg").textContent="録れました！「自分の声を聞く」でたしかめて、よければ「つぎ」へ。"}
+ await put(K(s.id),{pcm:all,rate,dev,at:new Date().toString()});have.add(K(s.id));show();hint();$("msg").textContent="録れました！「自分の声を聞く」でたしかめて、よければ「つぎ」へ。"}
 async function toggle(){if(recOn){if(target==="child")stopRec();return}
  if(!await mic())return;if(ctx.state==="suspended")await ctx.resume();
  if(mode==="macha"||(PM()&&prompts.has(list[k].id))){$("rec").disabled=$("model").disabled=true;const ok=await playPrompt();$("rec").disabled=$("model").disabled=false;if(!ok&&mode==="macha"){$("msg").textContent="マチャの声が出ませんでした。もう一度おしてね。";return}await new Promise(r=>setTimeout(r,250))}
  startRec("child")}
 async function toggleModel(){if(recOn){if(target==="prompt")stopRec();return}if(!await mic())return;if(ctx.state==="suspended")await ctx.resume();startRec("prompt")}
-async function play(){const s=list[k];const t=await get(s.id);if(!t)return;if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});
+async function play(){const s=list[k];const t=await get(K(s.id));if(!t)return;if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});
  if(ctx.state==="suspended")await ctx.resume();loud(t)}
 async function save(){const files=[],rows=["id|text|kana"],prow=["id|text|kana"];
- for(const s of list){const t=await get(s.id);if(t){files.push({name:`wavs/${s.id}.wav`,data:wav(t.pcm,t.rate)});rows.push(`${s.id}|${s.text}|${s.kana}`)}
+ for(const s of list){const t=await get(K(s.id));if(t){files.push({name:`wavs/${s.id}.wav`,data:wav(t.pcm,t.rate)});rows.push(`${s.id}|${s.text}|${s.kana}`)}
   const q=await get("p:"+s.id);if(q){files.push({name:`prompts/${s.id}.wav`,data:wav(q.pcm,q.rate)});prow.push(`${s.id}|${s.text}|${s.kana}`)}}
  if(!files.length){$("msg").textContent="まだ録音がありません。";return}
  const enc=new TextEncoder();files.push({name:"metadata.csv",data:enc.encode(rows.join("\n")+"\n")});if(prow.length>1)files.push({name:"prompts.csv",data:enc.encode(prow.join("\n")+"\n")});
  files.push({name:"info.json",data:enc.encode(JSON.stringify({day,mode,count:rows.length-1,prompts:prow.length-1,sampleRate:rate,bits:24,device:dev,savedAt:new Date().toString(),userAgent:navigator.userAgent},null,1))});
  const d=new Date(),ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
- const a=document.createElement("a");a.href=URL.createObjectURL(zip(files));a.download=`macha-voice-${mode==="whole"?"whole-":PM()?"short-":""}day${String(day).padStart(2,"0")}-${ds}.zip`;document.body.appendChild(a);a.click();a.remove();
+ const a=document.createElement("a");a.href=URL.createObjectURL(zip(files));a.download=`macha-voice-${spk?"voice2-":""}${mode==="whole"?"whole-":PM()?"short-":""}day${String(day).padStart(2,"0")}-${ds}.zip`;document.body.appendChild(a);a.click();a.remove();
  $("msg").textContent="保存しました。ファイルアプリの「ダウンロード」に入っています。"}
 $("rec").onclick=toggle;$("model").onclick=toggleModel;$("listen").onclick=async()=>{if(recOn)return;if(!await mic())return;if(ctx.state==="suspended")await ctx.resume();await playPrompt();hint()};$("mode").onchange=e=>{if(!recOn)setMode(e.target.value)};$("play").onclick=play;$("save").onclick=save;
 $("prev").onclick=()=>{if(k>0&&!recOn){k--;show();hint()}};$("next").onclick=()=>{if(k<list.length-1&&!recOn){k++;show();hint()}};
@@ -157,7 +159,9 @@ try{navigator.mediaDevices.addEventListener("devicechange",async()=>{if(!stream|
 (async()=>{db=await open();try{(await keys()||[]).forEach(x=>{if(!String(x).startsWith("p:"))have.add(x)})}catch(e){}
  try{(await keys()||[]).forEach(x=>{if(String(x).startsWith("p:"))prompts.add(String(x).slice(2))})}catch(e){}
  try{const [a,b,c]=await Promise.all(["sentences.json","short.json","whole.json"].map(f=>fetch(f,{cache:"no-store"}).then(r=>r.json())));DATA={full:a,short:b,whole:c}}catch(e){$("sent").textContent="文が読みこめませんでした。";return}
- if(!["whole","short","macha","read"].includes(mode))mode="whole";$("mode").value=mode;day=0;setMode(mode)})();
+ if(!["whole","short","macha","read"].includes(mode))mode="whole";$("mode").value=mode;$("spk").value=spk;spkLook();day=0;setMode(mode)})();
+function spkLook(){document.body.classList.toggle("spk2",!!spk)}
+$("spk").onchange=e=>{if(recOn)return;spk=e.target.value;try{localStorage.setItem("macha-spk",spk)}catch(x){}spkLook();setDay(day)};
 }
 </script>
 </body></html>
