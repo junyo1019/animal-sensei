@@ -1350,7 +1350,7 @@ function micResume(tok){ if (!micHold || tok!==micHoldTok) return; micHold=false
 // iPad and iPhone stay silent, with no error, until speak() has been called once directly inside a tap. Macha's reading reaches the device voice
 // only after a recorded sentence or a download, which is too late to count as a tap, so the first tap on the page opens the device voice here.
 /* VOICE-LOG: a small tag that opens a record of what the voice did, to find out why an iPad goes silent. Remove once that is known. */
-const VLOG=[], VTAG="記録4"; let vT0=0, vOpen=false;
+const VLOG=[], VTAG="記録5"; let vT0=0, vOpen=false;
 function vlog(m){ if (!vT0) vT0=Date.now(); VLOG.push(((Date.now()-vT0)/1000).toFixed(1)+" "+m); if (VLOG.length>200) VLOG.shift(); vdraw(); }
 function vdraw(){ let b=document.getElementById("vlog"); if (!b){ if (!document.body) return; b=document.createElement("div"); b.id="vlog"; b.style="position:fixed;left:6px;bottom:6px;z-index:50;font:12px/1.35 monospace;color:#111;text-align:left";
     b.innerHTML='<div id="vbox" hidden style="width:330px;max-width:92vw;background:#fffbe6;border:2px solid #333;border-radius:8px;padding:8px;margin-bottom:4px;white-space:pre-wrap"><div id="vhead"></div><button id="vbtn" style="font-size:16px;padding:8px 12px;margin:6px 0;background:#ffd94a;border:1px solid #333;border-radius:8px;color:#111">声のテスト</button><div id="vbody"></div></div><button id="vtag" style="font-size:11px;padding:3px 8px;background:#fffbe6;border:1px solid #bbb;border-radius:10px;color:#666;opacity:.8">'+VTAG+'</button>'; document.body.append(b);
@@ -3517,7 +3517,7 @@ function autoRead(){
   if (!rp || $("readTab").hidden || reading || (wcReady() && wcPending())) return;   /* word cards first */
   const key="auto."+rp.id; if (rstore.get(key,null)===today()) return;
   clearTimeout(autoTimer);
-  autoTimer=setTimeout(()=>{ if (!autoArmed || $("readTab").hidden || reading || (wcReady() && wcPending())) return; rstore.set(key,today()); $("shadow").click(); }, 700);
+  autoTimer=setTimeout(()=>{ if (!autoArmed || $("readTab").hidden || reading || shadowOn || (wcReady() && wcPending())) return; rstore.set(key,today()); $("shadow").click(); }, 700);
 }
 
 const smallKana=h=>h.replace(/[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ]/g,c=>`<span class="sk">${c}</span>`);
@@ -3563,7 +3563,7 @@ function loadPassage(id){ try{ showArt(id); }catch(e){}
   if (showQ) renderQuestions();
   if (showW){ $("wfeedback").hidden=true; wbLoad(); wreadSetup(); }
   rb(day===1 ? "New story! Listen to me first, then you read it." : `Welcome back! Last time: ${fmtSess(sessions[sessions.length-1])}. Let's beat it.`);
-  try{ if (cv.ok && VOICE_URL && navigator.onLine!==false) shadowSplit().slice(0,3).forEach(sn=>cv.get(sayText(sn)).catch(()=>{})); }catch(e){}   // get the first sentences of Macha's voice ready
+  try{ if (cv.ok && navigator.onLine!==false) shadowSplit().slice(0,3).forEach(sn=>cv.get(sayText(sn)).catch(()=>{})); }catch(e){}   // get the first sentences of Macha's voice ready
   autoRead();
   renderReport();
 }
@@ -3662,10 +3662,9 @@ let shadowK=0, shadowPaused=false, shadowOn=false, shadowSents=[];
 const NUM_KANJI=/^[一二三四五六七八九十百千何]/, SAY_KANA=new Set(["日本","入ろう","帰り","長","拾いました","拾い","町"]);   // words a voice may read another way (にっぽん, にゅうろう)
 function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.length===1 || NUM_KANJI.test(o.s) || SAY_KANA.has(o.s) || (/^入/.test(o.s) && /^はい/.test(o.r))) ? o.r : o.s; /* 入る is はいる here, but a voice may say いる */ }).join("").replace(/　$/,"。").replace(/\s+/g,""); }   // a left-out 。 is still spoken as a sentence end
 // ---- Macha's story voice: natural neural speech from Animal Sensei's own voice service (MeloTTS on Cloudflare Workers AI; MIT license, no credit line needed).
-// Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
-const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
+// Each sentence is a recording in voice/. (The cloud voice that used to read the others ended on 2026-11-20.)
 // Macha's voice: a child's voice made from the family's own recordings (no outside voice, no credit needed). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261229h"; const VOICE_DIR="voice/";
+const APP_VER="20261229i"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
@@ -3690,10 +3689,10 @@ const cv={ kid:true /* Macha always reads in the kid voice */, speed:(()=>{ cons
   fresh(){ voiceMode(); /* called from a tap: if the sound engine is not running (iPad stops it after the mic was used), throw it away and make a new one */
     if (!this.ok) return; try{ if (this.ctx && this.ctx.state!=="running"){ this.stop(); const old=this.ctx; this.ctx=null; try{ old.close(); }catch(e){} } }catch(e){} this.unlock(); },
   get(text){   // one download per sentence, kept for this visit
-    if (!this.clips.has(text)){ const p=(async()=>{ const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),12000);
+    if (!this.clips.has(text)){ const p=(async()=>{ const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),8000);
         try{ let nat=false, r=null;
           try{ r=await fetch(VOICE_DIR+(await voiceKey(text))+".mp3?v="+APP_VER,{signal:ctl.signal}); nat=r.ok && !/text\/html/i.test(r.headers.get("content-type")||""); }catch(e){ if (ctl.signal.aborted) throw e; }   /* Macha's recorded voice first (the daughter's voice), made ahead for every story sentence */
-          if (!nat) r=await fetch(VOICE_URL+"?t="+encodeURIComponent(text),{signal:ctl.signal}); if (!r.ok) throw new Error("voice "+r.status); const ab=await r.arrayBuffer(); if (!this.ctx) this.unlock();
+          if (!nat) throw new Error("no recording"); const ab=await r.arrayBuffer(); if (!this.ctx) this.unlock();
           const raw=await new Promise((res,rej)=>{ const t2=setTimeout(()=>rej(new Error("decode timeout")),6000); this.ctx.decodeAudioData(ab,b=>{ clearTimeout(t2); res(b); },e=>{ clearTimeout(t2); rej(e); }); });
           return {raw, v:{}, nat}; } finally{ clearTimeout(to); } })();
       p.catch(()=>this.clips.delete(text)); this.clips.set(text,p); }
@@ -3723,49 +3722,54 @@ function shadowFinish(){ shadowClear(); shadowOn=false; $("pauseRead").hidden=tr
   try{ if (rp && shadowFor===rp.id && shadowSents.length && shadowSeen.size>=shadowSents.length) rstore.set("listened."+rp.id,true); }catch(e){}   /* every sentence was played: the story is unlocked */
   setStartLabel();
   rb(machaLocked() ? "Tap 🐼 Macha reads first and listen to the whole story." : "Your turn! Tap 🎤 Start reading and read it all by yourself."); }
-function speakFrom(k){
+// Macha reads line by line. Each line tries, in order: the recording (Web Audio), the same recording in a plain audio player, the device's own voice,
+// and at last a quiet line that stays lit long enough to read together. Every step has a time limit, so the reading always reaches the end.
+let voiceDead=false;   /* the device's own voice stayed silent on this visit: do not wait for it again */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function speakFrom(k){
   const sents=shadowSents; if (!sents[k]) return;
-  if (cv.ok && VOICE_URL && navigator.onLine!==false) cloudSpeakFrom(k); else deviceSpeakFrom(k);
-}
-async function cloudSpeakFrom(k){
-  const sents=shadowSents; hushDevice(); cv.fresh(); cv.stop(); const my=cv.token; shadowLight(k);
+  hushDevice(); cv.fresh(); cv.stop(); const my=cv.token, live=()=>my===cv.token && shadowOn && !shadowPaused && shadowSents===sents;
   for (let j=k;j<sents.length;j++){
+    const text=sayText(sents[j]); shadowLight(j);
     for (let a=1;a<=2;a++) if (sents[j+a]) cv.get(sayText(sents[j+a])).catch(()=>{});   // fetch the next sentences while this one plays, so there is no gap
-    let buf=null; try{ buf=await cv.get(sayText(sents[j])); }catch(e){}
-    if (my!==cv.token || !shadowOn || shadowPaused) return;
-    if (buf && cv.ctx.state!=="running"){ try{ await Promise.race([cv.ctx.resume(), new Promise(r=>setTimeout(r,1200))]); }catch(e){} }   /* never wait forever for a sleeping sound engine */
-    if (my!==cv.token || !shadowOn || shadowPaused) return;
-    vlog("line "+(j+1)+(buf?" recorded":" no recording")+" snd="+(cv.ctx?cv.ctx.state:"-")); if (!buf || cv.ctx.state!=="running"){ deviceSpeakFrom(j); return; }   // no connection or no sound allowed yet: the device voice takes over from here
-    shadowLight(j); const how=await cv.playBuffer(buf); vlog("  played "+(how||"ok"));
-    if (my!==cv.token || !shadowOn || shadowPaused) return;
-    if (how==="stall"){ deviceSpeakFrom(j); return; }
+    let ok=await recordedLine(text,live); vlog("line "+(j+1)+" recording: "+(ok||"none")+" snd="+(cv.ctx?cv.ctx.state:"-")); if (!live()) return;
+    if (!ok && !voiceDead){ for (let t=0;t<2 && !ok && live();t++) ok=await deviceLine(text,t); if (!live()) return; if (!ok) voiceDead=true; }
+    if (!ok){ rb("Read this line out loud together! I'll wait. 🐼"); await wait(Math.min(9000,1200+text.length*230)); if (!live()) return; }
+    if (sents[j+1]) await wait(60); if (!live()) return;
   }
   shadowFinish();
 }
-function deviceSpeakFrom(k){   // the device's own voice, for sentences without a recording: one sentence at a time, so a voice that is cut off or goes silent never ends the whole reading
-  const sents=shadowSents; if (!sents[k]) return; if (!("speechSynthesis" in window)){ shadowFinish(); return; }
-  loadVoices(); cv.stop(); hushDevice();
-  const my=cv.token, live=()=>my===cv.token && shadowOn && !shadowPaused && shadowSents===sents;
-  const one=(j,tries)=>{
-    if (!live()) return; if (!sents[j]){ shadowFinish(); return; }
-    const text=sayText(sents[j]), rate=Math.max(0.5,0.95/cv.speed), u=new SpeechSynthesisUtterance(text), v=tries?null:jaVoice(); u.lang="ja-JP"; u.rate=rate; u.pitch=MACHA_PITCH; if (v) u.voice=v;
-    /* no sound the first time: let the iPad pick its own Japanese voice and put the recorded-voice player to sleep; the next time also give the sound setting back to the iPad */
-    if (tries){ try{ if (cv.ctx && cv.ctx.state==="running") cv.ctx.suspend(); }catch(e){} } if (tries>1) audioMode("auto");
-    vlog("say "+(j+1)+" try"+tries+" voice="+(v?v.name:"-")+" snd="+(cv.ctx?cv.ctx.state:"-"));
-    let done=false, t0=0, tStart=0, tMax=0;
-    const fin=why=>{ if (done) return; done=true; vlog("  "+(j+1)+" "+why+(t0?" "+(Date.now()-t0)+"ms":" not started")); clearTimeout(tStart); clearTimeout(tMax); if (!live()) return;
-      const cut=why==="error" || why==="silent" || (why==="end" && t0 && Date.now()-t0<text.length*70);   /* ended far too early: another voice cut in */
-      if (!cut){ setTimeout(()=>one(j+1,0),60); return; }
-      if (tries<2){ let n=0; const again=()=>{ if (!live()) return; if (speechSynthesis.speaking && n++<20){ setTimeout(again,400); return; } one(j,tries+1); }; setTimeout(again,400); return; }   /* let the other voice finish, then read this sentence again */
-      shadowPaused=true; $("pauseRead").textContent="▶ Continue"; rb("My voice stopped. Tap ▶ Continue and I'll read on from here."); };
-    u.onstart=()=>{ t0=Date.now(); clearTimeout(tStart); };
-    u.onend=()=>fin("end"); u.onerror=e=>{ if (e && e.error) vlog("  error="+e.error); fin("error"); };
-    tStart=setTimeout(()=>{ if (t0 || done) return; if (speechSynthesis.speaking){ t0=Date.now(); return; }   /* some devices never report the start */
-      try{ speechSynthesis.cancel(); }catch(e){} fin("silent"); },3500);
-    tMax=setTimeout(()=>{ if (done) return; done=true; try{ speechSynthesis.cancel(); }catch(e){} if (live()) setTimeout(()=>one(j+1,0),150); }, 6000+text.length*450/rate);   /* some devices never report the end */
-    window.__shadowUs=u; shadowLight(j); try{ speechSynthesis.resume(); }catch(e){} speechSynthesis.speak(u);
-  };
-  shadowLight(k); setTimeout(()=>one(k,0),120);
+async function recordedLine(text,live){
+  let clip=null; try{ clip=await cv.get(text); }catch(e){} if (!clip || !live()) return "";
+  if (cv.ctx && cv.ctx.state!=="running"){ try{ await Promise.race([cv.ctx.resume(), wait(recordedLine.asleep?100:1200)]); }catch(e){} if (!live()) return ""; recordedLine.asleep=cv.ctx.state!=="running"; }
+  if (cv.ctx && cv.ctx.state==="running"){ const how=await cv.playBuffer(clip); if (!live()) return ""; if (how!=="stall") return "played"; }
+  return (await playerLine(text,clip,live)) ? "player" : "";
+}
+// a plain <audio> player, opened by the first tap, for when the iPad puts Web Audio to sleep
+let player=null;
+function openPlayer(){ if (player) return; try{ const a=new Audio(); a.preload="auto"; a.setAttribute("playsinline",""); a.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="; player=a; const p=a.play(); if (p) p.catch(()=>{}); }catch(e){} }
+["touchend","click"].forEach(ev=>document.addEventListener(ev,openPlayer,{capture:true,passive:true}));
+async function playerLine(text,clip,live){
+  if (!player) return false; const src=VOICE_DIR+(await voiceKey(text))+".mp3?v="+APP_VER, slow=NAT_STRETCH[cv.speed]||1.24;
+  return new Promise(res=>{ let done=false; const a=player, stopIt=()=>{ try{ a.pause(); }catch(e){} };
+    const fin=ok=>{ if (done) return; done=true; vlog("  player "+ok+" "+a.currentTime.toFixed(1)+"/"+clip.raw.duration.toFixed(1)); clearInterval(iv); clearTimeout(t1); clearTimeout(t2); a.onended=a.onerror=null; if (!ok) stopIt(); res(ok); };
+    const iv=setInterval(()=>{ if (!live()){ stopIt(); fin(true); } },150), t1=setTimeout(()=>{ if (!(a.currentTime>0)) fin(false); },3000), t2=setTimeout(()=>{ stopIt(); fin(true); }, clip.raw.duration*slow*1000+4000);
+    a.onended=()=>fin(true); a.onerror=()=>fin(false);
+    try{ a.src=src; a.preservesPitch=true; a.webkitPreservesPitch=true; a.defaultPlaybackRate=a.playbackRate=1/slow; const p=a.play(); if (p) p.catch(()=>fin(false)); }catch(e){ fin(false); } });
+}
+function deviceLine(text,t){   // true when the device's own voice really read the line
+  return new Promise(res=>{
+    if (!("speechSynthesis" in window)){ res(false); return; }
+    loadVoices(); hushDevice();
+    const rate=Math.max(0.5,0.95/cv.speed), u=new SpeechSynthesisUtterance(text), v=t?null:jaVoice(); u.lang="ja-JP"; u.rate=rate; u.pitch=MACHA_PITCH; if (v) u.voice=v;   /* second try: the device picks its own Japanese voice */
+    let done=false, t0=0, t1=0, t2=0;
+    const fin=(ok,why)=>{ if (done) return; done=true; clearTimeout(t1); clearTimeout(t2); vlog("  device try"+t+" "+(v?v.name:"-")+": "+why+(t0?" "+(Date.now()-t0)+"ms":" not started")); if (!ok && why!=="error") hushDevice(); res(ok); };
+    u.onstart=()=>{ t0=t0||Date.now(); };
+    u.onend=()=>fin(!t0 || Date.now()-t0>=text.length*70,"end");   /* ended far too early: another voice cut in */
+    u.onerror=()=>fin(false,"error");
+    t1=setTimeout(()=>{ if (!t0 && !speechSynthesis.speaking) fin(false,"silent"); },2500);
+    t2=setTimeout(()=>fin(!!t0,"no end"), 3500+text.length*330/rate);   /* some devices never report the end */
+    window.__shadowUs=u; setTimeout(()=>{ if (done) return; try{ speechSynthesis.resume(); }catch(e){} speechSynthesis.speak(u); },120); });
 }
 $("shadow").onclick=()=>{
   if (!("speechSynthesis" in window) && !cv.ok){ rb("No voice on this device. Read it together with a parent."); return; }
