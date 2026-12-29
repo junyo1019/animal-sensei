@@ -62,9 +62,9 @@ function wcSentence(c){
 function wcHeard(c, text){ const t=canon(normHeard(text)).replace(/[\s、。「」！？]/g,""), w=c.w.replace(/\s/g,""); return kanaHit(w,t).at>=0 || t.includes(canon(w)) || t.includes(c.r.replace(/\s/g,"")) || (!!c.k && t.includes(canon(c.k))); }
 
 const wc={ i:0, rec:null, open:false, d:null };
-// Grades 4-6: on a kanji day the kanji check is the Daily Challenge too (after the words that were missed, if there are any).
+// Grades 3-6: on a kanji day the kanji check is the Daily Challenge too (after the words that were missed, if there are any).
 // On the very first day there is no kanji to ask before the first story, so it comes after reading and holds nothing up.
-const wcKjDay=()=>gradeOf()>=4 && wcDay().kanji && !WC_SAMPLE && !document.body.classList.contains("gfree");
+const wcKjDay=()=>gradeOf()>=3 && wcDay().kanji && !WC_SAMPLE && !document.body.classList.contains("gfree");
 const wcKj=()=>wcKjDay() && kqRead().length>0;
 const wcKjDone=()=>!!rstore.get("kqDays",{})[today()];
 const wcFirst=()=>wcDay().list.length>0 || (wcKj() && wcStudied()>0);   // the challenge opens the lesson

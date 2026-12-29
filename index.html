@@ -528,7 +528,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <img class="machaImg brandFace" src="macha-brand.png?v=20261229g" alt="" aria-hidden="true">
+    <img class="machaImg brandFace" src="macha-brand.png?v=20261229h" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -595,7 +595,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <img class="machaImg" src="macha-face.png?v=20261229g" alt="" aria-hidden="true">
+      <img class="machaImg" src="macha-face.png?v=20261229h" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -644,7 +644,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-brand.png?v=20261229g" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-brand.png?v=20261229h" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -3665,7 +3665,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: a child's voice made from the family's own recordings (no outside voice, no credit needed). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261229g"; const VOICE_DIR="voice/";
+const APP_VER="20261229h"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
@@ -4521,8 +4521,8 @@ keepAwake();
 document.addEventListener("visibilitychange",async()=>{ if(document.visibilityState!=="visible") return; try{ const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"}); const v=(await r.text()).trim(); if(v && v!==APP_VER && sessionStorage.getItem("pq.reloadedFor")!==v){ sessionStorage.setItem("pq.reloadedFor",v); { const u=new URL(location.href); u.searchParams.set("v",v); location.replace(u.toString()); } } }catch(e){} });
 </script>
 
-<script src="sky/sky.js?v=20261229g"></script>
-<script src="cards/words.js?v=20261229g"></script>
-<script src="cards/cards.js?v=20261229g"></script>
+<script src="sky/sky.js?v=20261229h"></script>
+<script src="cards/words.js?v=20261229h"></script>
+<script src="cards/cards.js?v=20261229h"></script>
 <script>if (SKY_SAMPLE && DEMO){ const s=document.createElement("script"); s.src="sky/sample.js"; document.body.appendChild(s); }</script>
 </body></html>
