@@ -43,7 +43,7 @@ rt{font-size:.45em;color:var(--mut)}
 @media(max-width:600px){.ctl{grid-template-columns:1fr 1fr}#rec{grid-column:1/-1;order:-1}}
 </style></head><body>
 <header><h1>マチャの声 録音スタジオ</h1>
-<span class="hd"><label>やり方 <select id="mode"><option value="whole">みじかい文 まねっこ（おうちの人のお手本）</option><option value="short">みじかく まねっこ（おうちの人のお手本）</option><option value="macha">文で まねっこ（マチャのお手本）</option><option value="read">自分で読む</option></select></label> <label>日にち <select id="day"></select></label></span></header>
+<span class="hd"><label>やり方 <select id="mode"><option value="whole">★ 新しい録音（短い文・9日分）</option><option value="short">前の録音：みじかく まねっこ</option><option value="macha">前の録音：文で まねっこ</option><option value="read">前の録音：自分で読む</option></select></label> <label>日にち <select id="day"></select></label></span></header>
 <main>
 <div class="top"><span id="pos"></span><span><span id="mic">マイク：「録音」をおすとつながります</span> <select id="micSel" hidden aria-label="マイクをえらぶ"></select></span></div>
 <div class="card"><div class="grp" id="grp"></div><p class="sent" id="sent">よみこみ中…</p></div>
@@ -90,7 +90,7 @@ function show(){const s=list[k];if(!s)return;$("grp").textContent=s.group;$("sen
  $("dots").innerHTML=list.map((x,i)=>`<b data-i="${i}" class="${have.has(x.id)?"ok":""} ${i===k?"cur":""}">${i+1}</b>`).join("");
  const done=list.filter(x=>have.has(x.id)).length;$("saveInfo").textContent=done===list.length?"この日の文は全部録れました！「この日の分を保存」をおして、できたzipをGoogleドライブとパソコンに入れてください。":`この日は ${done} / ${list.length} 文 録れています。全部録ったら保存してください。`}
 let mode="whole",DATA={},aud=null,heard=0,quiet=0,target="child",prompts=new Set();
-try{mode=localStorage.getItem("macha-mode2")||"whole"}catch(e){}
+try{mode=localStorage.getItem("macha-mode2")||"whole"}catch(e){}try{const q=new URLSearchParams(location.search).get("mode");if(q)mode=q}catch(e){}
 const mane=()=>mode!=="read";
 const PM=()=>mode==="short"||mode==="whole";
 const promptOf=async s=>PM()?((await get("p:"+s.id))||null):null;
