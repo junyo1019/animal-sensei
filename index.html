@@ -528,7 +528,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <img class="machaImg brandFace" src="macha-brand.png?v=20261229d" alt="" aria-hidden="true">
+    <img class="machaImg brandFace" src="macha-brand.png?v=20261229g" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -595,7 +595,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <img class="machaImg" src="macha-face.png?v=20261229d" alt="" aria-hidden="true">
+      <img class="machaImg" src="macha-face.png?v=20261229g" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -644,7 +644,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-brand.png?v=20261229d" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-brand.png?v=20261229g" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -3170,7 +3170,7 @@ const rb = t => { $("rbubble").textContent=t; };
 // ---------- the 15-minute clock: one big countdown, plus a countdown for each step of the day
 let PLAN=[];
 const wcReady=()=>typeof wcDay==="function";   // cards/cards.js has loaded
-function setPlan(){ const k=needKata(), c=wcReady() && wcDay().list.length>0; PLAN=[...(c?[{id:"cards",name:"Daily Challenge",tab:"read",min:2}]:[]),{id:"read",name:"Read",tab:"read",min:TOTAL_MIN-(c?2:0)-(k?1:0)-5},{id:"write",name:"Write",tab:"write",min:4},...(k?[{id:"kata",name:"Katakana",tab:"write",min:1}]:[]),{id:"wrap",name:"Wrap up",tab:"read",min:1}]; if (clk && clk.step>=PLAN.length) clk.step=PLAN.length-1; }
+function setPlan(){ const k=needKata(), c=wcReady() && wcFirst(); PLAN=[...(c?[{id:"cards",name:"Daily Challenge",tab:"read",min:2}]:[]),{id:"read",name:"Read",tab:"read",min:TOTAL_MIN-(c?2:0)-(k?1:0)-5},{id:"write",name:"Write",tab:"write",min:4},...(k?[{id:"kata",name:"Katakana",tab:"write",min:1}]:[]),{id:"wrap",name:"Wrap up",tab:"read",min:1}]; if (clk && clk.step>=PLAN.length) clk.step=PLAN.length-1; }
 // one lesson is 15 minutes for every family and every grade: word cards or a kanji check, one story, one question, one piece of writing
 const TOTAL_MIN=15;
 function applyLen(){ try{ $("clockStart").innerHTML=`<span class="num">${TOTAL_MIN}</span><span class="tx"><small>minutes</small> START</span><span class="tri"></span>`; }catch(e){} }
@@ -3345,7 +3345,7 @@ function kqRecord(w, r, ok){
   x.r=r; st[w]=x; rstore.set("kq",st);
 }
 function renderKqCard(){
-  if (wcReady()){ $("kqCard").hidden=!wcDay().kanji; renderWcCard(); }
+  if (wcReady()){ $("kqCard").hidden=!wcDay().kanji || wcKjDay(); renderWcCard(); }
   const tx=$("kqCardTx"), btn=$("kqStart"); if (!tx) return; const d=rstore.get("kqDays",{})[today()], sk=kqStreak(), m=kqMastered();
   const extra=`${sk?` · 🔥 ${sk} day${sk>1?"s":""} in a row`:""}${m?` · 🏅 ${m} kanji mastered`:""}`;
   if (d){ tx.innerHTML=`<b>Kanji check ✔ ${d.score} pts</b>Done today${extra}. Play again for practice?`; btn.textContent="↻ Play again"; }
@@ -3459,7 +3459,7 @@ function kqEnd(){
     ${weak.length?`<p>Practice kanji (they will come back): <span lang="ja" style="font-family:var(--model);font-size:22px">${weak.map(esc).join("　")}</span></p>`:""}
     ${kq.practice?`<p>Practice round · today's score stays the same.</p>`:""}
     <div class="kqrow"><button class="chip go" id="kqDone" type="button">Done</button></div></div>`;
-  $("kqDone").onclick=kqClose;
+  $("kqDone").onclick=()=>{ const first=!kq.practice; kqClose(); if (wcReady() && wcKj()) wcGoOn(first && wcStudied()>0); };
   if (right===total){ kqSnd.win(); kqConfetti(); try{ cheer("Perfect! All right!"); }catch(e){} } else { kqSnd.ok(); try{ cheer(right>0?"Good job! The ones you missed will come back to help you remember.":"Nice try! You will see these again soon."); }catch(e){} }
   if (!kq.practice && near){ const d=pdata(); d.stars=(d.stars||0)+1; savep(d); renderStars(); }
 }
@@ -3654,7 +3654,7 @@ function markCard(o, right, gave){
   if (right && c.last!==today()){ c.streak++; c.level=Math.min(3,c.level+1); } else if (!right){ c.streak=0; c.level=0; }
   c.last=today(); c.due=daysFrom(today(), [1,2,4,7][c.level]); rstore.set("cards",cards); return c;
 }
-function planLine(){ $("plan").textContent = "Today · "+[...(wcReady()&&wcDay().list.length?["Daily Challenge"]:[]),"Macha reads, then you read","1 question","write",...(wcReady()&&wcDay().kanji?["1 kanji check"]:[])].map((x,i)=>"①②③④⑤"[i]+" "+x).join(" → "); }
+function planLine(){ $("plan").textContent = "Today · "+[...(wcReady()&&wcFirst()?["Daily Challenge"]:[]),"Macha reads, then you read","1 question","write",...(wcReady()&&wcDay().kanji?(!wcKjDay()?["1 kanji check"]:wcFirst()?[]:["Daily Challenge"]):[])].map((x,i)=>"①②③④⑤"[i]+" "+x).join(" → "); }
 function showQuiz(){ try{ renderKqCard(); }catch(e){} }   // the words are asked in the word cards (cards/cards.js)
 
 // ---------- shadowing: Macha reads sentence by sentence
@@ -3665,7 +3665,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: a child's voice made from the family's own recordings (no outside voice, no credit needed). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261229f"; const VOICE_DIR="voice/";
+const APP_VER="20261229g"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
@@ -4521,8 +4521,8 @@ keepAwake();
 document.addEventListener("visibilitychange",async()=>{ if(document.visibilityState!=="visible") return; try{ const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"}); const v=(await r.text()).trim(); if(v && v!==APP_VER && sessionStorage.getItem("pq.reloadedFor")!==v){ sessionStorage.setItem("pq.reloadedFor",v); { const u=new URL(location.href); u.searchParams.set("v",v); location.replace(u.toString()); } } }catch(e){} });
 </script>
 
-<script src="sky/sky.js?v=20261229d"></script>
-<script src="cards/words.js?v=20261229d"></script>
-<script src="cards/cards.js?v=20261229d"></script>
+<script src="sky/sky.js?v=20261229g"></script>
+<script src="cards/words.js?v=20261229g"></script>
+<script src="cards/cards.js?v=20261229g"></script>
 <script>if (SKY_SAMPLE && DEMO){ const s=document.createElement("script"); s.src="sky/sample.js"; document.body.appendChild(s); }</script>
 </body></html>
