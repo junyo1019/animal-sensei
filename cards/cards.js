@@ -62,8 +62,16 @@ function wcSentence(c){
 function wcHeard(c, text){ const t=canon(normHeard(text)).replace(/[\s、。「」！？]/g,""), w=c.w.replace(/\s/g,""); return kanaHit(w,t).at>=0 || t.includes(canon(w)) || t.includes(c.r.replace(/\s/g,"")) || (!!c.k && t.includes(canon(c.k))); }
 
 const wc={ i:0, rec:null, open:false, d:null };
-function wcPending(){ const d=wcDay(); return d.list.length>0 && !d.done; }
-function wcOpen(){ const d=wcDay(); if (!d.list.length) return; try{ stopShadow(); stopWordListen(); }catch(e){} wc.d=d; wc.practice=d.done||!!d.sample; wc.i=d.done?0:d.res.length; wc.res=d.done?[]:d.res.slice(); wc.open=true; $("wc").hidden=false; wcFront(); }
+// Grades 4-6: on a kanji day the kanji check is the Daily Challenge too (after the words that were missed, if there are any).
+// On the very first day there is no kanji to ask before the first story, so it comes after reading and holds nothing up.
+const wcKjDay=()=>gradeOf()>=4 && wcDay().kanji && !WC_SAMPLE && !document.body.classList.contains("gfree");
+const wcKj=()=>wcKjDay() && kqRead().length>0;
+const wcKjDone=()=>!!rstore.get("kqDays",{})[today()];
+const wcFirst=()=>wcDay().list.length>0 || (wcKj() && wcStudied()>0);   // the challenge opens the lesson
+const wcWords=()=>{ const d=wcDay(); return d.list.length>0 && !d.done; };
+function wcPending(){ return wcWords() || (wcKj() && wcStudied()>0 && !wcKjDone()); }
+function wcGoOn(first){ if (clk && !clk.paused && PLAN[clk.step].id==="cards") gotoStep(clk.step+1); if (first) autoRead(); }
+function wcOpen(){ const d=wcDay(); if (wcKj() && !wcWords() && (!d.list.length || !wcKjDone())){ kqOpen(); return; } if (!d.list.length) return; try{ stopShadow(); stopWordListen(); }catch(e){} wc.d=d; wc.practice=d.done||!!d.sample; wc.i=d.done?0:d.res.length; wc.res=d.done?[]:d.res.slice(); wc.open=true; $("wc").hidden=false; wcFront(); }
 function wcStopMic(){ if (wc.rec){ try{ wc.rec.onend=null; wc.rec.abort(); }catch(e){} wc.rec=null; } }
 function wcClose(){ wcStopMic(); try{ speechSynthesis.cancel(); }catch(e){} wc.open=false; $("wc").hidden=true; renderWcCard(); }
 function wcHead(){ return `<div class="wctop"><div class="wcstars" aria-label="Card ${wc.i+1} of ${wc.d.list.length}">${wc.d.list.map((c,i)=>`<i class="${wc.res[i]?"on":""}${i===wc.i?" now":""}">${wcIcon("star")}</i>`).join("")}</div><button type="button" class="wcx" id="wcX" aria-label="Close">${wcIcon("close")}</button></div>`; }
@@ -98,16 +106,16 @@ function wcEnd(){
   const right=wc.res.filter(Boolean).length, n=wc.d.list.length, known=wcKnown();
   if (!wc.practice){ wc.d.done=true; rstore.set("wcDay",wc.d); try{ markDay("cards"); }catch(e){} }
   wc.d.done=true;
-  $("wcp").innerHTML=wcHead()+`<div class="wcword end">${right} / ${n}</div><p class="wclead">${right===n?"You read them all!":"Good work! The others will come back."}</p>${known?`<p class="wcknown">Words you can read: <b>${known}</b></p>`:""}<div class="wcrow"><button type="button" class="go" id="wcGo">Today's story</button></div>`;
+  $("wcp").innerHTML=wcHead()+`<div class="wcword end">${right} / ${n}</div><p class="wclead">${right===n?"You read them all!":"Good work! The others will come back."}</p>${known?`<p class="wcknown">Words you can read: <b>${known}</b></p>`:""}<div class="wcrow"><button type="button" class="go" id="wcGo">${wcKj()&&!wcKjDone()?"Next: kanji":"Today's story"}</button></div>`;
   $("wcX").onclick=wcClose; if (right===n) kqSnd.win();
-  $("wcGo").onclick=()=>{ const first=!wc.practice||!!wc.d.sample; wcClose(); if (clk && !clk.paused && PLAN[clk.step].id==="cards") gotoStep(clk.step+1); if (first) autoRead(); };
+  $("wcGo").onclick=()=>{ const first=!wc.practice||!!wc.d.sample; wcClose(); if (wcKj() && !wcKjDone()){ kqOpen(); return; } wcGoOn(first); };
 }
 function renderWcCard(){
-  const box=$("wcCard"); if (!box) return; const d=wcDay(), n=d.list.length, known=wcKnown(); box.hidden=!n && d.kanji;
+  const box=$("wcCard"); if (!box) return; const d=wcDay(), n=d.list.length, known=wcKnown(), kjDay=wcKjDay(), kj=wcKj(), kjLeft=kj && !wcKjDone(), words=wcWords(); box.hidden=!n && d.kanji && !kjDay;
   const k=known?` · ${known} words you can read`:"";
-  $("wcCardTx").innerHTML=`<b>Daily Challenge</b>${!n?"Your first cards come tomorrow, from today's story":d.done?"Done today"+k:"Do you remember yesterday's words?"}`;
-  const call=n>0 && !d.done; box.classList.toggle("call",call); if (call) $("wcPeek").innerHTML=`<span class="m"><i></i><i></i></span><span class="tail"></span><span class="say">${esc(kidName()?kidName()+", ready?":"Ready?")}</span>`;
-  $("wcStart").hidden=!n; $("wcStart").textContent=d.done?"Practice again":"Start";
+  $("wcCardTx").innerHTML=`<b>Daily Challenge</b>${words?"Do you remember yesterday's words?":kjLeft?"Do you remember your kanji?":kj?"Done today"+(kqMastered()?` · ${kqMastered()} kanji mastered`:""):n?"Done today"+k:kjDay?"Read today's story first. Then your challenge opens":"Your first cards come tomorrow, from today's story"}`;
+  const call=words || kjLeft; box.classList.toggle("call",call); if (call) $("wcPeek").innerHTML=`<span class="m"><i></i><i></i></span><span class="tail"></span><span class="say">${esc(kidName()?kidName()+", ready?":"Ready?")}</span>`;
+  $("wcStart").hidden=!n && !kj; $("wcStart").textContent=call?"Start":"Practice again";
 }
 $("wcCardIc").innerHTML=wcIcon("cards"); $("wcStart").onclick=wcOpen;
 setInterval(()=>$("wcCard").classList.toggle("still",!!(reading||shadowOn)),500);   // nothing moves while the child reads
