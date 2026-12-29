@@ -3664,7 +3664,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // ---- Macha's story voice: natural neural speech from Animal Sensei's own voice service (MeloTTS on Cloudflare Workers AI; MIT license, no credit line needed).
 // Each sentence is a recording in voice/. (The cloud voice that used to read the others ended on 2026-11-20.)
 // Macha's voice: a child's voice made from the family's own recordings (no outside voice, no credit needed). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261229n"; const VOICE_DIR="voice/";
+const APP_VER="20261229o"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
