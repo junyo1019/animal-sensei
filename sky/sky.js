@@ -77,7 +77,7 @@ function skyCalendar(){
   const seg=(a,b)=>{ lines+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; };
   stars.forEach((k,i)=>{ if (i%SKY_STEP===0) return; const p=stars[i-1], inK=k.startsWith(ym), inP=p.startsWith(ym); if (!inK && !inP) return;
     const a=inP&&at(p), b=inK&&at(k); if (a&&b&&(a[1]===b[1])) seg(a,b); else { if (a) seg(a,[7,a[1]]); if (b) seg([0,b[1]],b); } });
-  return `<div class="skycal" style="--fig:url(sky/stickers.webp?v=${APP_VER});--zoo:url(sky/zoo-cal.webp?v=${APP_VER});--prize:url(sky/prize.webp?v=${APP_VER})"><div class="mon"><h2>Our Starry Sky</h2><div class="mhd"><button type="button" data-mon="-1" aria-label="Month before"${ym<=first.slice(0,7)?" disabled":""}>‹</button><span>${MONTHS[m-1]} ${y}</span><button type="button" data-mon="1" aria-label="Next month"${ym>=cur?" disabled":""}>›</button></div>
+  return `<div class="skycal" style="--fig:url(sky/stickers.webp?v=${APP_VER});--zoo:url(sky/zoo-cal.webp?v=${APP_VER});--prize:url(sky/prize.webp?v=${APP_VER})"><div class="mon"><h2>Star Calendar</h2><div class="mhd"><button type="button" data-mon="-1" aria-label="Month before"${ym<=first.slice(0,7)?" disabled":""}>‹</button><span>${MONTHS[m-1]} ${y}</span><button type="button" data-mon="1" aria-label="Next month"${ym>=cur?" disabled":""}>›</button></div>
     <div class="dow" aria-hidden="true">${["S","M","T","W","T","F","S"].map(w=>`<span>${w}</span>`).join("")}</div>
     <div class="days"><svg viewBox="0 0 7 ${rows}" preserveAspectRatio="none" stroke="#8FB0DC" stroke-width=".035" opacity=".8" aria-hidden="true">${lines}</svg>${cells}</div></div>${skyNowBox(log,stars.length,g)}</div>`;
 }
@@ -95,6 +95,8 @@ function skyNowBox(log, n, g){   // the right side: how far today is, and the co
   else tx=`<b>${n>=SKY_MAX?"Your sky is full of stars!":full?"You finished a constellation!":`Star ${have} of ${SKY_STEP}`}</b><p>${full?name:t.read?`${skyDays(skyLeft(n))} to finish this constellation.`:n===0?"Finish today's reading to light your first star.":"Finish today's reading to light a star."}</p>${steps(t)}<button class="chip" type="button" data-sky>Whole sky · ${n} star${n===1?"":"s"}</button>`;
   return `<div class="now"><div class="pic">${svg}<img src="sky/friends.webp?v=${APP_VER}" alt="" loading="lazy"></div><div class="tx" aria-live="polite">${tx}</div></div>`;
 }
+// the name the child typed at the top; "" while it is still the first "Player 1"
+function kidName(){ const n=((profiles[who]||{}).name||"").trim(); return /^player\s*\d*$/i.test(n)?"":n; }
 function renderSkyCal(){ const c=$("calBox"); if (c) c.innerHTML=renderCalendar(); }
 $("calBox").addEventListener("click",e=>{ const b=e.target.closest("button"); if (!b) return; const D=b.dataset;
   if (D.mon){ const [y,m]=(skyMonth||today().slice(0,7)).split("-").map(Number), d=new Date(y,m-1+ +D.mon,1); skyMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; if (skyMonth===today().slice(0,7)) skyMonth=null; skyDay=null; }
@@ -169,7 +171,7 @@ function skyInfo(){   // the words under the sky
 }
 function skyOpen(arrive, far){   // arrive: today's star has just been earned; far: start with the whole sky
   try{ stopShadow(); }catch(e){} skyDay=null; skyMonth=null; skyLoad(); sky.g=gradeOf(); sky.n=skyCount(); sky.drop=null; sky.cam=null; sky.ms=0; sky.far=false; sky.sel=Math.max(0,Math.ceil(sky.n/SKY_STEP)-1);
-  $("skyTitle").textContent="Our Starry Sky"; $("skyGrade").textContent=$("gradeSel").selectedOptions[0]?.textContent||""; $("sky").hidden=false;
+  $("skyTitle").textContent="Star Calendar"; $("skyGrade").textContent=$("gradeSel").selectedOptions[0]?.textContent||""; $("sky").hidden=false;
   sky.far=!!far && sky.n>0; skyGo(sky.far?skyFarCam(sky.sel):skyNear(sky.sel),0); if (arrive && sky.n){ sky.drop={t0:performance.now()+700,hit:0}; if (skyStill()){ sky.drop.hit=1; skyLanded(); } } skyInfo(); skyAsk(); $("skyX").focus({preventScroll:true}); }
 function skyClose(){ $("sky").hidden=true; sky.drop=null; renderSkyCal(); }
 function skyToggle(){ sky.far=!sky.far; skyGo(sky.far?skyFarCam(sky.sel):skyNear(sky.sel),1300); skyInfo(); }
