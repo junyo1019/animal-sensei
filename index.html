@@ -1332,6 +1332,12 @@ function micPause(){ try{ if (!(reading && rec) || (typeof doneWait!=="undefined
     return ++micHoldTok; }catch(e){ return 0; } }
 function micResume(tok){ if (!micHold || tok!==micHoldTok) return; micHold=false;
   if (reading && !(typeof doneWait!=="undefined" && doneWait)){ $("micStatus").textContent="🎤 listening… keep reading."; micReopen(); } }
+// iPad and iPhone stay silent, with no error, until speak() has been called once directly inside a tap. Macha's reading reaches the device voice
+// only after a recorded sentence or a download, which is too late to count as a tap, so the first tap on the page opens the device voice here.
+let voiceOpen=false;
+function openVoice(){ if (voiceOpen || !("speechSynthesis" in window)) return; if (typeof reading!=="undefined" && reading) return;
+  try{ if (speechSynthesis.speaking || speechSynthesis.pending) return; const u=new SpeechSynthesisUtterance(" "); u.lang="ja-JP"; u.volume=0; lastU=u; speechSynthesis.speak(u); speechSynthesis.cancel(); voiceOpen=true; }catch(e){} }
+["touchend","click"].forEach(ev=>document.addEventListener(ev,openVoice,{capture:true,passive:true}));
 function speakNow(text, lang){
   const held=micPause();
   voiceMode();
