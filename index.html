@@ -288,6 +288,20 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .wccard[hidden],.kqcard[hidden]{display:none}
 .wccard .ic{width:38px;height:38px} .wccard .tx{flex:1;font-weight:700;font-size:14px;line-height:1.35} .wccard .tx b{font-family:var(--display);font-size:19px;display:block}
 .wccard button.go{font-size:17px;padding:12px 18px;background:#4F8A3C;color:#fff;border-color:#4F8A3C}
+/* the challenge: a strong crayon edge, and Macha looking over the card, until today's words are done */
+.wccard{position:relative} .wccard .tx b{overflow-wrap:anywhere;line-height:1.2} .wcpeek{display:none}
+.wccard.call{margin-top:92px;border-color:transparent;padding:18px 20px} .wccard.call .tx b{font-size:24px;margin-bottom:3px} .wccard.call button.go{font-size:20px;padding:15px 26px}
+.wccard.call::before{content:"";position:absolute;inset:-6px;border:26px solid transparent;border-image:url(cards/edge-orange.png?v=1) 70 round;pointer-events:none}
+.wccard.call .wcpeek{display:flex;align-items:center;position:absolute;left:22px;right:12px;bottom:100%;height:86px;pointer-events:none}
+.wcpeek .m{position:relative;flex:none;width:106px;height:86px;overflow:hidden} .wcpeek .m i{position:absolute;left:6px;top:3px;width:96px;height:87px;background:url(cards/peek.webp?v=1) 0 0/200% 100% no-repeat}
+.wcpeek .m i+i{background-position:100% 0;transform-origin:34% 93%;animation:wcwave 5s ease-in-out infinite}
+@keyframes wcwave{0%,60%,100%{transform:rotate(0)}66%,78%,90%{transform:rotate(12deg)}72%,84%{transform:rotate(-7deg)}}
+.wcpeek .say{position:relative;margin:0 0 12px 14px;background:#fff;color:#2F5E22;border:2.5px solid #7FB069;border-radius:18px;padding:7px 16px;font-family:var(--display);font-size:20px;line-height:1.15;max-height:58px;overflow:hidden;overflow-wrap:anywhere}
+.wcpeek .tail{position:relative;flex:none;width:12px;height:14px;margin:0 -22px 12px 8px;z-index:1;background:#fff;border-left:2.5px solid #7FB069;border-bottom:2.5px solid #7FB069;transform:rotate(45deg)}
+.wccard.still .wcpeek i{animation:none}
+@media(max-width:640px){.wccard.call{padding:16px 14px;gap:10px}.wccard.call .tx b{font-size:20px}.wccard.call button.go{font-size:18px;padding:13px 16px}.wccard.call .ic{display:none}.wcpeek .say{font-size:17px}}
+@media(max-width:360px){.wcpeek .say{font-size:14px;padding:6px 11px}}
+@media(prefers-reduced-motion:reduce){.wcpeek .m i+i{animation:none}}
 .wci{width:100%;height:100%;fill:none;stroke:#4F8A3C;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:block}
 .wcp{background:#fff;color:#1F2A33;border-radius:26px;width:min(720px,100%);max-height:100%;overflow:auto;padding:20px 24px 26px;text-align:center}
 .wctop{display:flex;align-items:center;justify-content:space-between} .wcstars{display:flex;gap:8px} .wcstars i{width:30px;height:30px;opacity:.35} .wcstars i.now{opacity:1} .wcstars i.on{opacity:1} .wcstars i.on .wci{fill:#CFE3BF}
@@ -405,6 +419,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .passage .w.blue{color:#1B5FB0}
 .passage ruby rt{font-family:var(--body);font-size:12px;color:var(--sea);visibility:hidden;font-weight:800}
 .passage .s{display:inline}
+.passage .s.long{word-break:normal;line-break:strict}.passage .s.long .w{display:inline}
 @keyframes flash{50%{background:#8FD3A6}}
 .helper{background:var(--bubble);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:16px;line-height:1.5;font-weight:600}
 .helper .big{font-family:var(--model);font-size:34px;display:block}
@@ -513,7 +528,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <img class="machaImg brandFace" src="macha-brand.png?v=20261229b" alt="" aria-hidden="true">
+    <img class="machaImg brandFace" src="macha-brand.png?v=20261229d" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -540,8 +555,8 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
   <p class="hint">If the link only opens inside this app: copy it, open Safari, and paste it into the address bar. You need to be signed in to claude.ai in Safari.</p>
 </div>
 
-<div class="skywin" id="sky" hidden role="dialog" aria-modal="true" aria-label="Our Starry Sky"><div class="skyp"><canvas id="skyCanvas" aria-hidden="true"></canvas><div class="skyhd"><h2 id="skyTitle"></h2><span id="skyGrade"></span><button class="chip" id="skyX" type="button">✕ Close</button></div><div class="skyft"><div id="skyInfo" aria-live="polite"></div><button class="chip go" id="skyFar" type="button">Whole sky</button></div></div></div>
-<div class="kq" id="wc" hidden role="dialog" aria-label="Word cards"><div class="wcp" id="wcp"></div></div>
+<div class="skywin" id="sky" hidden role="dialog" aria-modal="true" aria-label="Star Calendar"><div class="skyp"><canvas id="skyCanvas" aria-hidden="true"></canvas><div class="skyhd"><h2 id="skyTitle"></h2><span id="skyGrade"></span><button class="chip" id="skyX" type="button">✕ Close</button></div><div class="skyft"><div id="skyInfo" aria-live="polite"></div><button class="chip go" id="skyFar" type="button">Whole sky</button></div></div></div>
+<div class="kq" id="wc" hidden role="dialog" aria-label="Daily Challenge"><div class="wcp" id="wcp"></div></div>
 <div class="kq" id="kq" hidden role="dialog" aria-label="Kanji check"><div class="kqp" id="kqp"></div></div>
 <div class="kqconf" id="kqConf"></div>
 <div class="toprow ready" id="topRow">
@@ -580,7 +595,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <img class="machaImg" src="macha-face.png?v=20261229b" alt="" aria-hidden="true">
+      <img class="machaImg" src="macha-face.png?v=20261229d" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -617,7 +632,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
     </div>
     <div class="plan" id="plan"></div>
   </div>
-  <div class="wccard" id="wcCard"><div class="ic" id="wcCardIc"></div><div class="tx" id="wcCardTx"><b>Word cards</b></div><button class="chip go" id="wcStart" type="button">Start</button></div>
+  <div class="wccard" id="wcCard"><div class="wcpeek" id="wcPeek" aria-hidden="true"></div><div class="ic" id="wcCardIc"></div><div class="tx" id="wcCardTx"><b>Daily Challenge</b></div><button class="chip go" id="wcStart" type="button">Start</button></div>
   <div class="kqcard" id="kqCard"><div class="ic">🎯</div><div class="tx" id="kqCardTx"><b>Kanji check</b>1 quick question</div><button class="chip go" id="kqStart" type="button">▶ Start</button></div>
   <div class="sprog" id="storyProg"></div>
   <div class="scards" id="storyCards" aria-label="Stories"></div>
@@ -629,7 +644,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-brand.png?v=20261229b" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-brand.png?v=20261229d" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -683,7 +698,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
   </section>
 
 
-  <section class="report calbox" id="calBox" aria-label="Our Starry Sky calendar"></section>
+  <section class="report calbox" id="calBox" aria-label="Star Calendar"></section>
 
   <section class="addbox" id="addBox" hidden>
     <h2>Add a story</h2>
@@ -892,7 +907,7 @@ function renderWho(){
   profiles.forEach((p,i)=>{
     const b=document.createElement("button"); b.type="button"; b.setAttribute("aria-pressed", i===who);
     if(i===who){ const inp=document.createElement("input"); inp.id="name"+i; inp.value=p.name; inp.setAttribute("aria-label","Your name");
-      inp.onchange=()=>{ profiles[i].name=inp.value.trim()||p.name; store.set("pq.profiles",profiles); }; b.appendChild(inp); }
+      inp.onchange=()=>{ profiles[i].name=inp.value.trim()||p.name; store.set("pq.profiles",profiles); renderWcCard(); renderSkyCal(); }; b.appendChild(inp); }
     else { b.textContent=p.name; b.onclick=()=>{ who=i; store.set("pq.who",who); renderWho(); syncGrade(); renderGrid(); renderStars(); renderStamp(); renderPassageList(); loadPassage(pickPassageId()); showQuiz(); if (!$("writeTab").hidden) setWMode("story"); }; }
     w.appendChild(b);
   });
@@ -3153,7 +3168,7 @@ const rb = t => { $("rbubble").textContent=t; };
 // ---------- the 15-minute clock: one big countdown, plus a countdown for each step of the day
 let PLAN=[];
 const wcReady=()=>typeof wcDay==="function";   // cards/cards.js has loaded
-function setPlan(){ const k=needKata(), c=wcReady() && wcDay().list.length>0; PLAN=[...(c?[{id:"cards",name:"Word cards",tab:"read",min:2}]:[]),{id:"read",name:"Read",tab:"read",min:TOTAL_MIN-(c?2:0)-(k?1:0)-5},{id:"write",name:"Write",tab:"write",min:4},...(k?[{id:"kata",name:"Katakana",tab:"write",min:1}]:[]),{id:"wrap",name:"Wrap up",tab:"read",min:1}]; if (clk && clk.step>=PLAN.length) clk.step=PLAN.length-1; }
+function setPlan(){ const k=needKata(), c=wcReady() && wcDay().list.length>0; PLAN=[...(c?[{id:"cards",name:"Daily Challenge",tab:"read",min:2}]:[]),{id:"read",name:"Read",tab:"read",min:TOTAL_MIN-(c?2:0)-(k?1:0)-5},{id:"write",name:"Write",tab:"write",min:4},...(k?[{id:"kata",name:"Katakana",tab:"write",min:1}]:[]),{id:"wrap",name:"Wrap up",tab:"read",min:1}]; if (clk && clk.step>=PLAN.length) clk.step=PLAN.length-1; }
 // one lesson is 15 minutes for every family and every grade: word cards or a kanji check, one story, one question, one piece of writing
 const TOTAL_MIN=15;
 function applyLen(){ try{ $("clockStart").innerHTML=`<span class="num">${TOTAL_MIN}</span><span class="tx"><small>minutes</small> START</span><span class="tri"></span>`; }catch(e){} }
@@ -3213,7 +3228,7 @@ function tick(){
   if (tl<=0 && !clkChimed.end){ clkChimed.end=true; ding("end"); rb(`Time's up! You focused for ${TOTAL_MIN} minutes. ⭐`); cheer("Time is up! You focused the whole time. Great work! See you tomorrow!"); }
 }
 function gotoStep(i){ if (!clk) return; clk.step=Math.min(PLAN.length-1,i); clk.stepStart=Date.now(); store.set("pq.clock",clk); clkChimed[clk.step]=false; $("clockNext").classList.remove("go"); renderSteps(); const p=PLAN[clk.step]; showTab(p.tab); rb(`${p.name}: ${p.min} minutes. Go!`); if (p.id==="kata") startKatakana(); if (p.id==="cards" && wcPending()) wcOpen(); tick(); }
-$("clockStart").onclick=()=>{ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); }catch(e){} clk={start:Date.now(),step:0,stepStart:Date.now(),ms:{}}; clkChimed={}; store.set("pq.clock",clk); timeMarksWarm(); clkButtons(); renderSteps(); showTab("read"); rb(`Let's go! ${TOTAL_MIN} minutes of focus. ${PLAN[0].id==="cards"?"Start with your word cards.":"Start with reading."}`); cheer(`Let's go! Fifteen minutes starts now.`); if (wcReady() && wcPending()) wcOpen(); else autoRead(); tick(); };
+$("clockStart").onclick=()=>{ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); }catch(e){} clk={start:Date.now(),step:0,stepStart:Date.now(),ms:{}}; clkChimed={}; store.set("pq.clock",clk); timeMarksWarm(); clkButtons(); renderSteps(); showTab("read"); rb(`Let's go! ${TOTAL_MIN} minutes of focus. ${PLAN[0].id==="cards"?"Start with your Daily Challenge.":"Start with reading."}`); cheer(`Let's go! Fifteen minutes starts now.`); if (wcReady() && wcPending()) wcOpen(); else autoRead(); tick(); };
 $("clockNext").onclick=()=>{ if (!clk) return; if (clk.step>=PLAN.length-1){ $("clockReset").click(); return; } gotoStep(clk.step+1); };
 $("clockPause").onclick=()=>{ if (!clk) return;
   if (clk.paused){ const d=Date.now()-clk.paused; clk.start+=d; clk.stepStart+=d; delete clk.paused; rb("Welcome back! The timer is running again."); }
@@ -3530,7 +3545,8 @@ function loadPassage(id){ try{ showArt(id); }catch(e){}
     else { el.innerHTML=smallKana(esc(o.s)); if (o.kana) el.onclick=()=>tapWord(o); }
     o.el=el; rTok.push(o);
     // keep closing punctuation glued to the word before it so 。 never starts a line
-    if (!o.kanji && /^[、。」！？]/.test(o.s) && prevEl){ const wrap=document.createElement("span"); wrap.className="s"; wrap.style.whiteSpace="nowrap"; prevEl.replaceWith(wrap); wrap.appendChild(prevEl); wrap.appendChild(el); }
+    if (!o.kanji && /^[、。」！？]/.test(o.s) && prevEl){ const wrap=document.createElement("span"); wrap.className="s"; wrap.style.whiteSpace="nowrap"; prevEl.replaceWith(wrap); wrap.appendChild(prevEl); wrap.appendChild(el);
+      if ([...wrap.querySelectorAll(".w")].reduce((n,w)=>n+rTok[w.dataset.i].s.length,0)>=10){ wrap.classList.add("long"); wrap.style.whiteSpace=""; } }   /* too long to stay on one phone line: wrap inside, by the Japanese line rules */
     else box.appendChild(el);
     prevEl=el;
   }
@@ -3636,7 +3652,7 @@ function markCard(o, right, gave){
   if (right && c.last!==today()){ c.streak++; c.level=Math.min(3,c.level+1); } else if (!right){ c.streak=0; c.level=0; }
   c.last=today(); c.due=daysFrom(today(), [1,2,4,7][c.level]); rstore.set("cards",cards); return c;
 }
-function planLine(){ $("plan").textContent = "Today · "+[...(wcReady()&&wcDay().list.length?["word cards"]:[]),"Macha reads, then you read","1 question","write",...(wcReady()&&wcDay().kanji?["1 kanji check"]:[])].map((x,i)=>"①②③④⑤"[i]+" "+x).join(" → "); }
+function planLine(){ $("plan").textContent = "Today · "+[...(wcReady()&&wcDay().list.length?["Daily Challenge"]:[]),"Macha reads, then you read","1 question","write",...(wcReady()&&wcDay().kanji?["1 kanji check"]:[])].map((x,i)=>"①②③④⑤"[i]+" "+x).join(" → "); }
 function showQuiz(){ try{ renderKqCard(); }catch(e){} }   // the words are asked in the word cards (cards/cards.js)
 
 // ---------- shadowing: Macha reads sentence by sentence
@@ -3647,7 +3663,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: a child's voice made from the family's own recordings (no outside voice, no credit needed). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261229c"; const VOICE_DIR="voice/";
+const APP_VER="20261229e"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
@@ -4503,8 +4519,8 @@ keepAwake();
 document.addEventListener("visibilitychange",async()=>{ if(document.visibilityState!=="visible") return; try{ const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"}); const v=(await r.text()).trim(); if(v && v!==APP_VER && sessionStorage.getItem("pq.reloadedFor")!==v){ sessionStorage.setItem("pq.reloadedFor",v); { const u=new URL(location.href); u.searchParams.set("v",v); location.replace(u.toString()); } } }catch(e){} });
 </script>
 
-<script src="sky/sky.js?v=20261229b"></script>
-<script src="cards/words.js?v=20261229c"></script>
-<script src="cards/cards.js?v=20261229b"></script>
+<script src="sky/sky.js?v=20261229d"></script>
+<script src="cards/words.js?v=20261229d"></script>
+<script src="cards/cards.js?v=20261229d"></script>
 <script>if (SKY_SAMPLE && DEMO){ const s=document.createElement("script"); s.src="sky/sample.js"; document.body.appendChild(s); }</script>
 </body></html>

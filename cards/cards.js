@@ -105,8 +105,11 @@ function wcEnd(){
 function renderWcCard(){
   const box=$("wcCard"); if (!box) return; const d=wcDay(), n=d.list.length, known=wcKnown(); box.hidden=!n && d.kanji;
   const k=known?` · ${known} words you can read`:"";
-  $("wcCardTx").innerHTML=`<b>Word cards</b>${!n?"Your first cards come tomorrow, from today's story":d.done?"Done today"+k:`${n} word${n>1?"s":""} from your stories`+k}`;
+  $("wcCardTx").innerHTML=`<b>Daily Challenge</b>${!n?"Your first cards come tomorrow, from today's story":d.done?"Done today"+k:"Do you remember yesterday's words?"}`;
+  const call=n>0 && !d.done; box.classList.toggle("call",call); if (call) $("wcPeek").innerHTML=`<span class="m"><i></i><i></i></span><span class="tail"></span><span class="say">${esc(kidName()?kidName()+", ready?":"Ready?")}</span>`;
   $("wcStart").hidden=!n; $("wcStart").textContent=d.done?"Practice again":"Start";
 }
 $("wcCardIc").innerHTML=wcIcon("cards"); $("wcStart").onclick=wcOpen;
+setInterval(()=>$("wcCard").classList.toggle("still",!!(reading||shadowOn)),500);   // nothing moves while the child reads
+document.addEventListener("visibilitychange",()=>{ if (document.visibilityState==="visible" && !wc.open) renderWcCard(); });   // a new day in a page left open: orange again
 renderKqCard(); planLine(); renderSteps();
