@@ -3628,7 +3628,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: a child's voice made from the family's own recordings (no outside voice, no credit needed). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261229b"; const VOICE_DIR="voice/";
+const APP_VER="20261229c"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
@@ -3704,17 +3704,27 @@ async function cloudSpeakFrom(k){
   }
   shadowFinish();
 }
-function deviceSpeakFrom(k){
+function deviceSpeakFrom(k){   // the device's own voice, for sentences without a recording: one sentence at a time, so a voice that is cut off or goes silent never ends the whole reading
   const sents=shadowSents; if (!sents[k]) return; if (!("speechSynthesis" in window)){ shadowFinish(); return; }
-  loadVoices(); try{ speechSynthesis.cancel(); }catch(e){}
-  const v=jaVoice();
-  const us=[]; for (let j=k;j<sents.length;j++){ const sn=sents[j]; const u=new SpeechSynthesisUtterance(sayText(sn)); u.lang="ja-JP"; u.rate=Math.max(0.5,0.95/cv.speed); u.pitch=MACHA_PITCH; if (v) u.voice=v;
-    u.onstart=()=>{ if (!shadowPaused) shadowLight(j); };
-    u.onend=()=>{ if (shadowPaused) return; if (j<sents.length-1) shadowLight(j+1); else shadowFinish(); };
-    u.onerror=()=>{};
-    us.push(u); }
-  window.__shadowUs=us; shadowLight(k);
-  setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} us.forEach(u=>speechSynthesis.speak(u)); },80);
+  loadVoices(); cv.stop(); try{ speechSynthesis.cancel(); }catch(e){}
+  const my=cv.token, live=()=>my===cv.token && shadowOn && !shadowPaused && shadowSents===sents;
+  const one=(j,tries)=>{
+    if (!live()) return; if (!sents[j]){ shadowFinish(); return; }
+    const text=sayText(sents[j]), rate=Math.max(0.5,0.95/cv.speed), u=new SpeechSynthesisUtterance(text), v=jaVoice(); u.lang="ja-JP"; u.rate=rate; u.pitch=MACHA_PITCH; if (v) u.voice=v;
+    let done=false, t0=0, tStart=0, tMax=0;
+    const fin=why=>{ if (done) return; done=true; clearTimeout(tStart); clearTimeout(tMax); if (!live()) return;
+      const cut=why==="error" || why==="silent" || (why==="end" && t0 && Date.now()-t0<text.length*70);   /* ended far too early: another voice cut in */
+      if (!cut){ setTimeout(()=>one(j+1,0),60); return; }
+      if (tries<2){ let n=0; const again=()=>{ if (!live()) return; if (speechSynthesis.speaking && n++<20){ setTimeout(again,400); return; } one(j,tries+1); }; setTimeout(again,400); return; }   /* let the other voice finish, then read this sentence again */
+      shadowPaused=true; $("pauseRead").textContent="▶ Continue"; rb("My voice stopped. Tap ▶ Continue and I'll read on from here."); };
+    u.onstart=()=>{ t0=Date.now(); clearTimeout(tStart); };
+    u.onend=()=>fin("end"); u.onerror=()=>fin("error");
+    tStart=setTimeout(()=>{ if (t0 || done) return; if (speechSynthesis.speaking){ t0=Date.now(); return; }   /* some devices never report the start */
+      try{ speechSynthesis.cancel(); }catch(e){} fin("silent"); },3500);
+    tMax=setTimeout(()=>{ if (done) return; done=true; try{ speechSynthesis.cancel(); }catch(e){} if (live()) setTimeout(()=>one(j+1,0),150); }, 6000+text.length*450/rate);   /* some devices never report the end */
+    window.__shadowUs=u; shadowLight(j); try{ speechSynthesis.resume(); }catch(e){} speechSynthesis.speak(u);
+  };
+  shadowLight(k); setTimeout(()=>one(k,0),120);
 }
 $("shadow").onclick=()=>{
   if (!("speechSynthesis" in window) && !cv.ok){ rb("No voice on this device. Read it together with a parent."); return; }
