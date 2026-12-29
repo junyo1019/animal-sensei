@@ -158,14 +158,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .stampBig small{display:block;font-size:.4em;letter-spacing:.1em}
 .stampBig.on{animation:stampIn 2.6s ease-out forwards}
 @keyframes stampIn{0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1.08)}28%{transform:translate(-50%,-50%) rotate(-8deg) scale(1)}80%{opacity:1}100%{opacity:0}}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:420px;margin:8px 0}
-.cal .h{font-size:11px;font-weight:800;color:var(--muted);text-align:center}
-.cal .d{aspect-ratio:1/1;border-radius:10px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted)}
-.cal .d.full{background:#FDE0DC;color:#B3261E;border:2px solid #B3261E}
-.cal .d.part{background:#FFF3C4;color:var(--sun-ink)}
-.cal .d.today{outline:2px dashed var(--sea)}
-.cal .d b{font-size:14px}
-.cal .d small{font-size:9px}
 .tabs{display:flex;gap:6px;background:var(--paper);border-radius:999px;padding:4px;width:max-content;margin:0 auto 12px}
 .toprow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:0 0 12px}
 .toprow .tabs{grid-column:2;margin:0}
@@ -173,14 +165,18 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .toprow.ready{display:flex;flex-direction:column;gap:14px}
 .toprow.ready .clock{order:-1;width:min(480px,100%)}
 .toprow.ready .dial{display:none}
-.toprow.ready .ctl{justify-content:center;gap:8px}
-.toprow.ready .ctl .go{flex:1 1 230px;display:flex;align-items:center;justify-content:center;gap:12px;min-height:76px;padding:8px 18px;border-radius:24px;background:#1F7A45;color:#fff;font-size:30px;line-height:1.1;box-shadow:0 5px 0 #14532F;animation:startpulse 1.6s ease-in-out infinite}
-.toprow.ready .ctl .go:active{transform:translateY(4px);box-shadow:0 1px 0 #14532F}
-.ctl .go .tri{flex:none;width:0;height:0;border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent #fff}
-.ctl .go small{display:block;font-family:var(--body);font-size:15px;font-weight:800;margin-top:3px}
-.ctl .go .tx{text-align:left}
-@keyframes startpulse{50%{box-shadow:0 5px 0 #14532F,0 0 0 9px rgba(31,122,69,.2)}}
-@media (prefers-reduced-motion:reduce){.toprow.ready .ctl .go{animation:none}}
+.toprow.ready .ctl{justify-content:center;align-items:center;gap:8px}
+#clockStart{position:relative;flex:1 1 230px;display:flex;align-items:center;justify-content:center;gap:12px;min-height:128px;padding:0 12px 0 146px;border:0;border-radius:40px;background:url(start/bubble.webp?v=1) right center/calc(100% - 122px) 108px no-repeat;color:#fff;font-size:34px;line-height:1;text-shadow:0 1px 3px rgba(30,70,20,.55)}   /* Macha, in the hand-drawn face, says "15 minutes START" */
+#clockStart[hidden]{display:none}
+#clockStart::before{content:"";position:absolute;left:0;top:7px;width:122px;height:114px;background:url(start/face.webp?v=1) center/contain no-repeat;transform-origin:50% 90%;animation:startnod 2.4s ease-in-out infinite}
+#clockStart:active{transform:scale(.97)}
+#clockStart .num{font-size:1.95em;line-height:.9}
+#clockStart .tx{display:flex;flex-direction:column;text-align:left}
+#clockStart small{font-size:.58em;margin:0 0 2px}
+#clockStart .tri{flex:none;width:0;height:0;border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent #fff}
+@keyframes startnod{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-5deg)}85%{transform:rotate(5deg)}}
+@media (max-width:560px){#clockStart{background-size:calc(100% - 94px) 100px;padding:0 8px 0 106px;font-size:28px;gap:7px}#clockStart::before{width:98px;top:14px;height:96px}#clockStart .tri{display:none}}
+@media (prefers-reduced-motion:reduce){#clockStart::before{animation:none}}
 @media (max-width:700px){.toprow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}}
 .tabs button{padding:8px 18px;border-radius:999px;font-family:var(--display);font-size:16px;font-weight:600;color:var(--muted)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
@@ -244,18 +240,46 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 .passage .w.h.miss{cursor:pointer}
 #startRead.locked{opacity:.55;filter:grayscale(.6)}
 /* ---------- Our Starry Sky (sky/sky.js): one star a day */
-.skycard{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#0B1B45,#174A78 70%,#1F6E80);border:3px solid #2C5C93;border-radius:20px;padding:12px 16px;margin:0 0 12px;color:#fff}
-.skycard .ic{font-size:34px}
-.skycard .tx{flex:1;font-weight:700;font-size:14px;line-height:1.4}
-.skycard .tx b{font-family:var(--display);font-size:19px;display:block}
-.skycard .six{display:flex;gap:7px;margin-top:7px}.skycard .six i{width:13px;height:13px;border-radius:50%;border:2px solid #8FB0DC}.skycard .six i.on{background:#FFF3C9;border-color:#FFF3C9;box-shadow:0 0 9px 2px #FFE08A}
-:root .skycard .ic m-i{color:#FFE9A8;--iy:#FFD24A}
-.skyp{position:relative;width:min(1040px,100%);height:min(760px,100%);display:flex;flex-direction:column;background:#0A1626;color:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.skycal{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);color:#fff;border-radius:18px;overflow:hidden;font-weight:700;border:2px solid #D9E2EC}
+.skycal .mon{padding:14px 16px;background:#FCFBF6;color:#22385A}
+.skycal h2{margin:0 0 6px;font-family:var(--display);font-size:20px;color:#22385A;text-align:center}
+.skycal .mhd{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:16px}.skycal .mhd span{flex:1;text-align:center}
+.skycal .mhd button{width:40px;height:40px;border-radius:50%;background:#E3EBF5;color:#22385A;font-size:20px;line-height:1}.skycal .mhd button:disabled{opacity:.35;cursor:default}
+.skycal .dow,.skycal .days{display:grid;grid-template-columns:repeat(7,1fr)}
+.skycal .dow{font-size:12px;color:#5D7290;text-align:center;margin:8px 0 2px}
+.skycal .days{position:relative}
+.skycal .days>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.skycal .d{position:relative;aspect-ratio:1/1;border-radius:14px;display:block;color:#22385A}
+.skycal .d b{position:absolute;left:7px;top:4px;font-size:12px;font-weight:700;color:#5D7290}
+.skycal .d.today{outline:2px solid #E0A100;outline-offset:-2px;background:#FFF6D8}.skycal .d.today b{color:#22385A}
+.skycal .d.off b{opacity:.6}
+.skycal .d i{position:absolute;left:50%;top:60%;width:40%;height:40%;transform:translate(-50%,-50%)}
+.skycal .d.full i{width:70%;height:70%;filter:drop-shadow(0 0 5px #FFD23F)}
+.skycal .d i svg{display:block;width:100%;height:100%;fill:#FCFBF6;stroke:#B4BECB;stroke-width:3;stroke-linejoin:round}
+.skycal .d.full i svg{fill:#FFC933;stroke:#D99400}
+.skycal .d.fin{z-index:1}.skycal .d.fin i{left:52%;top:56%;pointer-events:none}.skycal .d.fin i::after{content:"";position:absolute;inset:0;background:var(--fig) var(--at)/var(--of,800% 400%) no-repeat}
+.skycal .d.fin i{width:124%;height:124%;background:var(--prize) center/100% 100% no-repeat;filter:drop-shadow(0 0 6px #FFD23F)}.skycal .d.fin i::after{inset:23% 22% 21%}
+.skycal .d[aria-pressed="true"]{background:#E3EBF5}
+.skycal .now{display:flex;flex-direction:column;background:#FCFBF6;color:#22385A;border-left:2px solid #D9E2EC}
+.skycal .pic{flex:1;display:flex;flex-direction:column;align-items:center;min-height:300px;padding:10px 12px 6px;background:#2C508E url(sky/land.jpg) center bottom/cover}
+.skycal .pic>svg{flex:1;min-height:150px;width:100%}
+.skycal .tw{animation:skytw 3.2s ease-in-out infinite}@keyframes skytw{0%,100%{transform:scale(.55);opacity:.55}50%{transform:scale(1.15);opacity:1}}
+@media (prefers-reduced-motion:reduce){.skycal .tw{animation:none}}
+.skycal .pic img{display:block;width:auto;height:84px;margin-top:4px}
+.skycal .now .tx{padding:12px 16px 14px}
+.skycal .now .tx b{display:block;font-family:var(--display);font-size:19px}.skycal .now .tx p{margin:2px 0 8px;font-size:14px}
+.skycal .now .did{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-bottom:10px}
+:root .skycal m-i{color:#17633A}
+.skycal .now .chip{background:var(--sun);color:var(--sun-ink)}
+@media (max-width:700px){.skycal .d b{left:3px;top:1px}.skycal{grid-template-columns:1fr}.skycal .now{border-left:0;border-top:2px solid #D9E2EC}.skycal .mon{padding:12px 10px}}
+.skyp{position:relative;width:min(1040px,100%);height:min(760px,100%);display:flex;flex-direction:column;background:#2C508E;color:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .skyp canvas{flex:1;min-height:0;width:100%;display:block;touch-action:none}
-.skyhd{position:absolute;left:18px;right:12px;top:12px;display:flex;align-items:center;gap:10px;pointer-events:none;text-shadow:0 1px 8px #04101f}
+.skyhd{position:absolute;left:18px;right:12px;top:12px;display:flex;align-items:center;gap:10px;pointer-events:none;text-shadow:0 1px 6px #14305F,0 0 3px #14305F}
 .skyhd>*{white-space:nowrap}.skyhd h2{font-family:var(--display);font-size:clamp(18px,5vw,22px);margin:0}#skyGrade{font-size:13px}.skyhd .chip{margin-left:auto;pointer-events:auto;text-shadow:none}
-.skyft{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:84px;font-size:15px;font-weight:700}
-.skyft>div{flex:1}.skyft b{display:block;font-family:var(--display);font-size:20px}.skyft .jp{font-family:var(--model);font-size:32px;line-height:1.25}.skyft .yo{font-family:var(--model);font-size:18px;color:#C9DAF2}
+.skyft{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:84px;font-size:15px;font-weight:700;background:#FCFBF6;color:#22385A}
+.skyft>div{flex:1}.skyft b{display:block;font-family:var(--display);font-size:20px}.skyft .jp{font-family:var(--model);font-size:32px;line-height:1.25}.skyft .yo{font-family:var(--model);font-size:23px;color:#22385A}.skyft .en{font-size:22px}
+.skyft .jp{word-break:keep-all}.skyft .nm{display:inline-flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;margin-left:14px}.skyft .yo,.skyft .en{white-space:nowrap}
+@media (max-width:480px){.skyft{flex-wrap:wrap;row-gap:6px}.skyft>div{flex:1 1 100%}.skyft .nm{display:flex;margin:0 0 4px}}
 .skyp .chip{background:#22385A;color:#fff;border-color:#4A6A98}.skyp .chip.go{background:var(--sun);color:var(--sun-ink)}
 .skywin{position:fixed;inset:0;z-index:60;background:rgba(15,30,45,.55);display:flex;align-items:center;justify-content:center;padding:14px}
 .skywin[hidden]{display:none}
@@ -467,7 +491,7 @@ textarea{width:100%;font:inherit;font-family:var(--model);font-size:18px;padding
 #gbar button{background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:800}
 body.demo #syncChip,body.demo #syncBox,body.demo #openSafari{display:none!important}
 body.demo::after{content:"見本の画面です。記録は保存されません。";position:fixed;left:8px;bottom:8px;z-index:95;background:rgba(31,42,51,.82);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;pointer-events:none}
-body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree #syncChip,body.gfree #openSafari,body.gfree #syncBox,body.gfree .toprow,body.gfree .rtop,body.gfree #skyCard,body.gfree #kqCard,body.gfree #wcCard,body.gfree #storyProg,body.gfree #storyCards,body.gfree #quiz,body.gfree #calBox,body.gfree #writeQ,body.gfree #addBox{display:none!important}
+body.gfree .who,body.gfree .grade,body.gfree #stamp,body.gfree .stars,body.gfree #syncChip,body.gfree #openSafari,body.gfree #syncBox,body.gfree .toprow,body.gfree .rtop,body.gfree #kqCard,body.gfree #wcCard,body.gfree #storyProg,body.gfree #storyCards,body.gfree #quiz,body.gfree #calBox,body.gfree #writeQ,body.gfree #addBox{display:none!important}
 /* icons (see ICONS): matcha line with a little yellow; on coloured buttons the line takes the button's text colour */
 m-i{display:inline-block;width:1.4em;height:1.4em;vertical-align:-.34em;flex:none;--iy:#FFD24A;color:#17633A}
 m-i[hidden]{display:none}
@@ -489,7 +513,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 <div id="gate" hidden role="dialog" aria-label="Welcome to Animal Sensei"></div>
 <div class="top">
   <div class="brand">
-    <img class="machaImg brandFace" src="macha-brand.png?v=20261226a" alt="" aria-hidden="true">
+    <img class="machaImg brandFace" src="macha-brand.png?v=20261229b" alt="" aria-hidden="true">
     <div><h1>Animal Sensei</h1><small>YOUR JAPANESE TEACHER</small></div>
   </div>
   <div class="who" id="who" role="group" aria-label="Who is playing?"></div>
@@ -528,7 +552,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
 <div class="clock" id="clock" aria-live="off">
   <div class="dial" id="clockDial"><svg class="pie" id="clockPie" viewBox="0 0 36 36" aria-hidden="true"><circle class="pbg" cx="18" cy="18" r="17"/><circle class="pfill" id="clockPieFill" cx="18" cy="18" r="8.5" transform="rotate(-90 18 18)"/><circle class="pmid" cx="18" cy="18" r="12"/></svg><div><div class="lbl" id="clockLbl">TODAY · 15 MIN</div><div class="big" id="clockBig">15</div></div></div>
   <div class="steps" id="clockSteps" hidden></div>
-  <div class="ctl"><button type="button" class="go" id="clockStart"><span class="tri"></span><span class="tx">START<small>Press this first · 15 min</small></span></button><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockPause" hidden>⏸ Pause</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
+  <div class="ctl"><button type="button" class="go" id="clockStart"><span class="num">15</span><span class="tx"><small>minutes</small> START</span><span class="tri"></span></button><button type="button" id="clockNext" hidden style="display:none">Next ▶</button><button type="button" id="clockPause" hidden>⏸ Pause</button><button type="button" id="clockReset" hidden>Reset</button><button type="button" class="snd" id="clockSound" title="Countdown sound">🔔</button></div>
 </div>
 </div>
 <div class="tbanner" id="tBanner" aria-live="polite" hidden></div>
@@ -556,7 +580,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
       <button id="next" type="button">Next →</button>
     </div>
     <div class="coach">
-      <img class="machaImg" src="macha-face.png?v=20261226a" alt="" aria-hidden="true">
+      <img class="machaImg" src="macha-face.png?v=20261229b" alt="" aria-hidden="true">
       <div class="bubble" id="bubble">Hi! I'm Macha the panda. Trace the light gray letter with your pencil, then tap Check!</div>
     </div>
   </section>
@@ -593,7 +617,6 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
     </div>
     <div class="plan" id="plan"></div>
   </div>
-  <div class="skycard" id="skyCard"><div class="ic">⭐</div><div class="tx" id="skyCardTx"><b>Our Starry Sky</b></div><button class="chip go" id="skyOpen" type="button">See the sky</button></div>
   <div class="wccard" id="wcCard"><div class="ic" id="wcCardIc"></div><div class="tx" id="wcCardTx"><b>Word cards</b></div><button class="chip go" id="wcStart" type="button">Start</button></div>
   <div class="kqcard" id="kqCard"><div class="ic">🎯</div><div class="tx" id="kqCardTx"><b>Kanji check</b>1 quick question</div><button class="chip go" id="kqStart" type="button">▶ Start</button></div>
   <div class="sprog" id="storyProg"></div>
@@ -606,7 +629,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
       <div class="passage" id="passage" lang="ja"></div>
     </div>
     <aside class="rside">
-      <div class="coach"><img id="machaRead" class="machaImg" src="macha-brand.png?v=20261226a" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
+      <div class="coach"><img id="machaRead" class="machaImg" src="macha-brand.png?v=20261229b" alt="" aria-hidden="true"><div class="bubble" id="rbubble">Tap any word you can't read. I'll help!</div></div>
       <div class="rtools">
         <button class="chip" id="shadow" type="button">🐼 Macha reads first</button>
         <button class="chip" id="pauseRead" type="button" hidden>⏸ Pause</button>
@@ -660,7 +683,7 @@ m-i img{display:block;width:100%;height:100%;object-fit:contain}
   </section>
 
 
-  <section class="report calbox" id="calBox" aria-label="Calendar"></section>
+  <section class="report calbox" id="calBox" aria-label="Our Starry Sky calendar"></section>
 
   <section class="addbox" id="addBox" hidden>
     <h2>Add a story</h2>
@@ -1271,7 +1294,7 @@ $("prev").onclick=()=>show(cur-1); $("next").onclick=()=>show(cur+1);
 function renderGrid(){
   const g=$("cells"); g.innerHTML=""; const done=pdata().done; g.classList.toggle("words", wmode==="story");
   if (wmode==="story"){
-    LIST.forEach((k,idx)=>{ const b=document.createElement("button"); b.type="button"; b.lang="ja"; b.textContent=(!isQ(k) && k[5]==="w" && k[3]) ? k[3] : k[0];   /* the word list shows only the reading, so the kanji cannot be copied from it */
+    LIST.forEach((k,idx)=>{ const b=document.createElement("button"); b.type="button"; b.lang="ja"; b.textContent=(!isQ(k) && k[3]) ? k[3] : k[0];   /* the word list shows only the reading, so the kanji cannot be copied from it */
       if (k[6]==="kata"){ b.classList.add("kata"); b.title="Daily Katakana"; } const key=isQ(k)?"q:"+(rp?rp.id:"x"):k[0]; if (done[key]) b.classList.add("done"); b.setAttribute("aria-current", idx===cur); b.onclick=()=>show(idx); g.appendChild(b); });
     return;
   }
@@ -3114,7 +3137,7 @@ const wcReady=()=>typeof wcDay==="function";   // cards/cards.js has loaded
 function setPlan(){ const k=needKata(), c=wcReady() && wcDay().list.length>0; PLAN=[...(c?[{id:"cards",name:"Word cards",tab:"read",min:2}]:[]),{id:"read",name:"Read",tab:"read",min:TOTAL_MIN-(c?2:0)-(k?1:0)-5},{id:"write",name:"Write",tab:"write",min:4},...(k?[{id:"kata",name:"Katakana",tab:"write",min:1}]:[]),{id:"wrap",name:"Wrap up",tab:"read",min:1}]; if (clk && clk.step>=PLAN.length) clk.step=PLAN.length-1; }
 // one lesson is 15 minutes for every family and every grade: word cards or a kanji check, one story, one question, one piece of writing
 const TOTAL_MIN=15;
-function applyLen(){ try{ $("clockStart").innerHTML=`<span class="tri"></span><span class="tx">START<small>Press this first · ${TOTAL_MIN} min</small></span>`; }catch(e){} }
+function applyLen(){ try{ $("clockStart").innerHTML=`<span class="num">${TOTAL_MIN}</span><span class="tx"><small>minutes</small> START</span><span class="tri"></span>`; }catch(e){} }
 let clk = store.get("pq.clock", null);   // {start, step, stepStart, paused}
 let clkTimer=null; let clkChimed={}; let clkSound=store.get("pq.clockSound",true); let lastTick=-1; let ac=null;
 function beep(f,dur,vol){ if (!clkSound) return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==="suspended") ac.resume(); const o=ac.createOscillator(), g=ac.createGain(); o.type="square"; o.frequency.value=f; o.connect(g); g.connect(ac.destination); const t=ac.currentTime; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.start(t); o.stop(t+dur+0.02); }catch(e){} }
@@ -3417,7 +3440,7 @@ function storyStatus(p){
   return {read,qs,wrote,n,blue:sess.some(x=>x.blue||x.pass),date:last,st:n===3?"done":n>0?"part":"new"};
 }
 function renderCards(){
-  try{ renderKqCard(); }catch(e){} try{ renderSkyCard(); }catch(e){}
+  try{ renderKqCard(); }catch(e){}
   const box=$("storyCards"); if (!box) return; const list=visiblePassages(); box.innerHTML=""; let done=0;
   list.forEach((p,idx)=>{ const s=storyStatus(p); if (s.st==="done") done++;
     const b=document.createElement("button"); b.type="button"; b.className="scard"; b.dataset.st=s.st; b.dataset.id=p.id; if (rp && rp.id===p.id) b.setAttribute("aria-current","true");
@@ -3605,7 +3628,7 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // Each sentence is fetched as audio and played with Web Audio. If the service can't be reached, the device's built-in voice reads instead.
 const VOICE_URL="https://animal-sensei-voice.junyo1019.workers.dev/";
 // Macha's voice: a child's voice made from the family's own recordings (no outside voice, no credit needed). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261229a"; const VOICE_DIR="voice/";
+const APP_VER="20261229b"; const VOICE_DIR="voice/";
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
@@ -4193,7 +4216,7 @@ function markDay(part, extra){
   const log=dayLog(); const d=log[today()]||{}; d[part]=true; if (needKata()) delete d.nk; else d.nk=true; if (extra) Object.assign(d,extra); log[today()]=d; rstore.set("days",log);
   const full=dayFull(d);
   if (full && !d.stamped){ d.stamped=new Date().toISOString(); rstore.set("days",log); bigStamp(); cheer("All done for today! Stamp!"); }
-  renderStamp();
+  renderStamp(); try{ renderSkyCal(); }catch(e){}
 }
 function renderStamp(){
   const d=dayLog()[today()]||{}; const el=$("stamp"); const full=dayFull(d);
@@ -4203,17 +4226,8 @@ function renderStamp(){
 $("stamp").addEventListener("click",e=>{ const b=e.target.closest("button[data-go]"); if (!b) return; try{ showTab(b.dataset.go); if (b.dataset.go==="read") autoRead(); }catch(err){}
   try{ const t=$("tabRead").getBoundingClientRect(), cb=$("clock").getBoundingClientRect().bottom; window.scrollBy({top:t.top-Math.max(0,Math.min(cb,innerHeight*0.35))-12, behavior:"smooth"}); }catch(err){} });
 function bigStamp(){ const b=$("stampBig"); b.innerHTML=`DONE!<small>${niceDate(today())}</small>`; b.classList.remove("on"); void b.offsetWidth; b.classList.add("on"); }
-function renderCalendar(){
-  const log=dayLog(); const now=new Date(); const y=now.getFullYear(), m=now.getMonth();
-  const first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate();
-  let h=`<p><b>${MONTHS[m]} ${y}</b> · ${Object.values(log).filter(dayFull).length} full days so far</p><div class="cal">`;
-  for (const w of ["S","M","T","W","T","F","S"]) h+=`<div class="h">${w}</div>`;
-  for (let i=0;i<first;i++) h+=`<div></div>`;
-  for (let dd=1;dd<=days;dd++){ const key=`${y}-${String(m+1).padStart(2,"0")}-${String(dd).padStart(2,"0")}`; const d=log[key]; const full=dayFull(d); const part=d&&(d.read||d.write||d.kata);
-    h+=`<div class="d ${full?"full":part?"part":""} ${key===today()?"today":""}"><b>${dd}</b>${full?"<small>DONE</small>":part?`<small>${(d.read?"R":"")+(d.write?"W":"")+(d.kata?"K":"")}</small>`:""}</div>`; }
-  h+=`</div>`;
-  const hist=Object.entries(log).filter(([k,v])=>dayFull(v)).sort().reverse().slice(0,30);
-  if (hist.length) h+=`<p>Finished days: ${hist.map(([k,v])=>`${niceDate(k)}${v.story?" ("+esc(v.story)+")":""}`).join(" · ")}</p>`;
+function renderCalendar(){   // the calendar and the starry sky are one: every day of reading is a star (sky/sky.js)
+  let h=typeof skyCalendar==="function" ? skyCalendar() : "";
   return h;
 }
 function renderReport(){
@@ -4456,8 +4470,8 @@ keepAwake();
 document.addEventListener("visibilitychange",async()=>{ if(document.visibilityState!=="visible") return; try{ const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"}); const v=(await r.text()).trim(); if(v && v!==APP_VER && sessionStorage.getItem("pq.reloadedFor")!==v){ sessionStorage.setItem("pq.reloadedFor",v); { const u=new URL(location.href); u.searchParams.set("v",v); location.replace(u.toString()); } } }catch(e){} });
 </script>
 
-<script src="sky/sky.js?v=20261226a"></script>
-<script src="cards/words.js?v=20261229a"></script>
-<script src="cards/cards.js?v=20261227b"></script>
+<script src="sky/sky.js?v=20261229b"></script>
+<script src="cards/words.js?v=20261229c"></script>
+<script src="cards/cards.js?v=20261229b"></script>
 <script>if (SKY_SAMPLE && DEMO){ const s=document.createElement("script"); s.src="sky/sample.js"; document.body.appendChild(s); }</script>
 </body></html>
