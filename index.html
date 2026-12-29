@@ -1350,7 +1350,7 @@ function micResume(tok){ if (!micHold || tok!==micHoldTok) return; micHold=false
 // iPad and iPhone stay silent, with no error, until speak() has been called once directly inside a tap. Macha's reading reaches the device voice
 // only after a recorded sentence or a download, which is too late to count as a tap, so the first tap on the page opens the device voice here.
 /* VOICE-LOG: a small tag that opens a record of what the voice did, to find out why an iPad goes silent. Remove once that is known. */
-const VLOG=[], VTAG="記録4"; let vT0=0, vOpen=false;
+const VLOG=[], VTAG="記録5"; let vT0=0, vOpen=false;
 function vlog(m){ if (!vT0) vT0=Date.now(); VLOG.push(((Date.now()-vT0)/1000).toFixed(1)+" "+m); if (VLOG.length>200) VLOG.shift(); vdraw(); }
 function vdraw(){ let b=document.getElementById("vlog"); if (!b){ if (!document.body) return; b=document.createElement("div"); b.id="vlog"; b.style="position:fixed;left:6px;bottom:6px;z-index:50;font:12px/1.35 monospace;color:#111;text-align:left";
     b.innerHTML='<div id="vbox" hidden style="width:330px;max-width:92vw;background:#fffbe6;border:2px solid #333;border-radius:8px;padding:8px;margin-bottom:4px;white-space:pre-wrap"><div id="vhead"></div><button id="vbtn" style="font-size:16px;padding:8px 12px;margin:6px 0;background:#ffd94a;border:1px solid #333;border-radius:8px;color:#111">声のテスト</button><div id="vbody"></div></div><button id="vtag" style="font-size:11px;padding:3px 8px;background:#fffbe6;border:1px solid #bbb;border-radius:10px;color:#666;opacity:.8">'+VTAG+'</button>'; document.body.append(b);
