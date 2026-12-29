@@ -1349,16 +1349,18 @@ function micResume(tok){ if (!micHold || tok!==micHoldTok) return; micHold=false
   if (reading && !(typeof doneWait!=="undefined" && doneWait)){ $("micStatus").textContent="🎤 listening… keep reading."; micReopen(); } }
 // iPad and iPhone stay silent, with no error, until speak() has been called once directly inside a tap. Macha's reading reaches the device voice
 // only after a recorded sentence or a download, which is too late to count as a tap, so the first tap on the page opens the device voice here.
-/* VOICE-LOG (test page only, removed before publishing) */
-const VLOG=[], VTEST=/\.pages\.dev$/.test(location.hostname)||/voicelog/.test(location.search); let vT0=0;
-function vlog(m){ if (!VTEST) return; if (!vT0) vT0=Date.now(); VLOG.push(((Date.now()-vT0)/1000).toFixed(1)+" "+m); vdraw(); }
-function vdraw(){ let b=document.getElementById("vlog"); if (!b){ b=document.createElement("div"); b.id="vlog"; b.style="position:fixed;right:8px;bottom:8px;width:330px;max-height:62vh;overflow:hidden;background:#fffbe6;border:2px solid #333;border-radius:8px;padding:8px;font:12px/1.35 monospace;color:#111;z-index:99999;white-space:pre-wrap;text-align:left";
-    b.innerHTML='<b style="font-size:14px">読み上げの記録 (テスト3)</b><div id="vhead"></div><button id="vbtn" style="font-size:16px;padding:8px 12px;margin:6px 0;background:#ffd94a;border:1px solid #333;border-radius:8px;color:#111">止まったら、ここを押す</button><div id="vbody"></div>'; document.body.append(b);
-    document.getElementById("vbtn").onclick=()=>{ vlog("BUTTON"); try{ cv.stop(); speechSynthesis.cancel(); }catch(e){} const u=new SpeechSynthesisUtterance("テストです"); u.lang="ja-JP"; lastU=u; window.__vt=u; let st=0; u.onstart=()=>{ st=1; vlog("  test start"); }; u.onend=()=>vlog("  test end"); u.onerror=e=>vlog("  test error="+e.error); speechSynthesis.speak(u); setTimeout(()=>vlog("  test "+(st?"started":"NOT started")+" speaking="+speechSynthesis.speaking),3000); }; }
+/* VOICE-LOG: a small tag that opens a record of what the voice did, to find out why an iPad goes silent. Remove once that is known. */
+const VLOG=[], VTAG="記録4"; let vT0=0, vOpen=false;
+function vlog(m){ if (!vT0) vT0=Date.now(); VLOG.push(((Date.now()-vT0)/1000).toFixed(1)+" "+m); if (VLOG.length>200) VLOG.shift(); vdraw(); }
+function vdraw(){ let b=document.getElementById("vlog"); if (!b){ if (!document.body) return; b=document.createElement("div"); b.id="vlog"; b.style="position:fixed;left:6px;bottom:6px;z-index:50;font:12px/1.35 monospace;color:#111;text-align:left";
+    b.innerHTML='<div id="vbox" hidden style="width:330px;max-width:92vw;background:#fffbe6;border:2px solid #333;border-radius:8px;padding:8px;margin-bottom:4px;white-space:pre-wrap"><div id="vhead"></div><button id="vbtn" style="font-size:16px;padding:8px 12px;margin:6px 0;background:#ffd94a;border:1px solid #333;border-radius:8px;color:#111">声のテスト</button><div id="vbody"></div></div><button id="vtag" style="font-size:11px;padding:3px 8px;background:#fffbe6;border:1px solid #bbb;border-radius:10px;color:#666;opacity:.8">'+VTAG+'</button>'; document.body.append(b);
+    document.getElementById("vtag").onclick=()=>{ vOpen=!vOpen; vdraw(); };
+    document.getElementById("vbtn").onclick=()=>{ vlog("BUTTON"); try{ cv.stop(); speechSynthesis.cancel(); }catch(e){} const u=new SpeechSynthesisUtterance("テストです"); u.lang="ja-JP"; lastU=u; let st=0; u.onstart=()=>{ st=1; vlog("  test start"); }; u.onend=()=>vlog("  test end"); u.onerror=e=>vlog("  test error="+e.error); speechSynthesis.speak(u); setTimeout(()=>vlog("  test "+(st?"started":"NOT started")+" speaking="+speechSynthesis.speaking),3000); }; }
+  document.getElementById("vbox").hidden=!vOpen; if (!vOpen) return;
   loadVoices(); const ja=voices.filter(v=>/^ja/i.test(v.lang||""));
-  document.getElementById("vhead").textContent=APP_VER+" | voices "+voices.length+" ja "+ja.length+": "+ja.map(v=>v.name).join(",").slice(0,60)+"\n"+(navigator.standalone?"home screen app":"browser")+" | "+((navigator.userAgent.match(/(Version|CriOS|OS)[\/ ][\d_.]+/g)||[]).join(" "))+" | touch "+navigator.maxTouchPoints+" | session "+((navigator.audioSession||{}).type||"-");
+  document.getElementById("vhead").textContent=VTAG+" "+APP_VER+" | voices "+voices.length+" ja "+ja.length+": "+ja.map(v=>v.name).join(",").slice(0,60)+"\n"+(navigator.standalone?"home screen app":"browser")+" | "+((navigator.userAgent.match(/(Version|CriOS|OS)[\/ ][\d_.]+/g)||[]).join(" "))+" | touch "+navigator.maxTouchPoints+" | session "+((navigator.audioSession||{}).type||"-");
   document.getElementById("vbody").textContent=VLOG.slice(-17).join("\n"); }
-if (VTEST) window.addEventListener("load",()=>setTimeout(vdraw,500));
+window.addEventListener("load",()=>setTimeout(vdraw,500));
 /* END VOICE-LOG */
 let voiceOpen=false, opening=null;
 function openVoice(){ if (voiceOpen || !("speechSynthesis" in window)) return; if (typeof reading!=="undefined" && reading) return;
