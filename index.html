@@ -3668,7 +3668,10 @@ function sayText(sn){ return sn.map(o=>{ if (!o.kanji) return o.s; return (o.s.l
 // ---- Macha's story voice: natural neural speech from Animal Sensei's own voice service (MeloTTS on Cloudflare Workers AI; MIT license, no credit line needed).
 // Each sentence is a recording in voice/. (The cloud voice that used to read the others ended on 2026-11-20.)
 // Macha's voice: a child's voice made from the family's own recordings (no outside voice, no credit needed). One file per sentence in voice/, named by the first 16 hex of SHA-256 of the spoken text.
-const APP_VER="20261230a"; const VOICE_DIR="voice/";
+const APP_VER="20261231a"; const VOICE_DIR="voice/";
+/* lines that grades 1-3 and 4-6 share: each half of the school has its own voice, so grades 4-6 read these from voice/up-<key>.mp3 */
+const UP_LINES=new Set("2910bc88958031c5 2951d2ef17e803af 3006b265f9adb6c9 56825a0de11f1a50 6a05f2c80f42eaf2 8f6aa01be1daad1e 9d80b2c03e65ea56 b3f1932ff83f3bef d9dd70adf1a9b7a2 ed418312238b6aba ee889099fa91101d".split(" ")); const upGrade=()=>!!(rp&&rp.level>3);
+async function voiceFile(t){ const k=await voiceKey(t); return VOICE_DIR+(upGrade()&&UP_LINES.has(k)?"up-":"")+k+".mp3?v="+APP_VER; }
 async function voiceKey(t){ const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }
 const KID_RATE=1.24;   // 1 = the recorded adult voice; higher = younger (about +4 semitones here)
 function stretchSamples(x, sr, r){   // returns x made r times longer without changing its pitch
@@ -3692,15 +3695,15 @@ const cv={ kid:true /* Macha always reads in the kid voice */, speed:(()=>{ cons
   unlock(){ if (!this.ok) return; try{ if (!this.ctx) this.ctx=new (window.AudioContext||window.webkitAudioContext)(); if (this.ctx.state!=="running") this.ctx.resume(); }catch(e){ this.ok=false; } },
   fresh(){ voiceMode(); /* called from a tap: if the sound engine is not running (iPad stops it after the mic was used), throw it away and make a new one */
     if (!this.ok) return; try{ if (this.ctx && this.ctx.state!=="running"){ this.stop(); const old=this.ctx; this.ctx=null; try{ old.close(); }catch(e){} } }catch(e){} this.unlock(); },
-  get(text){   // one download per sentence, kept for this visit
-    if (!this.clips.has(text)){ const p=(async()=>{ const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),8000);
+  get(text){   // one download per sentence, kept for this visit (each half of the school has its own voice)
+    const ck=(upGrade()?"up:":"")+text; if (!this.clips.has(ck)){ const p=(async()=>{ const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),8000);
         try{ let nat=false, r=null;
-          try{ r=await fetch(VOICE_DIR+(await voiceKey(text))+".mp3?v="+APP_VER,{signal:ctl.signal}); nat=r.ok && !/text\/html/i.test(r.headers.get("content-type")||""); }catch(e){ if (ctl.signal.aborted) throw e; }   /* Macha's recorded voice first (the daughter's voice), made ahead for every story sentence */
+          try{ r=await fetch(await voiceFile(text),{signal:ctl.signal}); nat=r.ok && !/text\/html/i.test(r.headers.get("content-type")||""); }catch(e){ if (ctl.signal.aborted) throw e; }   /* Macha's recorded voice first (the daughter's voice), made ahead for every story sentence */
           if (!nat) throw new Error("no recording"); const ab=await r.arrayBuffer(); if (!this.ctx) this.unlock();
           const raw=await new Promise((res,rej)=>{ const t2=setTimeout(()=>rej(new Error("decode timeout")),6000); this.ctx.decodeAudioData(ab,b=>{ clearTimeout(t2); res(b); },e=>{ clearTimeout(t2); rej(e); }); });
           return {raw, v:{}, nat}; } finally{ clearTimeout(to); } })();
-      p.catch(()=>this.clips.delete(text)); this.clips.set(text,p); }
-    return this.clips.get(text); },
+      p.catch(()=>this.clips.delete(ck)); this.clips.set(ck,p); }
+    return this.clips.get(ck); },
   stop(){ this.token++; if (this.src){ try{ this.src.onended=null; this.src.stop(); }catch(e){} this.src=null; } if (this.done){ const d=this.done; this.done=null; d(); } },
   playBuffer(clip){ return new Promise(res=>{ const n=this.ctx.createBufferSource(); let b=clip.raw, rate=1; try{ b=voiceBuffer(this.ctx, clip); rate=(this.kid && !clip.nat)?KID_RATE:1; }catch(e){ b=clip.raw; rate=1; } n.buffer=b; n.playbackRate.value=rate;
       /* louder voice: lift each clip to full level, add a boost, and hold the peaks with a limiter so it does not crackle */
@@ -3754,7 +3757,7 @@ let player=null;
 function openPlayer(){ if (player) return; try{ const a=new Audio(); a.preload="auto"; a.setAttribute("playsinline",""); a.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="; player=a; const p=a.play(); if (p) p.catch(()=>{}); }catch(e){} }
 ["touchend","click"].forEach(ev=>document.addEventListener(ev,openPlayer,{capture:true,passive:true}));
 async function playerLine(text,clip,live){
-  if (!player) return false; const src=VOICE_DIR+(await voiceKey(text))+".mp3?v="+APP_VER, slow=NAT_STRETCH[cv.speed]||1.24;
+  if (!player) return false; const src=await voiceFile(text), slow=NAT_STRETCH[cv.speed]||1.24;
   return new Promise(res=>{ let done=false; const a=player, stopIt=()=>{ try{ a.pause(); }catch(e){} };
     const fin=ok=>{ if (done) return; done=true; vlog("  player "+ok+" "+a.currentTime.toFixed(1)+"/"+clip.raw.duration.toFixed(1)); clearInterval(iv); clearTimeout(t1); clearTimeout(t2); a.onended=a.onerror=null; if (!ok) stopIt(); res(ok); };
     const iv=setInterval(()=>{ if (!live()){ stopIt(); fin(true); } },150), t1=setTimeout(()=>{ if (!(a.currentTime>0)) fin(false); },3000), t2=setTimeout(()=>{ stopIt(); fin(true); }, clip.raw.duration*slow*1000+4000);
